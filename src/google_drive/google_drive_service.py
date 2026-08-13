@@ -51,9 +51,6 @@ class GoogleDriveService:
         print("No files found.")
         return []
 
-      print("Files:")
-      for item in items:
-        print(f"{item['name']} ({item['id']})")
       return items
     except HttpError as error:
       print(f"An error occurred: {error}")
@@ -98,7 +95,7 @@ class GoogleDriveService:
       with open(destination, "wb") as file:
         file.write(buffer.getvalue())
 
-      print(f"Downloaded to {destination}")
+      print(f"\nDownloaded file to {destination}\n")
 
       return destination
     except HttpError as error:
