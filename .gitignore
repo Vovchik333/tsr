@@ -6,3 +6,6 @@ token.json
 
 *.pth
 *.pt
+
+*.jpeg
+*.jpg
