@@ -2,16 +2,7 @@ import torch
 import torch.nn as nn
 from torchvision import models, transforms
 from PIL import Image
-
-WEIGHTS_SOURCE = './best_wrw.pth'
-IMAGE_MODE = 'RGB'
-TORCH_DEVICE = 'cpu'
-MEAN_VALUES = [0.485, 0.456, 0.406]
-STD_VALUES = [0.229, 0.224, 0.225]
-CHECKPOINT_CLASSES_KEY = 'classes'
-CHECKPOINT_STATE_DICT_KEY = 'model_state_dict'
-IMAGE_SIZE = (224, 224)
-DIMENSION = 1
+from weather_recognition.constants import *
 
 class WeatherRecognition:
   def __init__(self, model=None, device=None):

@@ -8,8 +8,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaIoBaseDownload
 
-# If modifying these scopes, delete the file token.json.
-SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
+from google_drive.constants import *
 
 class GoogleDriveService:
   credentials = None
@@ -17,19 +16,17 @@ class GoogleDriveService:
   def __init__(self):
     creds = None
 
-    if os.path.exists('token.json'):
-      creds = Credentials.from_authorized_user_file("token.json", SCOPES)
+    if os.path.exists(TOKEN_FILENAME):
+      creds = Credentials.from_authorized_user_file(TOKEN_FILENAME, SCOPES)
     if not creds or not creds.valid:
       if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())
       else:
-        flow = InstalledAppFlow.from_client_secrets_file(
-            "credentials.json", SCOPES
-        )
+        flow = InstalledAppFlow.from_client_secrets_file(CREDENTIALS_FILENAME, SCOPES)
         creds = flow.run_local_server(port=0)
 
       # Save the credentials for the next run
-      with open("token.json", "w") as token:
+      with open(TOKEN_FILENAME, "w") as token:
         token.write(creds.to_json())
     
     self.credentials = creds
