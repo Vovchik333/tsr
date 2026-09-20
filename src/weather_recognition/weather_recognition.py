@@ -27,8 +27,8 @@ class WeatherRecognition:
                             std=STD_VALUES),
     ])
 
-  def predict(self, image_path):
-    img = Image.open(image_path).convert(IMAGE_MODE)
+  def predict(self, image):
+    img = Image.fromarray(image)
     img = self.inference_transform(img).unsqueeze(0).to(self.device)
 
     with torch.no_grad():

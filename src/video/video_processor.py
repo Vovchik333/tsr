@@ -4,6 +4,22 @@ import numpy as np
 
 from .constants import *
 from ml.detector import detect
+from weather_recognition.weather_recognition import wr
+
+def weather_preprocessing(predictedClass, conf, frame):
+  if conf < 80 or predictedClass == 'normal':
+    return frame
+
+  return frame
+  
+
+def pipeline(frame):
+  weather, conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+  print(weather, conf)
+  processed_frame = weather_preprocessing(weather, conf, frame)
+  signs = detect(processed_frame)
+
+  return signs
 
 def video_proc(path):
   cap = cv2.VideoCapture(path)
@@ -18,7 +34,7 @@ def video_proc(path):
     if not ret:
       continue
 
-    signs = detect(frame)
+    signs = pipeline(frame)
 
     if len(signs) != 0:
       for sign in signs:

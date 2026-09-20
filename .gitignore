@@ -10,3 +10,7 @@ token.json
 
 *.jpeg
 *.jpg
+
+data/
+split_data/
+processed/
