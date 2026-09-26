@@ -14,3 +14,5 @@ token.json
 data/
 split_data/
 processed/
+datasets/
+TT100K/

@@ -6,13 +6,19 @@ from .constants import *
 from ml.detector import detect
 from weather_recognition.weather_recognition import wr
 
+def weighted_vector(confidence, coefficient, N):
+  sum = 0
+  for i in range(N):
+    sum += confidence * coefficient
+
+  return sum
+
 def weather_preprocessing(predictedClass, conf, frame):
   if conf < 80 or predictedClass == 'normal':
     return frame
 
   return frame
   
-
 def pipeline(frame):
   weather, conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
   print(weather, conf)
