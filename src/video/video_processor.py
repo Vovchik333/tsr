@@ -14,18 +14,23 @@ def weighted_vector(confidence, coefficient, N):
   return sum
 
 def weather_preprocessing(predictedClass, conf, frame):
-  if conf < 80 or predictedClass == 'normal':
-    return frame
 
   return frame
   
 def pipeline(frame):
   weather, conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
   print(weather, conf)
-  processed_frame = weather_preprocessing(weather, conf, frame)
+
+  processed_frame = frame
+  if weather != 'normal':
+    processed_frame = weather_preprocessing(weather, conf, frame)
+
   signs = detect(processed_frame)
 
-  return signs
+  if conf < 60:
+    return signs, 'normal', conf
+
+  return signs, weather, conf
 
 def video_proc(path):
   cap = cv2.VideoCapture(path)
@@ -34,13 +39,15 @@ def video_proc(path):
     print(f'Camera {CAMERA_INDEX} not found')
     return
 
+  track_buffer = []
+
   while(True):
     ret, frame = cap.read()
 
     if not ret:
       continue
 
-    signs = pipeline(frame)
+    signs, weather, conf = pipeline(frame)
 
     if len(signs) != 0:
       for sign in signs:
