@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torchvision import models, transforms
 from PIL import Image
-from weather_recognition.constants import *
+from classifier.constants import *
 
 class WeatherRecognition:
   def __init__(self, model=None, device=None):

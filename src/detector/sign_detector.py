@@ -1,14 +1,9 @@
-from ultralytics import YOLO
-import cv2
-import numpy as np
-
-model = YOLO('./best.pt')
+from config.models_config import model 
 
 def detect(image, conf_threshold: float = 0.6):
     results = model(image, imgsz=640, conf=conf_threshold, iou=0.5, verbose=False)
-    
     detections = []
-    
+
     for result in results:
         boxes = result.boxes.cpu().numpy()
         

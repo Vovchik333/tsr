@@ -1,23 +1,13 @@
-from google_drive.google_drive_service import GoogleDriveService
-import matplotlib.pyplot as plt
-from weather_recognition.weather_recognition import wr
-from video.video_processor import video_proc
+import sys
+from PyQt5.QtWidgets import QApplication
 
-IMAGE_PATH = './lightning.jpg'
+from ui.main_window import App
 
 def main():
-  # manager = GoogleDriveService()
-  # manager.list_files()
-
-  # manager.download_file_by_path(
-  #   path='tsr/weather_recognition/best_wrw.pth',
-  #   destination='./best_wrw.pth'
-  # )
-
-  # predictedClass, conf = wr.predict(IMAGE_PATH)
-  # print(f'Predicted Class: {predictedClass} ({conf * 100} %)')
-
-  video_proc('./test.mp4')
+  app = QApplication(sys.argv)
+  window = App()
+  window.show()
+  sys.exit(app.exec_())
 
 if __name__ == '__main__':
   main()
