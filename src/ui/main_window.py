@@ -50,7 +50,7 @@ class App(QMainWindow):
                 border-bottom: 1px solid #555;
                 padding-bottom: 5px;
                 margin-bottom: 5px;
-                color: #ff9800;
+                color: white;
             }
         """)
         weather_layout = QVBoxLayout(weather_frame)
@@ -84,7 +84,7 @@ class App(QMainWindow):
                 border-bottom: 1px solid #555;
                 padding-bottom: 5px;
                 margin-bottom: 5px;
-                color: #03a9f4;
+                color: white;
             }
             QListWidget {
                 background-color: transparent;

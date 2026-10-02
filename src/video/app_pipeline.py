@@ -6,7 +6,6 @@ from detector.sign_detector import detect
 
 def pipeline(frame):
   weather, conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-  print(weather, conf)
 
   processed_frame = frame
   if weather != 'normal':

@@ -27,6 +27,3 @@ def track(frame):
             # Draw the tracking lines
             points = np.hstack(track).astype(np.int32).reshape((-1, 1, 2))
             cv2.polylines(frame, [points], isClosed=False, color=(230, 230, 230), thickness=10)
-
-    # Display the annotated frame
-    cv2.imshow("YOLO26 Tracking", frame)
