@@ -13,7 +13,7 @@ def pipeline(frame):
 
   signs = detect(processed_frame)
 
-  if conf < 60:
+  if conf < 0.6:
     return signs, 'normal', conf
 
   return signs, weather, conf
