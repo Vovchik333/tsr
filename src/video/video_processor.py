@@ -3,6 +3,7 @@ import time
 
 from .constants import *
 from .app_pipeline import pipeline
+from .drawing import draw_signs
 
 def video_proc(path):
   cap = cv2.VideoCapture(path)
@@ -19,11 +20,7 @@ def video_proc(path):
 
     signs, weather, conf = pipeline(frame)
 
-    if len(signs) != 0:
-      for sign in signs:
-        x1, y1, x2, y2 = sign['box']
-    
-        cv2.rectangle(frame, (x1, y1), (x2, y2), COLOR, LINE_WIDTH)
+    draw_signs(frame, signs)
 
     time.sleep(FPS)
     cv2.imshow(WINDOW_NAME, frame)

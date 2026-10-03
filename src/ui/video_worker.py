@@ -6,8 +6,7 @@ from threading import Lock
 from PyQt5.QtCore import QThread, pyqtSignal
 
 from video.video_processor import pipeline
-from video.constants import COLOR, LINE_WIDTH
-from detector.sign_detector import model
+from video.drawing import draw_signs, sign_label
 from tracker.sign_tracker import sign_tracker
 
 class VideoWorker(QThread):
@@ -112,23 +111,10 @@ class VideoWorker(QThread):
             # Process frame using the existing pipeline
             signs, weather, conf = pipeline(frame)
 
-            detected_list = []
+            # One list entry per tracked sign, the id tells apart two signs of the same class
+            detected_list = [f"#{sign['track_id']} {sign_label(sign)}" for sign in signs]
 
-            # Draw bounding boxes and labels
-            if signs is not None and len(signs) != 0:
-                for sign in signs:
-                    x1, y1, x2, y2 = sign['box']
-                    sign_conf = sign.get('conf', 0.0)
-                    cls_id = sign.get('class_id', 0)
-
-                    # Get class name and create label string
-                    cls_name = model.names[cls_id] if hasattr(model, 'names') and cls_id in model.names else str(cls_id)
-                    label = f"#{sign['track_id']} {cls_name}: {sign_conf * 100:.1f}%"
-                    detected_list.append(label)
-
-                    # Draw rectangle and text
-                    cv2.rectangle(frame, (x1, y1), (x2, y2), COLOR, LINE_WIDTH)
-                    cv2.putText(frame, label, (x1, max(y1 - 10, 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.9, COLOR, 2)
+            draw_signs(frame, signs)
 
             # Calculate FPS
             curr_time = time.time()

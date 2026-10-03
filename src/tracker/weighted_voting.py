@@ -15,6 +15,11 @@ class WeightedVoting:
             scores[cls] *= self.decay
         scores[class_id] += confidence
 
+        return self.winner(track_id)
+
+    def winner(self, track_id: int) -> int:
+        scores = self.scores[track_id]
+
         return max(scores, key=scores.get)
 
     def forget(self, track_id: int):
