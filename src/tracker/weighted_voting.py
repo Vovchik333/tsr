@@ -1,10 +1,6 @@
 from collections import defaultdict
 
-
 class WeightedVoting:
-    """Per-track class vote: every frame adds the detection confidence to its class,
-    older votes fade by `decay`, and the class with the highest score wins."""
-
     def __init__(self, decay: float = 0.9):
         self.decay = decay
         self.scores = defaultdict(lambda: defaultdict(float))
