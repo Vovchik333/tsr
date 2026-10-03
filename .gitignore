@@ -16,5 +16,6 @@ split_data/
 processed/
 datasets/
 TT100K/
+DFG/
 
 *.mp4
