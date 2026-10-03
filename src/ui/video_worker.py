@@ -8,6 +8,7 @@ from PyQt5.QtCore import QThread, pyqtSignal
 from video.video_processor import pipeline
 from video.constants import COLOR, LINE_WIDTH
 from detector.sign_detector import model
+from tracker.sign_tracker import sign_tracker
 
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
@@ -76,6 +77,8 @@ class VideoWorker(QThread):
                 if total_frames > 0:
                     seek_target = min(seek_target, total_frames - 1)
                 cap.set(cv2.CAP_PROP_POS_FRAMES, seek_target)
+                # The next frame no longer follows the previous one, so old tracks are invalid
+                sign_tracker.reset()
                 if self.is_paused:
                     seeked_while_paused = True
 
@@ -94,6 +97,7 @@ class VideoWorker(QThread):
                     # Play pressed while already on the last frame: replay from the start
                     played_since_resume = True
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    sign_tracker.reset()
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:
@@ -119,7 +123,7 @@ class VideoWorker(QThread):
 
                     # Get class name and create label string
                     cls_name = model.names[cls_id] if hasattr(model, 'names') and cls_id in model.names else str(cls_id)
-                    label = f"{cls_name}: {sign_conf * 100:.1f}%"
+                    label = f"#{sign['track_id']} {cls_name}: {sign_conf * 100:.1f}%"
                     detected_list.append(label)
 
                     # Draw rectangle and text

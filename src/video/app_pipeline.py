@@ -2,7 +2,7 @@ import cv2
 
 from classifier.weather_recognition import wr
 from preprocessing.frame_preprocessing import preprocess
-from detector.sign_detector import detect
+from tracker.sign_tracker import sign_tracker
 
 def pipeline(frame):
   weather, conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
@@ -11,7 +11,7 @@ def pipeline(frame):
   if weather != 'normal':
     processed_frame = preprocess(weather, conf, frame)
 
-  signs = detect(processed_frame)
+  signs = sign_tracker.update(processed_frame)
 
   if conf < 0.6:
     return signs, 'normal', conf
