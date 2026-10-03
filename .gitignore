@@ -17,5 +17,10 @@ processed/
 datasets/
 TT100K/
 DFG/
+ACDC/
 
 *.mp4
+
+ACDC/
+processed_v2/
+processed_bdd/
