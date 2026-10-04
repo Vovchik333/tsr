@@ -12,3 +12,7 @@ STD_VALUES = [0.229, 0.224, 0.225]
 TORCH_DEVICE = 'cpu'
 
 DIMENSION = 1
+
+# Mean frame brightness (0-255) below this value is night
+NIGHT_BRIGHTNESS_THRESHOLD = 70
+BRIGHTNESS_SMOOTHING = 0.1

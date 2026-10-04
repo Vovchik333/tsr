@@ -44,12 +44,13 @@ class SignTracker:
             frame,
             tracker=TRACKER_CONFIG,
             persist=True,
-            imgsz=640,
+            imgsz=1280,
             conf=TRACK_CONF,
             iou=0.5,
             # One box per sign: without it two classes can both be reported on the same sign
             agnostic_nms=True,
             verbose=False,
+            device="mps"
         )[0]
 
         self.frame_idx += 1

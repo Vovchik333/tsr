@@ -8,11 +8,13 @@ from PyQt5.QtCore import QThread, pyqtSignal
 from video.video_processor import pipeline
 from video.drawing import draw_signs, sign_label
 from tracker.sign_tracker import sign_tracker
+from classifier.time_recognition import tr
 
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
     change_pixmap_signal = pyqtSignal(int, np.ndarray)
     weather_signal = pyqtSignal(int, str, float)
+    time_signal = pyqtSignal(int, str)
     detection_signal = pyqtSignal(int, list)
     progress_signal = pyqtSignal(int, int, int)
     fps_signal = pyqtSignal(int, float)
@@ -78,6 +80,7 @@ class VideoWorker(QThread):
                 cap.set(cv2.CAP_PROP_POS_FRAMES, seek_target)
                 # The next frame no longer follows the previous one, so old tracks are invalid
                 sign_tracker.reset()
+                tr.reset()
                 if self.is_paused:
                     seeked_while_paused = True
 
@@ -97,6 +100,7 @@ class VideoWorker(QThread):
                     played_since_resume = True
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                     sign_tracker.reset()
+                    tr.reset()
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:
@@ -109,7 +113,7 @@ class VideoWorker(QThread):
                 played_since_resume = True
 
             # Process frame using the existing pipeline
-            signs, weather, conf = pipeline(frame)
+            signs, weather, conf, time_of_day = pipeline(frame)
 
             # One list entry per tracked sign, the id tells apart two signs of the same class
             detected_list = [f"#{sign['track_id']} {sign_label(sign)}" for sign in signs]
@@ -123,6 +127,7 @@ class VideoWorker(QThread):
 
             self.change_pixmap_signal.emit(run_id, frame)
             self.weather_signal.emit(run_id, str(weather), float(conf))
+            self.time_signal.emit(run_id, str(time_of_day))
             self.detection_signal.emit(run_id, detected_list)
             self.fps_signal.emit(run_id, fps)
 

@@ -83,6 +83,21 @@ class App(QMainWindow):
         weather_layout.addStretch()
         sidebar_main_layout.addWidget(weather_frame)
 
+        # -- Time of Day Section --
+        time_frame = QFrame()
+        time_frame.setStyleSheet(SIDEBAR_FRAME_STYLE)
+        time_layout = QVBoxLayout(time_frame)
+
+        time_title = QLabel("Time of Day")
+        time_title.setObjectName("SectionTitle")
+        time_layout.addWidget(time_title)
+
+        self.time_of_day_label = QLabel("<b>Period:</b> N/A")
+        time_layout.addWidget(self.time_of_day_label)
+
+        time_layout.addStretch()
+        sidebar_main_layout.addWidget(time_frame)
+
         # -- Sign Detection Section --
         detections_frame = QFrame()
         detections_frame.setStyleSheet(SIDEBAR_FRAME_STYLE)
@@ -136,6 +151,7 @@ class App(QMainWindow):
         self.worker = VideoWorker()
         self.worker.change_pixmap_signal.connect(self.update_image)
         self.worker.weather_signal.connect(self.update_weather)
+        self.worker.time_signal.connect(self.update_time)
         self.worker.detection_signal.connect(self.update_detections)
         self.worker.progress_signal.connect(self.update_progress)
         self.worker.fps_signal.connect(self.update_fps)
@@ -169,6 +185,7 @@ class App(QMainWindow):
         self.video_label.setText(NO_VIDEO_TEXT)
         self.weather_label.setText("<b>Condition:</b> N/A")
         self.conf_label.setText("<b>Confidence:</b> N/A")
+        self.time_of_day_label.setText("<b>Period:</b> N/A")
         self.detections_list.clear()
         self.detections_list.addItem("None")
         self.btn_play_pause.setText("Play")
@@ -217,6 +234,11 @@ class App(QMainWindow):
             return
         self.weather_label.setText(f"<b>Condition:</b> {weather}")
         self.conf_label.setText(f"<b>Confidence:</b> {conf * 100:.2f}%")
+
+    def update_time(self, run_id, time_of_day):
+        if run_id != self._run_id:
+            return
+        self.time_of_day_label.setText(f"<b>Period:</b> {time_of_day}")
 
     def update_detections(self, run_id, detections_list):
         if run_id != self._run_id:

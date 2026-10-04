@@ -18,7 +18,7 @@ def video_proc(path):
     if not ret:
       continue
 
-    signs, weather, conf = pipeline(frame)
+    signs, weather, conf, time_of_day = pipeline(frame)
 
     draw_signs(frame, signs)
 
