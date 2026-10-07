@@ -6,7 +6,6 @@ from tracker.weighted_voting import WeightedVoting
 TRACKER_CONFIG = str(Path(__file__).parent / "bytetrack.yaml")
 
 TRACK_CONF = 0.4
-MAX_UNSEEN_FRAMES = 30      # Frames a track can stay unseen before its state is dropped (matches track_buffer)
 MIN_HITS = 3                # Detections a track needs before it is shown, filters out one-frame false positives
 MAX_PREDICTED_FRAMES = 3    # Frames a missed sign is still shown at the position predicted by the tracker
 SAME_SIGN_IOU = 0.3         # Overlap with a detected box above which a predicted box counts as the same sign
@@ -35,10 +34,7 @@ def _overlaps_any(box, signs):
 class SignTracker:
     def __init__(self):
         self.voting = WeightedVoting()
-        self.hits = {}
-        self.conf = {}
-        self.last_seen = {}
-        self.frame_idx = 0
+        self.tracks = {}
 
     def update(self, frame):
         result = model.track(
@@ -53,11 +49,11 @@ class SignTracker:
             device="mps"
         )[0]
 
-        self.frame_idx += 1
+        tracker = model.predictor.trackers[0]
 
         signs = self._detected_signs(result)
-        signs += self._predicted_signs(signs, frame.shape)
-        self._forget_lost_tracks()
+        signs += self._predicted_signs(tracker, signs, frame.shape)
+        self._forget_removed(tracker)
 
         return signs
 
@@ -68,10 +64,7 @@ class SignTracker:
                 tracker.reset()
 
         self.voting.reset()
-        self.hits.clear()
-        self.conf.clear()
-        self.last_seen.clear()
-        self.frame_idx = 0
+        self.tracks.clear()
 
     def _detected_signs(self, result):
         if not result.boxes or not result.boxes.is_track:
@@ -88,8 +81,7 @@ class SignTracker:
 
         return signs
 
-    def _predicted_signs(self, detected, frame_shape):
-        tracker = model.predictor.trackers[0]
+    def _predicted_signs(self, tracker, detected, frame_shape):
         signs = []
 
         for track in tracker.lost_stracks:
@@ -115,37 +107,33 @@ class SignTracker:
         return True
 
     def _is_confirmed(self, track_id):
-        return self.hits.get(track_id, 0) >= MIN_HITS
+        return track_id in self.tracks and self.tracks[track_id]["hits"] >= MIN_HITS
 
     def _record_detection(self, track_id, class_id, conf):
         self.voting.vote(track_id, class_id, conf)
-        self.hits[track_id] = self.hits.get(track_id, 0) + 1
-        self.conf[track_id] = self._smooth_conf(track_id, conf)
-        self.last_seen[track_id] = self.frame_idx
 
-    def _smooth_conf(self, track_id, conf):
-        if track_id not in self.conf:
-            return conf
+        if track_id not in self.tracks:
+            self.tracks[track_id] = {"hits": 1, "conf": conf}
+            return
 
-        return CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * self.conf[track_id]
+        track = self.tracks[track_id]
+        track["hits"] += 1
+        track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
 
     def _sign(self, track_id, box, predicted):
         return {
             "box": box,
-            "conf": self.conf[track_id],
+            "conf": self.tracks[track_id]["conf"],
             "class_id": self.voting.winner(track_id),
             "track_id": track_id,
             "predicted": predicted
         }
 
-    def _forget_lost_tracks(self):
-        lost = [track_id for track_id, seen in self.last_seen.items()
-                if self.frame_idx - seen > MAX_UNSEEN_FRAMES]
+    def _forget_removed(self, tracker):
+        alive = {track.track_id for track in tracker.tracked_stracks + tracker.lost_stracks}
 
-        for track_id in lost:
-            del self.last_seen[track_id]
-            del self.hits[track_id]
-            del self.conf[track_id]
+        for track_id in self.tracks.keys() - alive:
+            del self.tracks[track_id]
             self.voting.forget(track_id)
 
 
