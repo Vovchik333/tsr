@@ -6,17 +6,11 @@ from tracker.weighted_voting import WeightedVoting
 TRACKER_CONFIG = str(Path(__file__).parent / "bytetrack.yaml")
 
 TRACK_CONF = 0.4
-# Frames a track can stay unseen before its state is dropped (matches track_buffer)
-MAX_UNSEEN_FRAMES = 30
-# Detections a track needs before it is shown, filters out one-frame false positives
-MIN_HITS = 3
-# Frames a missed sign is still shown at the position predicted by the tracker
-MAX_PREDICTED_FRAMES = 3
-# Overlap with a detected box above which a predicted box counts as the same sign
-SAME_SIGN_IOU = 0.3
-# Weight of the newest detection in the confidence shown on the label
-CONF_SMOOTHING = 0.3
-
+MAX_UNSEEN_FRAMES = 30      # Frames a track can stay unseen before its state is dropped (matches track_buffer)
+MIN_HITS = 3                # Detections a track needs before it is shown, filters out one-frame false positives
+MAX_PREDICTED_FRAMES = 3    # Frames a missed sign is still shown at the position predicted by the tracker
+SAME_SIGN_IOU = 0.3         # Overlap with a detected box above which a predicted box counts as the same sign
+CONF_SMOOTHING = 0.3        # Weight of the newest detection in the confidence shown on the label
 
 def _iou(a, b):
     width = min(a[2], b[2]) - max(a[0], b[0])
@@ -28,7 +22,6 @@ def _iou(a, b):
     union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - intersection
 
     return intersection / union
-
 
 class SignTracker:
     def __init__(self):
@@ -83,7 +76,7 @@ class SignTracker:
         signs += self._predicted_signs(signs, frame.shape)
         self._forget_lost_tracks()
 
-        return sorted(signs, key=lambda sign: sign["track_id"])
+        return signs
 
     def reset(self):
         """Drop all tracks. Call it when the next frame does not follow the previous one."""
