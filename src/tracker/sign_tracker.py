@@ -23,6 +23,15 @@ def _iou(a, b):
 
     return intersection / union
 
+def _touches_border(box, frame_shape):
+    height, width = frame_shape[:2]
+    x1, y1, x2, y2 = box
+
+    return x1 <= 0 or y1 <= 0 or x2 >= width - 1 or y2 >= height - 1
+
+def _overlaps_any(box, signs):
+    return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
+
 class SignTracker:
     def __init__(self):
         self.voting = WeightedVoting()
@@ -32,7 +41,6 @@ class SignTracker:
         self.frame_idx = 0
 
     def update(self, frame):
-        """Track signs on the next frame of a video and return the confirmed ones."""
         result = model.track(
             frame,
             tracker=TRACKER_CONFIG,
@@ -40,46 +48,20 @@ class SignTracker:
             imgsz=1280,
             conf=TRACK_CONF,
             iou=0.5,
-            # One box per sign: without it two classes can both be reported on the same sign
-            agnostic_nms=True,
+            agnostic_nms=True,   # One box per sign: without it two classes can both be reported on the same sign
             verbose=False,
             device="mps"
         )[0]
 
         self.frame_idx += 1
-        signs = []
 
-        if result.boxes and result.boxes.is_track:
-            boxes = result.boxes.cpu().numpy()
-
-            for box in boxes:
-                x1, y1, x2, y2 = box.xyxy[0].astype(int)
-                conf = float(box.conf[0])
-                track_id = int(box.id[0])
-
-                cls = self.voting.vote(track_id, int(box.cls[0]), conf)
-                self.hits[track_id] = self.hits.get(track_id, 0) + 1
-                self.conf[track_id] = self._smooth_conf(track_id, conf)
-                self.last_seen[track_id] = self.frame_idx
-
-                if self.hits[track_id] < MIN_HITS:
-                    continue
-
-                signs.append({
-                    "box": [x1, y1, x2, y2],
-                    "conf": self.conf[track_id],
-                    "class_id": cls,
-                    "track_id": track_id,
-                    "predicted": False
-                })
-
+        signs = self._detected_signs(result)
         signs += self._predicted_signs(signs, frame.shape)
         self._forget_lost_tracks()
 
         return signs
 
     def reset(self):
-        """Drop all tracks. Call it when the next frame does not follow the previous one."""
         predictor = model.predictor
         if predictor is not None and hasattr(predictor, "trackers"):
             for tracker in predictor.trackers:
@@ -91,42 +73,70 @@ class SignTracker:
         self.last_seen.clear()
         self.frame_idx = 0
 
+    def _detected_signs(self, result):
+        if not result.boxes or not result.boxes.is_track:
+            return []
+
+        signs = []
+
+        for box in result.boxes.cpu().numpy():
+            track_id = int(box.id[0])
+            self._record_detection(track_id, int(box.cls[0]), float(box.conf[0]))
+
+            if self._is_confirmed(track_id):
+                signs.append(self._sign(track_id, list(box.xyxy[0].astype(int)), predicted=False))
+
+        return signs
+
+    def _predicted_signs(self, detected, frame_shape):
+        tracker = model.predictor.trackers[0]
+        signs = []
+
+        for track in tracker.lost_stracks:
+            track_id = int(track.track_id)
+            frames_lost = tracker.frame_id - track.end_frame
+            box = [int(v) for v in track.xyxy]
+
+            if self._is_missed(track_id, frames_lost, box, detected, frame_shape):
+                signs.append(self._sign(track_id, box, predicted=True))
+
+        return signs
+
+    def _is_missed(self, track_id, frames_lost, box, detected, frame_shape):
+        if not self._is_confirmed(track_id):
+            return False
+        if frames_lost > MAX_PREDICTED_FRAMES:
+            return False
+        if _touches_border(box, frame_shape):
+            return False
+        if _overlaps_any(box, detected):
+            return False
+
+        return True
+
+    def _is_confirmed(self, track_id):
+        return self.hits.get(track_id, 0) >= MIN_HITS
+
+    def _record_detection(self, track_id, class_id, conf):
+        self.voting.vote(track_id, class_id, conf)
+        self.hits[track_id] = self.hits.get(track_id, 0) + 1
+        self.conf[track_id] = self._smooth_conf(track_id, conf)
+        self.last_seen[track_id] = self.frame_idx
+
     def _smooth_conf(self, track_id, conf):
         if track_id not in self.conf:
             return conf
 
         return CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * self.conf[track_id]
 
-    def _predicted_signs(self, detected, frame_shape):
-        """Confirmed signs the detector missed on this frame, at their Kalman-predicted position."""
-        height, width = frame_shape[:2]
-        tracker = model.predictor.trackers[0]
-        signs = []
-
-        for track in tracker.lost_stracks:
-            track_id = int(track.track_id)
-            if self.hits.get(track_id, 0) < MIN_HITS:
-                continue
-            if tracker.frame_id - track.end_frame > MAX_PREDICTED_FRAMES:
-                continue
-
-            x1, y1, x2, y2 = (int(v) for v in track.xyxy)
-            # A sign touching the border is leaving the frame, not being missed
-            if x1 <= 0 or y1 <= 0 or x2 >= width - 1 or y2 >= height - 1:
-                continue
-            # The sign is already detected under another track id
-            if any(_iou([x1, y1, x2, y2], sign["box"]) > SAME_SIGN_IOU for sign in detected):
-                continue
-
-            signs.append({
-                "box": [x1, y1, x2, y2],
-                "conf": self.conf[track_id],
-                "class_id": self.voting.winner(track_id),
-                "track_id": track_id,
-                "predicted": True
-            })
-
-        return signs
+    def _sign(self, track_id, box, predicted):
+        return {
+            "box": box,
+            "conf": self.conf[track_id],
+            "class_id": self.voting.winner(track_id),
+            "track_id": track_id,
+            "predicted": predicted
+        }
 
     def _forget_lost_tracks(self):
         lost = [track_id for track_id, seen in self.last_seen.items()
