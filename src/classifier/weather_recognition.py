@@ -4,17 +4,29 @@ from torchvision import models, transforms
 from PIL import Image
 from classifier.constants import *
 
+def build_model(architecture, classes_number):
+  if architecture == 'mobilenet_v3_large':
+    model = models.mobilenet_v3_large(weights=None)
+    model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
+  elif architecture == 'resnet50':
+    model = models.resnet50(weights=None)
+    model.fc = nn.Linear(model.fc.in_features, classes_number)
+  else:
+    raise ValueError(f'Unknown weather model architecture: {architecture}')
+
+  return model
+
 class WeatherRecognition:
-  def __init__(self, model=None, device=None):
+  def __init__(self, device=None):
     self.device = device
     checkpoint = torch.load(WEIGHTS_SOURCE, map_location=self.device)
     self.class_names = checkpoint[CHECKPOINT_CLASSES_KEY]
+    # Checkpoints saved before the switch to MobileNetV3 have no architecture, they are ResNet50
+    architecture = checkpoint.get(CHECKPOINT_ARCHITECTURE_KEY, DEFAULT_ARCHITECTURE)
 
-    print(f"\nLoaded class names: {self.class_names}")
+    print(f"\nLoaded {architecture} with class names: {self.class_names}")
 
-    train_lables_length = len(self.class_names)
-    model.fc = nn.Linear(model.fc.in_features, train_lables_length)
-
+    model = build_model(architecture, len(self.class_names))
     model.load_state_dict(checkpoint[CHECKPOINT_STATE_DICT_KEY])
 
     self.model = model.to(self.device)
@@ -39,7 +51,4 @@ class WeatherRecognition:
 
     return self.class_names[pred_idx], confidence
 
-wr = WeatherRecognition(
-  model=models.resnet50(weights=None),
-  device=torch.device(TORCH_DEVICE)
-)
+wr = WeatherRecognition(device=torch.device(TORCH_DEVICE))

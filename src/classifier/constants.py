@@ -2,6 +2,8 @@ WEIGHTS_SOURCE = './best_wrw.pth'
 
 CHECKPOINT_CLASSES_KEY = 'classes'
 CHECKPOINT_STATE_DICT_KEY = 'model_state_dict'
+CHECKPOINT_ARCHITECTURE_KEY = 'architecture'
+DEFAULT_ARCHITECTURE = 'resnet50'
 
 IMAGE_MODE = 'RGB'
 IMAGE_SIZE = (224, 224)
