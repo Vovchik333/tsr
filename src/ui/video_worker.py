@@ -9,6 +9,7 @@ from video.video_processor import pipeline
 from video.drawing import draw_signs, sign_label
 from tracker.sign_tracker import sign_tracker
 from classifier.time_recognition import tr
+from classifier.weather_recognition import wr
 
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
@@ -81,6 +82,7 @@ class VideoWorker(QThread):
                 # The next frame no longer follows the previous one, so old tracks are invalid
                 sign_tracker.reset()
                 tr.reset()
+                wr.reset()
                 if self.is_paused:
                     seeked_while_paused = True
 
@@ -101,6 +103,7 @@ class VideoWorker(QThread):
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                     sign_tracker.reset()
                     tr.reset()
+                    wr.reset()
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:

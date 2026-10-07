@@ -11,7 +11,10 @@ IMAGE_SIZE = (224, 224)
 MEAN_VALUES = [0.485, 0.456, 0.406]
 STD_VALUES = [0.229, 0.224, 0.225]
 
-TORCH_DEVICE = 'cpu'
+TORCH_DEVICE = 'mps'
+
+# The weather model runs on one frame out of this many, the result is reused in between
+WEATHER_CHECK_INTERVAL = 60
 
 DIMENSION = 1
 

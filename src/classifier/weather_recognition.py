@@ -39,7 +39,19 @@ class WeatherRecognition:
                             std=STD_VALUES),
     ])
 
+    self.reset()
+
+  def reset(self):
+    """Forget the last result. Call it when the next frame does not follow the previous one."""
+    self.frames_until_check = 0
+    self.last_prediction = None
+
   def predict(self, image):
+    # Weather changes slowly, so the model runs once per WEATHER_CHECK_INTERVAL frames
+    if self.frames_until_check > 0:
+      self.frames_until_check -= 1
+      return self.last_prediction
+
     img = Image.fromarray(image)
     img = self.inference_transform(img).unsqueeze(0).to(self.device)
 
@@ -49,6 +61,9 @@ class WeatherRecognition:
         pred_idx = logits.argmax(DIMENSION).item()
         confidence = torch.softmax(logits, dim=DIMENSION)[0, pred_idx].item()
 
-    return self.class_names[pred_idx], confidence
+    self.frames_until_check = WEATHER_CHECK_INTERVAL - 1
+    self.last_prediction = self.class_names[pred_idx], confidence
+
+    return self.last_prediction
 
 wr = WeatherRecognition(device=torch.device(TORCH_DEVICE))
