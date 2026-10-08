@@ -5,11 +5,10 @@ import time
 from threading import Lock
 from PyQt5.QtCore import QThread, pyqtSignal
 
-from video.video_processor import pipeline
+from video.app_pipeline import appPipeline
 from video.drawing import draw_signs, sign_label
 from tracker.sign_tracker import sign_tracker
 from classifier.time_recognition import tr
-from classifier.weather_recognition import wr
 
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
@@ -82,7 +81,7 @@ class VideoWorker(QThread):
                 # The next frame no longer follows the previous one, so old tracks are invalid
                 sign_tracker.reset()
                 tr.reset()
-                wr.reset()
+                appPipeline.reset()
                 if self.is_paused:
                     seeked_while_paused = True
 
@@ -103,7 +102,7 @@ class VideoWorker(QThread):
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                     sign_tracker.reset()
                     tr.reset()
-                    wr.reset()
+                    appPipeline.reset()
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:
@@ -116,7 +115,7 @@ class VideoWorker(QThread):
                 played_since_resume = True
 
             # Process frame using the existing pipeline
-            signs, weather, conf, time_of_day = pipeline(frame)
+            signs, weather, conf, time_of_day = appPipeline.pipeline(frame)
 
             # One list entry per tracked sign, the id tells apart two signs of the same class
             detected_list = [f"#{sign['track_id']} {sign_label(sign)}" for sign in signs]

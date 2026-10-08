@@ -9,6 +9,7 @@ class WeightedVoting:
         scores = self.scores[track_id]
         for cls in scores:
             scores[cls] *= self.decay
+        
         scores[class_id] += confidence
 
         return self.winner(track_id)

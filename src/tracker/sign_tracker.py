@@ -1,11 +1,10 @@
 from pathlib import Path
 
-from config.models_config import model
+from config.models_config import model, COMMON_DETECTION_CONFIG
 from tracker.weighted_voting import WeightedVoting
 
 TRACKER_CONFIG = str(Path(__file__).parent / "bytetrack.yaml")
 
-TRACK_CONF = 0.4
 MIN_HITS = 3                # Detections a track needs before it is shown, filters out one-frame false positives
 MAX_PREDICTED_FRAMES = 3    # Frames a missed sign is still shown at the position predicted by the tracker
 SAME_SIGN_IOU = 0.3         # Overlap with a detected box above which a predicted box counts as the same sign
@@ -41,12 +40,8 @@ class SignTracker:
             frame,
             tracker=TRACKER_CONFIG,
             persist=True,
-            imgsz=1280,
-            conf=TRACK_CONF,
-            iou=0.5,
-            agnostic_nms=True,   # One box per sign: without it two classes can both be reported on the same sign
-            verbose=False,
-            device="mps"
+            **COMMON_DETECTION_CONFIG,
+            agnostic_nms=True   # One box per sign: without it two classes can both be reported on the same sign
         )[0]
 
         tracker = model.predictor.trackers[0]
@@ -58,11 +53,9 @@ class SignTracker:
         return signs
 
     def reset(self):
-        predictor = model.predictor
-        if predictor is not None and hasattr(predictor, "trackers"):
-            for tracker in predictor.trackers:
-                tracker.reset()
-
+        for tracker in getattr(model.predictor, "trackers", []):
+            tracker.reset()
+        
         self.voting.reset()
         self.tracks.clear()
 

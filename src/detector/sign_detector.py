@@ -1,7 +1,7 @@
-from config.models_config import model 
+from config.models_config import model, COMMON_DETECTION_CONFIG 
 
-def detect(image, conf_threshold: float = 0.6):
-    results = model(image, imgsz=640, conf=conf_threshold, iou=0.5, verbose=False)
+def detect(frame):
+    results = model(frame, **COMMON_DETECTION_CONFIG)
     detections = []
 
     for result in results:

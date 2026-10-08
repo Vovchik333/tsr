@@ -3,14 +3,12 @@ import torch.nn as nn
 from torchvision import models, transforms
 from PIL import Image
 from classifier.constants import *
+from config.models_config import TORCH_DEVICE
 
 def build_model(architecture, classes_number):
   if architecture == 'mobilenet_v3_large':
     model = models.mobilenet_v3_large(weights=None)
     model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
-  elif architecture == 'resnet50':
-    model = models.resnet50(weights=None)
-    model.fc = nn.Linear(model.fc.in_features, classes_number)
   else:
     raise ValueError(f'Unknown weather model architecture: {architecture}')
 
@@ -21,9 +19,8 @@ class WeatherRecognition:
     self.device = device
     checkpoint = torch.load(WEIGHTS_SOURCE, map_location=self.device)
     self.class_names = checkpoint[CHECKPOINT_CLASSES_KEY]
-    # Checkpoints saved before the switch to MobileNetV3 have no architecture, they are ResNet50
-    architecture = checkpoint.get(CHECKPOINT_ARCHITECTURE_KEY, DEFAULT_ARCHITECTURE)
 
+    architecture = checkpoint.get(CHECKPOINT_ARCHITECTURE_KEY)
     print(f"\nLoaded {architecture} with class names: {self.class_names}")
 
     model = build_model(architecture, len(self.class_names))
@@ -39,19 +36,7 @@ class WeatherRecognition:
                             std=STD_VALUES),
     ])
 
-    self.reset()
-
-  def reset(self):
-    """Forget the last result. Call it when the next frame does not follow the previous one."""
-    self.frames_until_check = 0
-    self.last_prediction = None
-
   def predict(self, image):
-    # Weather changes slowly, so the model runs once per WEATHER_CHECK_INTERVAL frames
-    if self.frames_until_check > 0:
-      self.frames_until_check -= 1
-      return self.last_prediction
-
     img = Image.fromarray(image)
     img = self.inference_transform(img).unsqueeze(0).to(self.device)
 
@@ -61,9 +46,6 @@ class WeatherRecognition:
         pred_idx = logits.argmax(DIMENSION).item()
         confidence = torch.softmax(logits, dim=DIMENSION)[0, pred_idx].item()
 
-    self.frames_until_check = WEATHER_CHECK_INTERVAL - 1
-    self.last_prediction = self.class_names[pred_idx], confidence
-
-    return self.last_prediction
+    return self.class_names[pred_idx], confidence
 
 wr = WeatherRecognition(device=torch.device(TORCH_DEVICE))

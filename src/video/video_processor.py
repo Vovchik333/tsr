@@ -2,8 +2,8 @@ import cv2
 import time
 
 from .constants import *
-from .app_pipeline import pipeline
 from .drawing import draw_signs
+from .app_pipeline import appPipeline
 
 def video_proc(path):
   cap = cv2.VideoCapture(path)
@@ -18,7 +18,7 @@ def video_proc(path):
     if not ret:
       continue
 
-    signs, weather, conf, time_of_day = pipeline(frame)
+    signs, weather, conf, time_of_day = appPipeline.pipeline(frame)
 
     draw_signs(frame, signs)
 
