@@ -11,7 +11,7 @@ class AppPipeline:
   def __init__(self):
     self.weather = None
     self.weather_conf = None
-    self.frame_count = 0    
+    self.frame_count = 0
 
   def weather_check_block(self, frame):
     if self.frame_count % WEATHER_CHECK_INTERVAL == 1:
@@ -28,9 +28,6 @@ class AppPipeline:
       processed_frame = preprocess(self.weather, self.weather_conf, frame)
 
     signs = sign_tracker.update(processed_frame)
-
-    if self.weather_conf < 0.6:
-      return signs, 'normal', self.weather_conf, time_of_day
 
     return signs, self.weather, self.weather_conf, time_of_day
 
