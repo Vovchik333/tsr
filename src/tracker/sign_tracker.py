@@ -74,7 +74,7 @@ class SignTracker:
 
             if track_id not in self.tracks:
                 self.tracks[track_id] = {"hits": 1, "conf": conf}
-                return
+                continue
 
             track = self.tracks[track_id]
             track["hits"] += 1
