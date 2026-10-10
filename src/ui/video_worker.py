@@ -115,7 +115,7 @@ class VideoWorker(QThread):
                 played_since_resume = True
 
             # Process frame using the existing pipeline
-            signs, weather, conf, time_of_day = appPipeline.pipeline(frame)
+            signs, weather, conf, time_of_day = appPipeline.pipeline(frame, current_frame)
 
             # One list entry per tracked sign, the id tells apart two signs of the same class
             detected_list = [f"#{sign['track_id']} {sign_label(sign)}" for sign in signs]

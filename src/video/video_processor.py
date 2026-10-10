@@ -12,13 +12,16 @@ def video_proc(path):
     print(f'Camera {CAMERA_INDEX} not found')
     return
 
+  frame_idx = 0
+
   while(True):
     ret, frame = cap.read()
 
     if not ret:
       continue
 
-    signs, weather, conf, time_of_day = appPipeline.pipeline(frame)
+    signs, weather, conf, time_of_day = appPipeline.pipeline(frame, frame_idx)
+    frame_idx += 1
 
     draw_signs(frame, signs)
 
