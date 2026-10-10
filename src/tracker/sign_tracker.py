@@ -67,7 +67,18 @@ class SignTracker:
 
         for box in result.boxes.cpu().numpy():
             track_id = int(box.id[0])
-            self._record_detection(track_id, int(box.cls[0]), float(box.conf[0]))
+            class_id = int(box.cls[0])
+            conf = float(box.conf[0])
+
+            self.voting.vote(track_id, class_id, conf)
+
+            if track_id not in self.tracks:
+                self.tracks[track_id] = {"hits": 1, "conf": conf}
+                return
+
+            track = self.tracks[track_id]
+            track["hits"] += 1
+            track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
 
             if self._is_confirmed(track_id):
                 signs.append(self._sign(track_id, list(box.xyxy[0].astype(int)), predicted=False))
@@ -101,17 +112,6 @@ class SignTracker:
 
     def _is_confirmed(self, track_id):
         return track_id in self.tracks and self.tracks[track_id]["hits"] >= MIN_HITS
-
-    def _record_detection(self, track_id, class_id, conf):
-        self.voting.vote(track_id, class_id, conf)
-
-        if track_id not in self.tracks:
-            self.tracks[track_id] = {"hits": 1, "conf": conf}
-            return
-
-        track = self.tracks[track_id]
-        track["hits"] += 1
-        track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
 
     def _sign(self, track_id, box, predicted):
         return {
