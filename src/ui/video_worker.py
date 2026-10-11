@@ -5,8 +5,9 @@ import time
 from threading import Lock
 from PyQt5.QtCore import QThread, pyqtSignal
 
+from config.models_config import model
 from video.app_pipeline import appPipeline
-from video.drawing import draw_signs, sign_label
+from video.drawing import draw_signs
 from tracker.sign_tracker import sign_tracker
 from classifier.time_recognition import tr
 
@@ -16,7 +17,8 @@ class VideoWorker(QThread):
     weather_signal = pyqtSignal(int, str, float)
     time_signal = pyqtSignal(int, str)
     detection_signal = pyqtSignal(int, list)
-    progress_signal = pyqtSignal(int, int, int)
+    progress_signal = pyqtSignal(int, int, int, float)
+    seek_signal = pyqtSignal(int, int)
     fps_signal = pyqtSignal(int, float)
     ended_signal = pyqtSignal(int)
     error_signal = pyqtSignal(int, str)
@@ -29,6 +31,7 @@ class VideoWorker(QThread):
         self.run_id = 0
         self._seek_target = None
         self._at_end = False
+        self._tracking_run = 0
         self._state_lock = Lock()
 
     def start_video(self, path):
@@ -78,15 +81,12 @@ class VideoWorker(QThread):
                 if total_frames > 0:
                     seek_target = min(seek_target, total_frames - 1)
                 cap.set(cv2.CAP_PROP_POS_FRAMES, seek_target)
-                # The next frame no longer follows the previous one, so old tracks are invalid
-                sign_tracker.reset()
-                tr.reset()
-                appPipeline.reset()
+                self._reset_tracking(run_id, seek_target)
                 if self.is_paused:
                     seeked_while_paused = True
 
             current_frame = int(cap.get(cv2.CAP_PROP_POS_FRAMES))
-            self.progress_signal.emit(run_id, current_frame, total_frames)
+            self.progress_signal.emit(run_id, current_frame, total_frames, video_fps)
 
             if self.is_paused and not seeked_while_paused:
                 time.sleep(0.1)
@@ -100,9 +100,7 @@ class VideoWorker(QThread):
                     # Play pressed while already on the last frame: replay from the start
                     played_since_resume = True
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-                    sign_tracker.reset()
-                    tr.reset()
-                    appPipeline.reset()
+                    self._reset_tracking(run_id, 0)
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:
@@ -117,8 +115,8 @@ class VideoWorker(QThread):
             # Process frame using the existing pipeline
             signs, weather, conf, time_of_day = appPipeline.pipeline(frame, current_frame)
 
-            # One list entry per tracked sign, the id tells apart two signs of the same class
-            detected_list = [f"#{sign['track_id']} {sign_label(sign)}" for sign in signs]
+            # Built before drawing, so the sign thumbnails are cut from the clean frame
+            detected_list = [self._sign_entry(sign, frame, current_frame) for sign in signs]
 
             draw_signs(frame, signs)
 
@@ -140,6 +138,29 @@ class VideoWorker(QThread):
                 time.sleep(sleep_time)
 
         cap.release()
+
+    def _reset_tracking(self, run_id, frame_idx):
+        # The next frame no longer follows the previous one, so old tracks are invalid
+        sign_tracker.reset()
+        tr.reset()
+        appPipeline.reset()
+        # Track ids start over after a reset, the run number keeps them apart from earlier ones
+        self._tracking_run += 1
+        self.seek_signal.emit(run_id, frame_idx)
+
+    def _sign_entry(self, sign, frame, frame_idx):
+        x1, y1, x2, y2 = sign['box']
+        # A predicted box is only a guess of the position, so it is not used as a picture of the sign
+        crop = None if sign['predicted'] else frame[max(y1, 0):y2, max(x1, 0):x2].copy()
+
+        return {
+            "key": (self._tracking_run, sign['track_id']),
+            "name": model.names[sign['class_id']],
+            "conf": sign['conf'],
+            "predicted": sign['predicted'],
+            "frame": frame_idx,
+            "crop": crop,
+        }
 
     def stop(self):
         self._run_flag = False
