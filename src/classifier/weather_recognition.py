@@ -6,8 +6,8 @@ from classifier.constants import *
 from config.models_config import TORCH_DEVICE
 
 def build_model(architecture, classes_number):
-  if architecture == 'mobilenet_v3_large':
-    model = models.mobilenet_v3_large(weights=None)
+  if architecture == 'mobilenet_v3_small':
+    model = models.mobilenet_v3_small(weights=None)
     model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
   else:
     raise ValueError(f'Unknown weather model architecture: {architecture}')
