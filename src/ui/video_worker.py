@@ -1,3 +1,4 @@
+import logging
 import os
 import cv2
 import numpy as np
@@ -5,17 +6,15 @@ import time
 from threading import Lock
 from PyQt5.QtCore import QThread, pyqtSignal
 
-from config.models_config import model
-from video.app_pipeline import appPipeline
 from video.drawing import draw_signs
-from tracker.sign_tracker import sign_tracker
-from classifier.time_recognition import tr
+from video.result_writer import ResultWriter
+
+logger = logging.getLogger(__name__)
 
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
     change_pixmap_signal = pyqtSignal(int, np.ndarray)
-    weather_signal = pyqtSignal(int, str, float)
-    time_signal = pyqtSignal(int, str)
+    conditions_signal = pyqtSignal(int, str, float, str)   # Weather, classifier confidence, BN-statistics set
     detection_signal = pyqtSignal(int, list)
     progress_signal = pyqtSignal(int, int, int, float)
     seek_signal = pyqtSignal(int, int)
@@ -23,8 +22,11 @@ class VideoWorker(QThread):
     ended_signal = pyqtSignal(int)
     error_signal = pyqtSignal(int, str)
 
-    def __init__(self):
+    def __init__(self, pipeline, settings):
         super().__init__()
+        self.pipeline = pipeline
+        self.output = settings['output']
+        self.output_dir = settings['paths']['output_dir']
         self._run_flag = True
         self.video_path = None
         self.is_paused = False
@@ -65,6 +67,15 @@ class VideoWorker(QThread):
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         video_fps = cap.get(cv2.CAP_PROP_FPS)
         target_delay = 1.0 / video_fps if video_fps > 0 else 0.033
+        logger.info('Opened %s: %d frames, %.2f fps', self.video_path, total_frames, video_fps)
+
+        writer = None
+        if self.output['json'] or self.output['csv']:
+            writer = ResultWriter(self.output_dir, self.video_path, self.pipeline.names,
+                                  self.output['json'], self.output['csv'])
+        # Time spent in the pipeline, for the average processing speed logged when the run ends
+        self._processed_frames = 0
+        self._processing_time = 0.0
 
         prev_time = time.time()
         played_since_resume = False
@@ -106,19 +117,29 @@ class VideoWorker(QThread):
                     with self._state_lock:
                         self.is_paused = True
                         self._at_end = True
+                    self._log_speed()
                     self.ended_signal.emit(run_id)
                 continue
 
             if not seeked_while_paused:
                 played_since_resume = True
 
-            # Process frame using the existing pipeline
-            signs, weather, conf, time_of_day = appPipeline.pipeline(frame, current_frame)
+            try:
+                pipeline_start = time.perf_counter()
+                result = self.pipeline.pipeline(frame, current_frame)
+                self._processing_time += time.perf_counter() - pipeline_start
+                self._processed_frames += 1
+                if writer is not None:
+                    writer.write(result)
+            except Exception:
+                # One bad frame should not stop the video: log it and go on with the next one
+                logger.exception('Frame %d could not be processed, skipped', current_frame)
+                continue
 
             # Built before drawing, so the sign thumbnails are cut from the clean frame
-            detected_list = [self._sign_entry(sign, frame, current_frame) for sign in signs]
+            detected_list = [self._sign_entry(sign, frame, current_frame) for sign in result.signs]
 
-            draw_signs(frame, signs)
+            draw_signs(frame, result.signs, self.pipeline.names)
 
             # Calculate FPS
             curr_time = time.time()
@@ -126,8 +147,7 @@ class VideoWorker(QThread):
             prev_time = curr_time
 
             self.change_pixmap_signal.emit(run_id, frame)
-            self.weather_signal.emit(run_id, str(weather), float(conf))
-            self.time_signal.emit(run_id, str(time_of_day))
+            self.conditions_signal.emit(run_id, result.weather, result.weather_conf, result.bn_set)
             self.detection_signal.emit(run_id, detected_list)
             self.fps_signal.emit(run_id, fps)
 
@@ -138,12 +158,18 @@ class VideoWorker(QThread):
                 time.sleep(sleep_time)
 
         cap.release()
+        if writer is not None:
+            writer.close()
+        self._log_speed()
+
+    def _log_speed(self):
+        if self._processed_frames:
+            logger.info('Processed %d frames, average pipeline speed %.1f FPS', self._processed_frames,
+                        self._processed_frames / self._processing_time)
 
     def _reset_tracking(self, run_id, frame_idx):
         # The next frame no longer follows the previous one, so old tracks are invalid
-        sign_tracker.reset()
-        tr.reset()
-        appPipeline.reset()
+        self.pipeline.reset()
         # Track ids start over after a reset, the run number keeps them apart from earlier ones
         self._tracking_run += 1
         self.seek_signal.emit(run_id, frame_idx)
@@ -155,7 +181,7 @@ class VideoWorker(QThread):
 
         return {
             "key": (self._tracking_run, sign['track_id']),
-            "name": model.names[sign['class_id']],
+            "name": self.pipeline.names[sign['class_id']],
             "conf": sign['conf'],
             "predicted": sign['predicted'],
             "frame": frame_idx,

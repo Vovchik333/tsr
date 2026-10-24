@@ -28,3 +28,6 @@ processed_bdd/
 raw/
 
 *.zip
+
+output/
+logs/

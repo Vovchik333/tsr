@@ -121,7 +121,7 @@ class SeekSlider(QSlider):
         self.sliderMoved.emit(value)
 
 class App(QMainWindow):
-    def __init__(self):
+    def __init__(self, pipeline, settings):
         super().__init__()
         self.setWindowTitle("TSR Video Processor")
         self.resize(1280, 768)
@@ -178,7 +178,8 @@ class App(QMainWindow):
         conditions_layout.addWidget(conditions_title, 0, 0, 1, 2)
 
         self.weather_label = self._add_condition_row(conditions_layout, 1, "Weather")
-        self.time_of_day_label = self._add_condition_row(conditions_layout, 2, "Time of day")
+        self.weather_conf_label = self._add_condition_row(conditions_layout, 2, "Confidence")
+        self.bn_set_label = self._add_condition_row(conditions_layout, 3, "BN statistics")
 
         sidebar_main_layout.addWidget(conditions_frame)
 
@@ -254,10 +255,9 @@ class App(QMainWindow):
         QShortcut(QKeySequence(Qt.Key_Left), self, activated=lambda: self.seek_by(-SEEK_STEP_SECONDS))
         QShortcut(QKeySequence(Qt.Key_Right), self, activated=lambda: self.seek_by(SEEK_STEP_SECONDS))
 
-        self.worker = VideoWorker()
+        self.worker = VideoWorker(pipeline, settings)
         self.worker.change_pixmap_signal.connect(self.update_image)
-        self.worker.weather_signal.connect(self.update_weather)
-        self.worker.time_signal.connect(self.update_time)
+        self.worker.conditions_signal.connect(self.update_conditions)
         self.worker.detection_signal.connect(self.update_detections)
         self.worker.progress_signal.connect(self.update_progress)
         self.worker.seek_signal.connect(self.forget_signs_from)
@@ -310,8 +310,8 @@ class App(QMainWindow):
         self._total_frames = 0
         self._fps = 0.0
         self.video_label.setText(NO_VIDEO_TEXT)
-        self.weather_label.setText("N/A")
-        self.time_of_day_label.setText("N/A")
+        for label in (self.weather_label, self.weather_conf_label, self.bn_set_label):
+            label.setText("N/A")
         self.clear_signs()
         self.btn_play_pause.setText("Play")
         self.btn_play_pause.setEnabled(False)
@@ -373,15 +373,12 @@ class App(QMainWindow):
             return
         self.set_position(max(0, entry["first_frame"] - round(SIGN_LEAD_SECONDS * self._fps)))
 
-    def update_weather(self, run_id, weather, conf):
+    def update_conditions(self, run_id, weather, conf, bn_set):
         if run_id != self._run_id:
             return
-        self.weather_label.setText(f"{weather.capitalize()} ({conf * 100:.0f}%)")
-
-    def update_time(self, run_id, time_of_day):
-        if run_id != self._run_id:
-            return
-        self.time_of_day_label.setText(time_of_day.capitalize())
+        self.weather_label.setText(weather.capitalize())
+        self.weather_conf_label.setText(f"{conf * 100:.0f}%")
+        self.bn_set_label.setText(bn_set.capitalize())
 
     def update_detections(self, run_id, signs):
         if run_id != self._run_id:

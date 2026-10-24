@@ -1,47 +1,76 @@
+import time
+from dataclasses import dataclass, field
+
 import cv2
 
-from classifier.weather_recognition import wr
-from classifier.time_recognition import tr
-from preprocessing.frame_preprocessing import preprocess
-from tracker.sign_tracker import sign_tracker
+from classifier.weather_recognition import WeatherRecognition
+from classifier.weather_smoothing import WeatherSmoothing
+from detector.adaptive_detector import AdaptiveDetector
+from tracker.sign_tracker import SignTracker
 
-WEATHER_CHECK_INTERVAL = 240
-DETECTION_INTERVAL = 1      # Detection runs on every Nth frame, the frames in between reuse its signs
+
+@dataclass
+class FrameResult:
+    frame_id: int
+    weather: str            # ĉ_t, recognised condition after smoothing
+    weather_conf: float     # q_t, its smoothed confidence
+    bn_set: str             # BN-statistics set the detector ran with
+    signs: list
+    timings: dict = field(default_factory=dict)     # Seconds spent in each block, for the speed experiment
+
 
 class AppPipeline:
-  def __init__(self):
-    self.weather = None
-    self.weather_conf = None
-    self.signs = []
-    self.fresh = True   # Nothing processed since the last reset, so the next frame runs every block
+    """Weather classifier → smoothing → BN-set selection → detector → ByteTrack → weighted voting."""
 
-  def _weather_check_block(self, frame, frame_idx):
-    if self.fresh or frame_idx % WEATHER_CHECK_INTERVAL == 0:
-      self.weather, self.weather_conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    def __init__(self, settings):
+        classifier = settings['classifier']
+        voting = settings['voting']
+        tracking = settings['tracking']
 
-  def _detection_block(self, frame, frame_idx):
-    if not self.fresh and frame_idx % DETECTION_INTERVAL != 0:
-      return
+        self.classifier_interval = classifier['interval']
+        self.classifier = WeatherRecognition(settings['paths']['classifier'], settings['device'].torch,
+                                             classifier['class_map'])
+        self.smoothing = WeatherSmoothing(classifier['alpha'])
+        self.detector = AdaptiveDetector(settings)
+        self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
+                                   tracking['min_hits'], tracking['max_predicted_frames'])
+        self.names = self.detector.names
 
-    self.signs = sign_tracker.update(frame)
+        self.weather = None
+        self.weather_conf = None
+        self.fresh = True   # Nothing processed since the last reset, so the next frame runs the classifier
 
-  def pipeline(self, frame, frame_idx):
-    self._weather_check_block(frame, frame_idx)
-    time_of_day, _ = tr.predict(frame)
+    def _weather_block(self, frame, frame_idx):
+        if self.fresh or frame_idx % self.classifier_interval == 0:
+            probabilities = self.classifier.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            self.weather, self.weather_conf = self.smoothing.update(probabilities)
 
-    processed_frame = frame
-    if self.weather != 'normal':
-      processed_frame = preprocess(self.weather, self.weather_conf, frame)
+    def pipeline(self, frame, frame_idx):
+        timings = {}
 
-    self._detection_block(processed_frame, frame_idx)
-    self.fresh = False
+        start = time.perf_counter()
+        self._weather_block(frame, frame_idx)
+        timings['classifier'] = time.perf_counter() - start
 
-    return self.signs, self.weather, self.weather_conf, time_of_day
+        bn_set = self.detector.select_bn_set(self.weather, self.weather_conf)
 
-  def reset(self):
-    self.weather = None
-    self.weather_conf = None
-    self.signs = []
-    self.fresh = True
+        start = time.perf_counter()
+        boxes = self.detector.detect(frame)
+        timings['detector'] = time.perf_counter() - start
 
-appPipeline = AppPipeline()
+        start = time.perf_counter()
+        signs = self.tracker.update(boxes, frame, self.weather_conf)
+        timings['tracking'] = time.perf_counter() - start
+
+        self.fresh = False
+
+        return FrameResult(frame_idx, self.weather, self.weather_conf, bn_set, signs, timings)
+
+    def reset(self):
+        """The next frame does not follow the previous one: drop tracks, votes and the weather history."""
+        self.tracker.reset()
+        self.smoothing.reset()
+        self.detector.reset()
+        self.weather = None
+        self.weather_conf = None
+        self.fresh = True
