@@ -34,12 +34,8 @@ class WeatherRecognition:
     # Probabilities are returned in the order of WEATHER_CONDITIONS, whatever the checkpoint order is
     self.order = [conditions.index(condition) for condition in WEATHER_CONDITIONS]
 
-    self.temperature = float(checkpoint.get(CHECKPOINT_TEMPERATURE_KEY, 1.0))
-    if CHECKPOINT_TEMPERATURE_KEY not in checkpoint:
-      logger.warning('Classifier checkpoint has no temperature, probabilities are not calibrated (T = 1)')
-
     architecture = checkpoint.get(CHECKPOINT_ARCHITECTURE_KEY)
-    logger.info('Loaded weather classifier %s, classes %s, T = %.3f', architecture, checkpoint_classes, self.temperature)
+    logger.info('Loaded weather classifier %s, classes %s', architecture, checkpoint_classes)
 
     model = build_model(architecture, len(checkpoint_classes))
     model.load_state_dict(checkpoint[CHECKPOINT_STATE_DICT_KEY])
@@ -55,12 +51,12 @@ class WeatherRecognition:
     ])
 
   def predict(self, image):
-    """Calibrated probabilities softmax(z / T) of an RGB frame, in the order of WEATHER_CONDITIONS."""
+    """Softmax probabilities of an RGB frame, in the order of WEATHER_CONDITIONS."""
     img = Image.fromarray(image)
     img = self.inference_transform(img).unsqueeze(0).to(self.device)
 
     with torch.no_grad():
         logits = self.model(img)
-        probabilities = torch.softmax(logits / self.temperature, dim=DIMENSION)[0].cpu().numpy()
+        probabilities = torch.softmax(logits, dim=DIMENSION)[0].cpu().numpy()
 
     return probabilities[self.order]

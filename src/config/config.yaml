@@ -5,7 +5,7 @@ device: auto                # auto picks cuda, then mps, then cpu; or set cuda /
 
 paths:
   detector: best.pt
-  # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large with temperature); best_wrw.pth has no T
+  # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
   classifier: best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
   # One BN-statistics set per weather condition (bn_stats.ipynb); the base set is the one stored in the detector.
