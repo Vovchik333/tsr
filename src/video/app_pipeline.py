@@ -14,13 +14,13 @@ class FrameResult:
     frame_id: int
     weather: str            # ĉ_t, recognised condition after smoothing
     weather_conf: float     # q_t, its smoothed confidence
-    bn_set: str             # BN-statistics set the detector ran with
+    detector: str           # Detector that ran on the frame: base or the expert of a weather condition
     signs: list
     timings: dict = field(default_factory=dict)     # Seconds spent in each block, for the speed experiment
 
 
 class AppPipeline:
-    """Weather classifier → smoothing → BN-set selection → detector → ByteTrack → weighted voting."""
+    """Weather classifier → smoothing → detector selection → detector → ByteTrack → weighted voting."""
 
     def __init__(self, settings):
         classifier = settings['classifier']
@@ -52,7 +52,7 @@ class AppPipeline:
         self._weather_block(frame, frame_idx)
         timings['classifier'] = time.perf_counter() - start
 
-        bn_set = self.detector.select_bn_set(self.weather, self.weather_conf)
+        detector = self.detector.select(self.weather, self.weather_conf)
 
         start = time.perf_counter()
         boxes = self.detector.detect(frame)
@@ -64,7 +64,7 @@ class AppPipeline:
 
         self.fresh = False
 
-        return FrameResult(frame_idx, self.weather, self.weather_conf, bn_set, signs, timings)
+        return FrameResult(frame_idx, self.weather, self.weather_conf, detector, signs, timings)
 
     def reset(self):
         """The next frame does not follow the previous one: drop tracks, votes and the weather history."""

@@ -46,7 +46,7 @@ def main():
   writer = ResultWriter(settings['paths']['output_dir'], args.video, pipeline.names, output['json'], output['csv'])
 
   timings = defaultdict(float)
-  bn_sets = Counter()
+  detectors = Counter()
   frames = 0
   skipped = 0
   frame_idx = args.start
@@ -65,7 +65,7 @@ def main():
       skipped += 1
     else:
       frames += 1
-      bn_sets[result.bn_set] += 1
+      detectors[result.detector] += 1
       for block, seconds in result.timings.items():
         timings[block] += seconds
 
@@ -79,7 +79,7 @@ def main():
     per_block = ', '.join(f'{block} {seconds / frames * 1000:.1f} ms' for block, seconds in timings.items())
     logger.info('Processed %d frames (%d skipped) in %.1f s, %.1f FPS; per frame: %s',
                 frames, skipped, elapsed, frames / elapsed, per_block)
-    logger.info('Frames per BN-statistics set: %s', dict(bn_sets))
+    logger.info('Frames per detector: %s', dict(detectors))
 
 if __name__ == '__main__':
   main()

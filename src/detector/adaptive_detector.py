@@ -3,18 +3,17 @@ import logging
 import numpy as np
 from ultralytics import YOLO
 
-from config.settings import BASE_BN_SET, WEATHER_CONDITIONS
-from detector.bn_stats import apply_bn_stats, load_bn_stats
+from config.settings import BASE_DETECTOR, WEATHER_CONDITIONS
 
 logger = logging.getLogger(__name__)
 
 
 class AdaptiveDetector:
-    """YOLO26 detector with one pre-fused copy per BN-statistics set.
+    """YOLO26 detectors, one per weather condition, with the base detector as the fallback.
 
-    Ultralytics fuses every BatchNorm into the preceding convolution, after which the statistics can no longer
-    be swapped. So each set is applied to its own copy of the detector before fusing, and switching the set
-    only chooses which copy runs.
+    The base detector (trained on clean images) also serves clear weather. Every expert is fine-tuned from it on images
+    with the weather of its condition (weather_experts.ipynb). All detectors are loaded and fused at start-up, so
+    switching only chooses which one runs.
     """
 
     def __init__(self, settings):
@@ -31,51 +30,51 @@ class AdaptiveDetector:
             verbose=False,
         )
 
-        self.copies = {BASE_BN_SET: self._build_copy(paths['detector'], None)}
-        self.names = self.copies[BASE_BN_SET].names
+        self.detectors = {BASE_DETECTOR: self._load(paths['detector'])}
+        self.names = self.detectors[BASE_DETECTOR].names
 
         if len(self.names) != detector['num_classes']:
             raise ValueError(f'Detector has {len(self.names)} classes, config expects {detector["num_classes"]}')
 
         for condition in WEATHER_CONDITIONS:
-            stats_path = paths['bn_stats'].get(condition)
-            if stats_path is None or not stats_path.is_file():
-                logger.warning('No BN-statistics set for %s (%s), the base set is used instead', condition, stats_path)
+            path = paths['experts'].get(condition)
+            if path is None:
                 continue
-            try:
-                self.copies[condition] = self._build_copy(paths['detector'], load_bn_stats(stats_path))
-            except (ValueError, KeyError, RuntimeError) as error:
-                logger.error('BN-statistics set for %s is invalid, the base set is used instead: %s', condition, error)
+            if not path.is_file():
+                logger.warning('No detector for %s (%s), the base detector is used instead', condition, path)
+                continue
+            expert = self._load(path)
+            if expert.names != self.names:
+                logger.error('Detector for %s has other classes than the base detector, the base detector is used instead',
+                             condition)
+                continue
+            self.detectors[condition] = expert
 
-        logger.info('Detector copies ready: %s (imgsz %d, end2end %s)',
-                    ', '.join(self.copies), detector['imgsz'], detector['end2end'])
+        logger.info('Detectors ready: %s (imgsz %d, end2end %s)',
+                    ', '.join(self.detectors), detector['imgsz'], detector['end2end'])
 
-        self.bn_set = None
+        self.selected = None
 
-    def _build_copy(self, detector_path, stats):
-        copy = YOLO(str(detector_path))
-        if stats is not None:
-            apply_bn_stats(copy.model, stats)
-        copy.model.fuse(verbose=False)
-        # Sets up the predictor now, so the first switch to this copy does not stall the video
-        copy.predict(np.zeros((64, 64, 3), dtype=np.uint8), **self.predict_args)
-        return copy
+    def _load(self, path):
+        model = YOLO(str(path))
+        # Fuses the model and sets up the predictor now, so the first switch to it does not stall the video
+        model.predict(np.zeros((64, 64, 3), dtype=np.uint8), **self.predict_args)
+        return model
 
-    def select_bn_set(self, weather, confidence):
-        """The set of the recognised condition if the classifier is confident enough and the set exists, else base."""
-        selected = weather if confidence >= self.tau and weather in self.copies else BASE_BN_SET
+    def select(self, weather, confidence):
+        """The detector of the recognised condition if the classifier is confident enough and it exists, else base."""
+        selected = weather if confidence >= self.tau and weather in self.detectors else BASE_DETECTOR
 
-        if selected != self.bn_set:
-            logger.info('BN-statistics set: %s -> %s (weather %s, confidence %.2f)',
-                        self.bn_set, selected, weather, confidence)
-            self.bn_set = selected
+        if selected != self.selected:
+            logger.info('Detector: %s -> %s (weather %s, confidence %.2f)', self.selected, selected, weather, confidence)
+            self.selected = selected
 
         return selected
 
     def detect(self, frame):
-        """Detections of the copy chosen by the last select_bn_set call, as Ultralytics boxes on the CPU."""
-        result = self.copies[self.bn_set or BASE_BN_SET].predict(frame, **self.predict_args)[0]
+        """Detections of the detector chosen by the last select call, as Ultralytics boxes on the CPU."""
+        result = self.detectors[self.selected or BASE_DETECTOR].predict(frame, **self.predict_args)[0]
         return result.boxes.cpu().numpy()
 
     def reset(self):
-        self.bn_set = None
+        self.selected = None

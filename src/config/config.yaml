@@ -8,13 +8,12 @@ paths:
   # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
   classifier: best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
-  # One BN-statistics set per weather condition (bn_stats.ipynb); the base set is the one stored in the detector.
-  # A missing or invalid file makes that condition use the base set.
-  bn_stats:
-    clear: notebooks/object-detection/runs/bn_stats/bn_clear.pt
-    rain: notebooks/object-detection/runs/bn_stats/bn_rain.pt
-    fog: notebooks/object-detection/runs/bn_stats/bn_fog.pt
-    snow: notebooks/object-detection/runs/bn_stats/bn_snow.pt
+  # Expert detectors fine-tuned from best.pt on one weather each (weather_experts.ipynb). best.pt itself serves clear
+  # weather and is the fallback below τ; a missing file makes that condition use it too.
+  experts:
+    rain: notebooks/object-detection/runs/weather_experts/rain.pt
+    fog: notebooks/object-detection/runs/weather_experts/fog.pt
+    snow: notebooks/object-detection/runs/weather_experts/snow.pt
   output_dir: output
   log_dir: logs
 
@@ -27,7 +26,7 @@ detector:
 classifier:
   interval: 5               # k: the classifier runs on every k-th frame
   alpha: 0.3                # EMA coefficient of the probability smoothing
-  tau: 0.6                  # Smoothed confidence below which the base BN set is used
+  tau: 0.6                  # Smoothed confidence below which the base detector is used
   # Class names stored in the checkpoint -> weather conditions of the method.
   # weather_classifier.pth already uses clear / rain / fog / snow; the entries below are for best_wrw.pth
   class_map:

@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = Path(__file__).parent / 'config.yaml'
 
 WEATHER_CONDITIONS = ('clear', 'rain', 'fog', 'snow')
-BASE_BN_SET = 'base'
+BASE_DETECTOR = 'base'
 
 logger = logging.getLogger(__name__)
 
@@ -50,11 +50,11 @@ def load_settings(path=DEFAULT_CONFIG):
     paths = settings['paths']
     for key in ('detector', 'classifier', 'tracker', 'output_dir', 'log_dir'):
         paths[key] = _resolve(paths[key])
-    paths['bn_stats'] = {condition: _resolve(p) for condition, p in (paths.get('bn_stats') or {}).items()}
+    paths['experts'] = {condition: _resolve(p) for condition, p in (paths.get('experts') or {}).items()}
 
-    unknown = set(paths['bn_stats']) - set(WEATHER_CONDITIONS)
+    unknown = set(paths['experts']) - set(WEATHER_CONDITIONS)
     if unknown:
-        raise ValueError(f'BN-statistics sets for unknown conditions: {sorted(unknown)}')
+        raise ValueError(f'Detectors for unknown conditions: {sorted(unknown)}')
 
     settings['device'] = select_device(settings.get('device', 'auto'))
 
@@ -62,6 +62,6 @@ def load_settings(path=DEFAULT_CONFIG):
 
 
 def check_model_files(settings):
-    """Return the missing files the app cannot start without. Missing BN sets only fall back to the base set."""
+    """Return the missing files the app cannot start without. Missing weather detectors only fall back to the base one."""
     paths = settings['paths']
     return [str(paths[key]) for key in ('detector', 'classifier', 'tracker') if not paths[key].is_file()]

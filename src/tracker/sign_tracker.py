@@ -38,7 +38,7 @@ def _overlaps_any(box, signs):
 class SignTracker:
     """ByteTrack over the detections of whichever detector copy ran on the frame, plus weighted voting.
 
-    The tracker is kept apart from the detector copies, so switching the BN-statistics set keeps the tracks.
+    The tracker is kept apart from the detector copies, so switching the detector keeps the tracks.
     """
 
     def __init__(self, tracker_config, window, switch_frames, min_hits=MIN_HITS,

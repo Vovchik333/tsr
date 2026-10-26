@@ -3,7 +3,7 @@ from config.settings import WEATHER_CONDITIONS
 class WeatherSmoothing:
   """Exponential moving average of the classifier probabilities: p̄_t = α·p_t + (1 − α)·p̄_{t−1}.
 
-  Weather changes slowly, so one misclassified frame should not switch the BN-statistics set.
+  Weather changes slowly, so one misclassified frame should not switch the detector.
   """
 
   def __init__(self, alpha):
