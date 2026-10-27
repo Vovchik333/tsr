@@ -8,9 +8,10 @@ paths:
   # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
   classifier: best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
-  # Expert detectors fine-tuned from best.pt on one weather each (weather_experts.ipynb). best.pt itself serves clear
-  # weather and is the fallback below τ; a missing file makes that condition use it too.
+  # Expert detectors fine-tuned from best.pt on one weather each (weather_experts.ipynb); clear is fine-tuned on clean
+  # images only. best.pt is the fallback below τ; a missing file makes that condition use it too.
   experts:
+    clear: notebooks/object-detection/runs/weather_experts/clear.pt
     rain: notebooks/object-detection/runs/weather_experts/rain.pt
     fog: notebooks/object-detection/runs/weather_experts/fog.pt
     snow: notebooks/object-detection/runs/weather_experts/snow.pt
