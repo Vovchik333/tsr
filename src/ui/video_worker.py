@@ -139,7 +139,7 @@ class VideoWorker(QThread):
             # Built before drawing, so the sign thumbnails are cut from the clean frame
             detected_list = [self._sign_entry(sign, frame, current_frame) for sign in result.signs]
 
-            draw_signs(frame, result.signs, self.pipeline.names)
+            draw_signs(frame, result.signs, self.pipeline.labels)
 
             # Calculate FPS
             curr_time = time.time()
@@ -181,7 +181,8 @@ class VideoWorker(QThread):
 
         return {
             "key": (self._tracking_run, sign['track_id']),
-            "name": self.pipeline.names[sign['class_id']],
+            "name": self.pipeline.labels[sign['class_id']],
+            "code": self.pipeline.names[sign['class_id']],
             "conf": sign['conf'],
             "predicted": sign['predicted'],
             "frame": frame_idx,

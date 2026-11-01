@@ -1,0 +1,5 @@
+configuration,clean,fog,snow,rain,weather
+fixed 0.4,0.6693,0.6406,0.4216,0.4578,0.5067
+one tuned threshold,0.8307,0.803,0.6029,0.6239,0.6766
+oracle weather,0.733,0.7451,0.6614,0.6239,0.6768
+classifier mixture,0.7536,0.7564,0.562,0.5501,0.6228

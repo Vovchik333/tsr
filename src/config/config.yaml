@@ -9,6 +9,7 @@ paths:
   # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
   classifier: best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
+  sign_names: src/detector/sign_names.yaml   # Readable names of the DFG codes for the UI
   output_dir: output
   log_dir: logs
 
@@ -16,6 +17,7 @@ detector:
   imgsz: 1280
   conf: 0.1                 # Detector confidence threshold
   end2end: true             # One-to-one head without NMS; false uses the one-to-many head with NMS
+  duplicate_iou: 0.7        # A box overlapping a more confident one by more is a duplicate of the same sign
   num_classes: 200
 
 classifier:
@@ -32,6 +34,14 @@ classifier:
 tracking:
   min_hits: 3               # Detections a track needs before it is shown
   max_predicted_frames: 3   # Frames a missed sign is still shown at the predicted position
+  # Weather-adaptive ByteTrack threshold θ_t = Σ p̄_t(c)·θ_c, used as track_high_thresh and new_track_thresh.
+  # false keeps the fixed thresholds of bytetrack.yaml (the baseline of the experiments)
+  adaptive_thresholds: true
+  thresholds:               # θ_c, max F1 on DFG val per condition (threshold_selection.ipynb, 2026-11-01)
+    clear: 0.30
+    rain: 0.16
+    fog: 0.24
+    snow: 0.11              # The lowest value allowed (track_low_thresh is 0.1)
 
 voting:
   window: 5                 # N: observations kept per track; the class is locked after N observations

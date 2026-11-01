@@ -3,9 +3,11 @@ import time
 from dataclasses import dataclass, field
 
 import cv2
+import numpy as np
 
 from classifier.weather_recognition import WeatherRecognition
 from classifier.weather_smoothing import WeatherSmoothing
+from config.settings import WEATHER_CONDITIONS
 from detector.sign_detector import SignDetector
 from tracker.sign_tracker import SignTracker
 
@@ -18,11 +20,24 @@ class FrameResult:
     weather: str            # ĉ_t, recognised condition after smoothing
     weather_conf: float     # q_t, its smoothed confidence
     signs: list
+    track_thresh: float = None                      # θ_t, None with the fixed thresholds of bytetrack.yaml
     timings: dict = field(default_factory=dict)     # Seconds spent in each block, for the speed experiment
 
 
+def condition_thresholds(tracking):
+    """θ_c in the order of WEATHER_CONDITIONS, or None when the thresholds are fixed."""
+    if not tracking['adaptive_thresholds']:
+        return None
+
+    thresholds = tracking['thresholds']
+    if set(thresholds) != set(WEATHER_CONDITIONS):
+        raise ValueError(f'tracking.thresholds must name {list(WEATHER_CONDITIONS)}, got {list(thresholds)}')
+
+    return np.array([thresholds[condition] for condition in WEATHER_CONDITIONS])
+
+
 class AppPipeline:
-    """Weather classifier → smoothing → detector → ByteTrack → weighted voting."""
+    """Weather classifier → smoothing → detector → ByteTrack with the weather threshold → weighted voting."""
 
     def __init__(self, settings):
         classifier = settings['classifier']
@@ -36,10 +51,15 @@ class AppPipeline:
         self.detector = SignDetector(settings)
         self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
                                    tracking['min_hits'], tracking['max_predicted_frames'])
+        self.thresholds = condition_thresholds(tracking)
+        if self.thresholds is not None:
+            self.tracker.check_threshold(self.thresholds.min())
         self.names = self.detector.names
+        self.labels = self.detector.labels
 
         self.weather = None
         self.weather_conf = None
+        self.track_thresh = None
         self.fresh = True   # Nothing processed since the last reset, so the next frame runs the classifier
 
     def _weather_block(self, frame, frame_idx):
@@ -47,8 +67,12 @@ class AppPipeline:
             probabilities = self.classifier.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
             previous = self.weather
             self.weather, self.weather_conf = self.smoothing.update(probabilities)
+            if self.thresholds is not None:
+                # Expected threshold under the smoothed probabilities: an unsure classifier pulls it to the mean
+                self.track_thresh = float(self.smoothing.probabilities @ self.thresholds)
             if self.weather != previous:
-                logger.info('Weather: %s -> %s (confidence %.2f)', previous, self.weather, self.weather_conf)
+                logger.info('Weather: %s -> %s (confidence %.2f, track threshold %s)', previous, self.weather,
+                            self.weather_conf, 'fixed' if self.track_thresh is None else f'{self.track_thresh:.2f}')
 
     def pipeline(self, frame, frame_idx):
         timings = {}
@@ -62,12 +86,12 @@ class AppPipeline:
         timings['detector'] = time.perf_counter() - start
 
         start = time.perf_counter()
-        signs = self.tracker.update(boxes, frame, self.weather_conf)
+        signs = self.tracker.update(boxes, frame, self.weather_conf, self.track_thresh)
         timings['tracking'] = time.perf_counter() - start
 
         self.fresh = False
 
-        return FrameResult(frame_idx, self.weather, self.weather_conf, signs, timings)
+        return FrameResult(frame_idx, self.weather, self.weather_conf, signs, self.track_thresh, timings)
 
     def reset(self):
         """The next frame does not follow the previous one: drop tracks, votes and the weather history."""
@@ -75,4 +99,5 @@ class AppPipeline:
         self.smoothing.reset()
         self.weather = None
         self.weather_conf = None
+        self.track_thresh = None
         self.fresh = True

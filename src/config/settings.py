@@ -47,7 +47,7 @@ def load_settings(path=DEFAULT_CONFIG):
         settings = yaml.safe_load(file)
 
     paths = settings['paths']
-    for key in ('detector', 'classifier', 'tracker', 'output_dir', 'log_dir'):
+    for key in ('detector', 'classifier', 'tracker', 'sign_names', 'output_dir', 'log_dir'):
         paths[key] = _resolve(paths[key])
 
     settings['device'] = select_device(settings.get('device', 'auto'))

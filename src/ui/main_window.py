@@ -390,7 +390,8 @@ class App(QMainWindow):
 
         for sign in signs:
             entry = self._history.get(sign["key"]) or self._add_sign(sign)
-            entry.update(name=sign["name"], conf=sign["conf"], predicted=sign["predicted"], last_frame=sign["frame"])
+            entry.update(name=sign["name"], code=sign["code"], conf=sign["conf"], predicted=sign["predicted"],
+                         last_frame=sign["frame"])
             self._update_thumbnail(entry, sign["crop"])
             self._show_sign(entry, in_view=True)
 
@@ -412,7 +413,7 @@ class App(QMainWindow):
         return entry
 
     def _show_sign(self, entry, in_view):
-        details = f"{format_time(entry['first_frame'], self._fps)}  ·  {entry['conf'] * 100:.0f}%"
+        details = f"{entry['code']}  ·  {format_time(entry['first_frame'], self._fps)}  ·  {entry['conf'] * 100:.0f}%"
         if in_view:
             details += "  ·  predicted" if entry["predicted"] else "  ·  in view"
 
