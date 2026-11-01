@@ -5,7 +5,7 @@
 System designed for Traffic Sign Recognition in Video Stream.
 
 ## Project Structure
-
+```
 |-- notebooks/
 |-- src/
 |   |-- google_drive
@@ -13,7 +13,7 @@ System designed for Traffic Sign Recognition in Video Stream.
 |   |-- video/
 |   |-- main.py
 |-- tests/
-
+```
 ## Run
 
 cd tsr
