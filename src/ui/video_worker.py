@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 class VideoWorker(QThread):
     # Every signal carries the run id first, so the UI can drop signals from a stopped run
     change_pixmap_signal = pyqtSignal(int, np.ndarray)
-    conditions_signal = pyqtSignal(int, str, float, str)   # Weather, classifier confidence, detector
+    conditions_signal = pyqtSignal(int, str, float)   # Weather, classifier confidence
     detection_signal = pyqtSignal(int, list)
     progress_signal = pyqtSignal(int, int, int, float)
     seek_signal = pyqtSignal(int, int)
@@ -147,7 +147,7 @@ class VideoWorker(QThread):
             prev_time = curr_time
 
             self.change_pixmap_signal.emit(run_id, frame)
-            self.conditions_signal.emit(run_id, result.weather, result.weather_conf, result.detector)
+            self.conditions_signal.emit(run_id, result.weather, result.weather_conf)
             self.detection_signal.emit(run_id, detected_list)
             self.fps_signal.emit(run_id, fps)
 

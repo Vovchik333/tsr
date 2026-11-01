@@ -2,19 +2,32 @@
 
 ## Description
 
-System designed for Traffic Sign Recognition in Video Stream.
+Adaptive traffic sign recognition in a video stream in adverse weather (clear, rain, fog, snow; daytime).
+One YOLO26 detector fine-tuned on clean images and images with rain, fog and snow finds the signs; they are tracked with ByteTrack
+and their class is stabilised by weighted voting (weight = detector confidence × weather-classifier confidence).
 
 ## Project Structure
 
-|-- notebooks/
+|-- docs/thesis-spec.md     design the thesis describes
+|-- notebooks/              training and experiments (Colab)
 |-- src/
-|   |-- google_drive
-|   |-- ml/
-|   |-- video/
-|   |-- main.py
+|   |-- classifier/         weather classifier and probability smoothing
+|   |-- config/             config.yaml with all parameters, settings, logging
+|   |-- detector/           all-weather sign detector
+|   |-- tracker/            ByteTrack and weighted voting
+|   |-- ui/                 PyQt5 app
+|   |-- video/              pipeline, drawing, JSON/CSV output
+|   |-- main.py             app
+|   |-- process_video.py    headless run with speed log
 |-- tests/
 
 ## Run
 
 cd tsr
-python src/main.py
+python src/main.py [--config src/config/config.yaml]
+
+Headless, for experiments:
+
+python src/process_video.py test_videos/fog_day.mp4 --max-frames 900
+
+Results go to `output/` (`.jsonl` with one frame per line and `.csv` with one row per sign), logs to `logs/tsr.log`.

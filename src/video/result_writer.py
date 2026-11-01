@@ -6,7 +6,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-CSV_COLUMNS = ['frame_id', 'weather', 'weather_confidence', 'detector', 'track_id',
+CSV_COLUMNS = ['frame_id', 'weather', 'weather_confidence', 'track_id',
                'x_min', 'y_min', 'x_max', 'y_max', 'class_id', 'confidence', 'final_class_id']
 
 
@@ -46,7 +46,6 @@ class ResultWriter:
                 'frame_id': result.frame_id,
                 'weather': result.weather,
                 'weather_confidence': round(result.weather_conf, 4),
-                'detector': result.detector,
                 'signs': [self._sign_json(sign) for sign in signs],
             }
             self.json_file.write(json.dumps(frame, ensure_ascii=False) + '\n')
@@ -55,7 +54,7 @@ class ResultWriter:
             for sign in signs:
                 final = sign['final_class_id']
                 self.csv_writer.writerow([
-                    result.frame_id, result.weather, round(result.weather_conf, 4), result.detector, sign['track_id'],
+                    result.frame_id, result.weather, round(result.weather_conf, 4), sign['track_id'],
                     *sign['box'], sign['detected_class_id'], round(sign['detected_conf'], 4),
                     '' if final is None else final,
                 ])

@@ -36,10 +36,7 @@ def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    """ByteTrack over the detections of whichever detector copy ran on the frame, plus weighted voting.
-
-    The tracker is kept apart from the detector copies, so switching the detector keeps the tracks.
-    """
+    """ByteTrack over the detections of the frame, plus weighted voting."""
 
     def __init__(self, tracker_config, window, switch_frames, min_hits=MIN_HITS,
                  max_predicted_frames=MAX_PREDICTED_FRAMES):

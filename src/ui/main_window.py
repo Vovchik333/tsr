@@ -179,7 +179,6 @@ class App(QMainWindow):
 
         self.weather_label = self._add_condition_row(conditions_layout, 1, "Weather")
         self.weather_conf_label = self._add_condition_row(conditions_layout, 2, "Confidence")
-        self.detector_label = self._add_condition_row(conditions_layout, 3, "Detector")
 
         sidebar_main_layout.addWidget(conditions_frame)
 
@@ -310,7 +309,7 @@ class App(QMainWindow):
         self._total_frames = 0
         self._fps = 0.0
         self.video_label.setText(NO_VIDEO_TEXT)
-        for label in (self.weather_label, self.weather_conf_label, self.detector_label):
+        for label in (self.weather_label, self.weather_conf_label):
             label.setText("N/A")
         self.clear_signs()
         self.btn_play_pause.setText("Play")
@@ -373,12 +372,11 @@ class App(QMainWindow):
             return
         self.set_position(max(0, entry["first_frame"] - round(SIGN_LEAD_SECONDS * self._fps)))
 
-    def update_conditions(self, run_id, weather, conf, detector):
+    def update_conditions(self, run_id, weather, conf):
         if run_id != self._run_id:
             return
         self.weather_label.setText(weather.capitalize())
         self.weather_conf_label.setText(f"{conf * 100:.0f}%")
-        self.detector_label.setText(detector.capitalize())
 
     def update_detections(self, run_id, signs):
         if run_id != self._run_id:

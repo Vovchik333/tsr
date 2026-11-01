@@ -4,17 +4,11 @@
 device: auto                # auto picks cuda, then mps, then cpu; or set cuda / mps / cpu
 
 paths:
-  detector: best.pt
+  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (weather_experts.ipynb)
+  detector: notebooks/object-detection/runs/weather_experts/all_weather.pt
   # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
   classifier: best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
-  # Expert detectors fine-tuned from best.pt on one weather each (weather_experts.ipynb); clear is fine-tuned on clean
-  # images only. best.pt is the fallback below τ; a missing file makes that condition use it too.
-  experts:
-    clear: notebooks/object-detection/runs/weather_experts/clear.pt
-    rain: notebooks/object-detection/runs/weather_experts/rain.pt
-    fog: notebooks/object-detection/runs/weather_experts/fog.pt
-    snow: notebooks/object-detection/runs/weather_experts/snow.pt
   output_dir: output
   log_dir: logs
 
@@ -27,7 +21,6 @@ detector:
 classifier:
   interval: 5               # k: the classifier runs on every k-th frame
   alpha: 0.3                # EMA coefficient of the probability smoothing
-  tau: 0.6                  # Smoothed confidence below which the base detector is used
   # Class names stored in the checkpoint -> weather conditions of the method.
   # weather_classifier.pth already uses clear / rain / fog / snow; the entries below are for best_wrw.pth
   class_map:
