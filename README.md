@@ -7,9 +7,8 @@ One YOLO26 detector fine-tuned on clean images and images with rain, fog and sno
 and their class is stabilised by weighted voting (weight = detector confidence Ã— weather-classifier confidence).
 
 ## Project Structure
-
-|-- docs/thesis-spec.md     design the thesis describes
-|-- notebooks/              training and experiments (Colab)
+```
+|-- notebooks/
 |-- src/
 |   |-- classifier/         weather classifier and probability smoothing
 |   |-- config/             config.yaml with all parameters, settings, logging
@@ -20,7 +19,7 @@ and their class is stabilised by weighted voting (weight = detector confidence Ã
 |   |-- main.py             app
 |   |-- process_video.py    headless run with speed log
 |-- tests/
-
+```
 ## Run
 
 cd tsr
