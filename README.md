@@ -9,7 +9,8 @@ whose detection threshold follows the weather recognised by the classifier, and 
 
 ## Project Structure
 ```
-|-- notebooks/
+|-- docs/thesis-spec.md     design the thesis describes
+|-- notebooks/              training and experiments (Colab)
 |-- src/
 |   |-- classifier/         weather classifier and probability smoothing
 |   |-- config/             config.yaml with all parameters, settings, logging
