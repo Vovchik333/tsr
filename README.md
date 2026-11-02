@@ -10,6 +10,7 @@ whose detection threshold follows the weather recognised by the classifier, and 
 ## Project Structure
 ```
 |-- docs/thesis-spec.md     design the thesis describes
+|-- models/                 model weights of the app and the notebooks (not in git, see models/README.md)
 |-- notebooks/              training and experiments (Colab)
 |-- src/
 |   |-- classifier/         weather classifier and probability smoothing
@@ -20,7 +21,6 @@ whose detection threshold follows the weather recognised by the classifier, and 
 |   |-- video/              pipeline, drawing, JSON/CSV output
 |   |-- main.py             app
 |   |-- process_video.py    headless run with speed log
-|-- tests/
 ```
 ## Run
 

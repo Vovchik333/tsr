@@ -4,7 +4,7 @@ SEED = 0
 
 # ----------------------- models
 
-MODEL_PATH = Path('../../best.pt')
+MODEL_PATH = Path('../../models/best.pt')
 
 # ----------------------- datasets
 
