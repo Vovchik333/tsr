@@ -4,6 +4,7 @@ import os
 import shutil
 import cv2
 import zlib
+import csv
 
 from collections import Counter
 from pathlib import Path
@@ -18,7 +19,7 @@ def read_image(path):
   return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 def image_seed(items):
-  return zlib.crc32('/'.join(items).encode()) & 0xFFFFFFFF
+  return zlib.crc32('/'.join(map(str, items)).encode()) & 0xFFFFFFFF
 
 # ----------------------- plot utils
 
