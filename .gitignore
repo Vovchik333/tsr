@@ -35,3 +35,4 @@ logs/
 # Cached detector and classifier outputs of threshold_selection.ipynb
 predictions/
 docs/
+legacy/
