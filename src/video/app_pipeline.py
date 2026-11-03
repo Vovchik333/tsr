@@ -1,47 +1,103 @@
+import logging
+import time
+from dataclasses import dataclass, field
+
 import cv2
+import numpy as np
 
-from classifier.weather_recognition import wr
-from classifier.time_recognition import tr
-from preprocessing.frame_preprocessing import preprocess
-from tracker.sign_tracker import sign_tracker
+from classifier.weather_recognition import WeatherRecognition
+from classifier.weather_smoothing import WeatherSmoothing
+from config.settings import WEATHER_CONDITIONS
+from detector.sign_detector import SignDetector
+from tracker.sign_tracker import SignTracker
 
-WEATHER_CHECK_INTERVAL = 240
-DETECTION_INTERVAL = 1      # Detection runs on every Nth frame, the frames in between reuse its signs
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class FrameResult:
+    frame_id: int
+    weather: str            # ĉ_t, recognised condition after smoothing
+    weather_conf: float     # q_t, its smoothed confidence
+    signs: list
+    track_thresh: float = None                      # θ_t, None with the fixed thresholds of bytetrack.yaml
+    timings: dict = field(default_factory=dict)     # Seconds spent in each block, for the speed experiment
+
+
+def condition_thresholds(tracking):
+    """θ_c in the order of WEATHER_CONDITIONS, or None when the thresholds are fixed."""
+    if not tracking['adaptive_thresholds']:
+        return None
+
+    thresholds = tracking['thresholds']
+    if set(thresholds) != set(WEATHER_CONDITIONS):
+        raise ValueError(f'tracking.thresholds must name {list(WEATHER_CONDITIONS)}, got {list(thresholds)}')
+
+    return np.array([thresholds[condition] for condition in WEATHER_CONDITIONS])
+
 
 class AppPipeline:
-  def __init__(self):
-    self.weather = None
-    self.weather_conf = None
-    self.signs = []
-    self.fresh = True   # Nothing processed since the last reset, so the next frame runs every block
+    """Weather classifier → smoothing → detector → ByteTrack with the weather threshold → weighted voting."""
 
-  def _weather_check_block(self, frame, frame_idx):
-    if self.fresh or frame_idx % WEATHER_CHECK_INTERVAL == 0:
-      self.weather, self.weather_conf = wr.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    def __init__(self, settings):
+        classifier = settings['classifier']
+        voting = settings['voting']
+        tracking = settings['tracking']
 
-  def _detection_block(self, frame, frame_idx):
-    if not self.fresh and frame_idx % DETECTION_INTERVAL != 0:
-      return
+        self.classifier_interval = classifier['interval']
+        self.classifier = WeatherRecognition(settings['paths']['classifier'], settings['device'].torch,
+                                             classifier['class_map'])
+        self.smoothing = WeatherSmoothing(classifier['alpha'])
+        self.detector = SignDetector(settings)
+        self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
+                                   tracking['min_hits'], tracking['max_predicted_frames'])
+        self.thresholds = condition_thresholds(tracking)
+        if self.thresholds is not None:
+            self.tracker.check_threshold(self.thresholds.min())
+        self.names = self.detector.names
+        self.labels = self.detector.labels
 
-    self.signs = sign_tracker.update(frame)
+        self.weather = None
+        self.weather_conf = None
+        self.track_thresh = None
+        self.fresh = True   # Nothing processed since the last reset, so the next frame runs the classifier
 
-  def pipeline(self, frame, frame_idx):
-    self._weather_check_block(frame, frame_idx)
-    time_of_day, _ = tr.predict(frame)
+    def _weather_block(self, frame, frame_idx):
+        if self.fresh or frame_idx % self.classifier_interval == 0:
+            probabilities = self.classifier.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            previous = self.weather
+            self.weather, self.weather_conf = self.smoothing.update(probabilities)
+            if self.thresholds is not None:
+                # Expected threshold under the smoothed probabilities: an unsure classifier pulls it to the mean
+                self.track_thresh = float(self.smoothing.probabilities @ self.thresholds)
+            if self.weather != previous:
+                logger.info('Weather: %s -> %s (confidence %.2f, track threshold %s)', previous, self.weather,
+                            self.weather_conf, 'fixed' if self.track_thresh is None else f'{self.track_thresh:.2f}')
 
-    processed_frame = frame
-    if self.weather != 'normal':
-      processed_frame = preprocess(self.weather, self.weather_conf, frame)
+    def pipeline(self, frame, frame_idx):
+        timings = {}
 
-    self._detection_block(processed_frame, frame_idx)
-    self.fresh = False
+        start = time.perf_counter()
+        self._weather_block(frame, frame_idx)
+        timings['classifier'] = time.perf_counter() - start
 
-    return self.signs, self.weather, self.weather_conf, time_of_day
+        start = time.perf_counter()
+        boxes = self.detector.detect(frame)
+        timings['detector'] = time.perf_counter() - start
 
-  def reset(self):
-    self.weather = None
-    self.weather_conf = None
-    self.signs = []
-    self.fresh = True
+        start = time.perf_counter()
+        signs = self.tracker.update(boxes, frame, self.weather_conf, self.track_thresh)
+        timings['tracking'] = time.perf_counter() - start
 
-appPipeline = AppPipeline()
+        self.fresh = False
+
+        return FrameResult(frame_idx, self.weather, self.weather_conf, signs, self.track_thresh, timings)
+
+    def reset(self):
+        """The next frame does not follow the previous one: drop tracks, votes and the weather history."""
+        self.tracker.reset()
+        self.smoothing.reset()
+        self.weather = None
+        self.weather_conf = None
+        self.track_thresh = None
+        self.fresh = True

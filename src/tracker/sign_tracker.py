@@ -1,9 +1,7 @@
-from pathlib import Path
+from ultralytics.trackers.byte_tracker import BYTETracker
+from ultralytics.utils import YAML, IterableSimpleNamespace
 
-from config.models_config import model, COMMON_DETECTION_CONFIG
 from tracker.weighted_voting import WeightedVoting
-
-TRACKER_CONFIG = str(Path(__file__).parent / "bytetrack.yaml")
 
 MIN_HITS = 3                # Detections a track needs before it is shown, filters out one-frame false positives
 MAX_PREDICTED_FRAMES = 3    # Frames a missed sign is still shown at the position predicted by the tracker
@@ -27,70 +25,87 @@ def _touches_border(box, frame_shape):
 
     return x1 <= 0 or y1 <= 0 or x2 >= width - 1 or y2 >= height - 1
 
+def _clip_box(box, frame_shape):
+    height, width = frame_shape[:2]
+    x1, y1, x2, y2 = (int(v) for v in box)
+
+    return [min(max(x1, 0), width - 1), min(max(y1, 0), height - 1),
+            min(max(x2, 0), width - 1), min(max(y2, 0), height - 1)]
+
 def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    def __init__(self):
-        self.voting = WeightedVoting()
+    """ByteTrack over the detections of the frame, plus weighted voting."""
+
+    def __init__(self, tracker_config, window, switch_frames, min_hits=MIN_HITS,
+                 max_predicted_frames=MAX_PREDICTED_FRAMES):
+        self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
+        self.voting = WeightedVoting(window, switch_frames)
+        self.min_hits = min_hits
+        self.max_predicted_frames = max_predicted_frames
         self.tracks = {}
 
-    def update(self, frame):
-        result = model.track(
-            frame,
-            tracker=TRACKER_CONFIG,
-            persist=True,
-            **COMMON_DETECTION_CONFIG,
-            agnostic_nms=True   # One box per sign: without it two classes can both be reported on the same sign
-        )[0]
+    def check_threshold(self, threshold):
+        """Raise if a weather threshold would leave no room for the second, low-score stage of ByteTrack."""
+        if threshold <= self.tracker.args.track_low_thresh:
+            raise ValueError(f'Track threshold {threshold} must be above track_low_thresh '
+                             f'{self.tracker.args.track_low_thresh}')
 
-        tracker = model.predictor.trackers[0]
+    def update(self, boxes, frame, weather_conf, track_thresh=None):
+        """Signs of the frame from the detector boxes; every detection votes with weight s · q.
 
-        signs = self._detected_signs(result)
-        signs += self._predicted_signs(tracker, signs, frame.shape)
-        self._forget_removed(tracker)
+        track_thresh, the weather threshold θ_t, replaces track_high_thresh and new_track_thresh of the config;
+        ByteTrack reads both on every update.
+        """
+        if track_thresh is not None:
+            self.tracker.args.track_high_thresh = track_thresh
+            self.tracker.args.new_track_thresh = track_thresh
+
+        tracks = self.tracker.update(boxes, frame)
+
+        signs = self._detected_signs(tracks, boxes, frame.shape, weather_conf)
+        signs += self._predicted_signs(signs, frame.shape)
+        self._forget_removed()
 
         return signs
 
     def reset(self):
-        for tracker in getattr(model.predictor, "trackers", []):
-            tracker.reset()
-        
+        self.tracker.reset()
         self.voting.reset()
         self.tracks.clear()
 
-    def _detected_signs(self, result):
-        if not result.boxes or not result.boxes.is_track:
-            return []
-
+    def _detected_signs(self, tracks, boxes, frame_shape, weather_conf):
         signs = []
 
-        for box in result.boxes.cpu().numpy():
-            track_id = int(box.id[0])
-            class_id = int(box.cls[0])
-            conf = float(box.conf[0])
+        # Each row: x1, y1, x2, y2, track id, score, class, index of the detection it was matched to
+        for row in tracks:
+            track_id = int(row[4])
+            detection = int(row[7])
+            class_id = int(boxes.cls[detection])
+            conf = float(boxes.conf[detection])
 
-            self.voting.vote(track_id, class_id, conf)
+            self.voting.vote(track_id, class_id, conf, weather_conf)
 
             if track_id not in self.tracks:
                 self.tracks[track_id] = {"hits": 1, "conf": conf}
-                continue
-
-            track = self.tracks[track_id]
-            track["hits"] += 1
-            track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
+            else:
+                track = self.tracks[track_id]
+                track["hits"] += 1
+                track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
 
             if self._is_confirmed(track_id):
-                signs.append(self._sign(track_id, list(box.xyxy[0].astype(int)), predicted=False))
+                box = _clip_box(boxes.xyxy[detection], frame_shape)
+                signs.append(self._sign(track_id, box, predicted=False, detected_class=class_id, detected_conf=conf))
 
         return signs
 
-    def _predicted_signs(self, tracker, detected, frame_shape):
+    def _predicted_signs(self, detected, frame_shape):
         signs = []
 
-        for track in tracker.lost_stracks:
+        for track in self.tracker.lost_stracks:
             track_id = int(track.track_id)
-            frames_lost = tracker.frame_id - track.end_frame
+            frames_lost = self.tracker.frame_id - track.end_frame
             box = [int(v) for v in track.xyxy]
 
             if self._is_missed(track_id, frames_lost, box, detected, frame_shape):
@@ -101,7 +116,7 @@ class SignTracker:
     def _is_missed(self, track_id, frames_lost, box, detected, frame_shape):
         if not self._is_confirmed(track_id):
             return False
-        if frames_lost > MAX_PREDICTED_FRAMES:
+        if frames_lost > self.max_predicted_frames:
             return False
         if _touches_border(box, frame_shape):
             return False
@@ -111,23 +126,23 @@ class SignTracker:
         return True
 
     def _is_confirmed(self, track_id):
-        return track_id in self.tracks and self.tracks[track_id]["hits"] >= MIN_HITS
+        return track_id in self.tracks and self.tracks[track_id]["hits"] >= self.min_hits
 
-    def _sign(self, track_id, box, predicted):
+    def _sign(self, track_id, box, predicted, detected_class=None, detected_conf=None):
         return {
             "box": box,
             "conf": self.tracks[track_id]["conf"],
             "class_id": self.voting.winner(track_id),
+            "final_class_id": self.voting.final(track_id),
+            "detected_class_id": detected_class,    # Detector output of this frame, None for a predicted box
+            "detected_conf": detected_conf,
             "track_id": track_id,
             "predicted": predicted
         }
 
-    def _forget_removed(self, tracker):
-        alive = {track.track_id for track in tracker.tracked_stracks + tracker.lost_stracks}
+    def _forget_removed(self):
+        alive = {track.track_id for track in self.tracker.tracked_stracks + self.tracker.lost_stracks}
 
         for track_id in self.tracks.keys() - alive:
             del self.tracks[track_id]
             self.voting.forget(track_id)
-
-
-sign_tracker = SignTracker()

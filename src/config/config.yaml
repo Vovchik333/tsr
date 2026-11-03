@@ -1,0 +1,52 @@
+# Parameters of the adaptive traffic sign recognition method.
+# Relative paths are resolved from the project root (the folder that contains src/).
+
+device: auto                # auto picks cuda, then mps, then cpu; or set cuda / mps / cpu
+
+paths:
+  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (weather_experts.ipynb)
+  detector: notebooks/object-detection/runs/weather_experts/all_weather.pt
+  # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
+  classifier: best_wrw.pth
+  tracker: src/tracker/bytetrack.yaml
+  sign_names: src/detector/sign_names.yaml   # Readable names of the DFG codes for the UI
+  output_dir: output
+  log_dir: logs
+
+detector:
+  imgsz: 1280
+  conf: 0.1                 # Detector confidence threshold
+  end2end: true             # One-to-one head without NMS; false uses the one-to-many head with NMS
+  duplicate_iou: 0.7        # A box overlapping a more confident one by more is a duplicate of the same sign
+  num_classes: 200
+
+classifier:
+  interval: 5               # k: the classifier runs on every k-th frame
+  alpha: 0.3                # EMA coefficient of the probability smoothing
+  # Class names stored in the checkpoint -> weather conditions of the method.
+  # weather_classifier.pth already uses clear / rain / fog / snow; the entries below are for best_wrw.pth
+  class_map:
+    normal: clear
+    rainy: rain
+    foggy: fog
+    snowy: snow
+
+tracking:
+  min_hits: 3               # Detections a track needs before it is shown
+  max_predicted_frames: 3   # Frames a missed sign is still shown at the predicted position
+  # Weather-adaptive ByteTrack threshold θ_t = Σ p̄_t(c)·θ_c, used as track_high_thresh and new_track_thresh.
+  # false keeps the fixed thresholds of bytetrack.yaml (the baseline of the experiments)
+  adaptive_thresholds: true
+  thresholds:               # θ_c, max F1 on DFG val per condition (threshold_selection.ipynb, 2026-11-01)
+    clear: 0.30
+    rain: 0.16
+    fog: 0.24
+    snow: 0.11              # The lowest value allowed (track_low_thresh is 0.1)
+
+voting:
+  window: 5                 # N: observations kept per track; the class is locked after N observations
+  switch_frames: 3          # M: consecutive frames another class must win to replace the locked one
+
+output:
+  json: true                # JSON Lines, one FrameResult object per processed frame
+  csv: true                 # One row per detected sign

@@ -1,69 +1,77 @@
 from collections import defaultdict, deque
 
-# Temporal stabilization from Mishra & Lone (2026), "Beyond Benchmarks: Continuous Edge Inference
-# for Fine-Grained Roadside Perception", Sec. 4.5: confidence-weighted voting over a short window,
-# plus a lock that keeps the label stable until clearly stronger evidence for another class appears.
-WINDOW = 5              # T: most recent observations kept per track
-LOCK_COUNT = 3          # tau: times a class must appear in the window before it can be locked
-LOCK_CONF = 0.6         # delta: mean confidence a class must exceed to be locked
-ESCAPE_MARGIN = 0.05    # Delta: how much more confident a new class must be to replace the locked one
+# Temporal stabilization after Mishra & Lone (2026), "Beyond Benchmarks: Continuous Edge Inference
+# for Fine-Grained Roadside Perception", Sec. 4.5: weighted voting over a short window, plus a lock
+# that keeps the label stable until another class keeps winning the vote.
+WINDOW = 5              # N: most recent observations kept per track; the class is locked after N of them
+SWITCH_FRAMES = 3       # M: consecutive frames another class must be the candidate to replace the locked one
 
 class WeightedVoting:
-    def __init__(
-        self,
-        window: int = WINDOW,
-        lock_count: int = LOCK_COUNT,
-        lock_conf: float = LOCK_CONF,
-        escape_margin: float = ESCAPE_MARGIN
-    ):
-        self.lock_count = lock_count
-        self.lock_conf = lock_conf
-        self.escape_margin = escape_margin
-        self.buffers = defaultdict(lambda: deque(maxlen=window))
-        self.locks = {} 
+    """Per-track class vote with weight w_t = s_t · q_t (detector confidence × weather-classifier confidence).
 
-    def vote(self, track_id: int, class_id: int, confidence: float) -> int:
-        self.buffers[track_id].append((class_id, confidence))
+    Class score S(k) = Σ w_t·[k_t = k] over the window, candidate k* = argmax S. The class is locked once the
+    track has N observations and changes only when another class is the candidate for M consecutive frames.
+    """
+
+    def __init__(self, window: int = WINDOW, switch_frames: int = SWITCH_FRAMES):
+        self.window = window
+        self.switch_frames = switch_frames
+        self.buffers = defaultdict(lambda: deque(maxlen=window))
+        self.locks = {}
+        self.challengers = {}   # track_id -> (class_id, consecutive frames it has been the candidate)
+
+    def vote(self, track_id: int, class_id: int, detector_conf: float, weather_conf: float) -> int:
+        self.buffers[track_id].append((class_id, detector_conf * weather_conf))
         self._update_lock(track_id)
 
         return self.winner(track_id)
 
     def winner(self, track_id: int) -> int:
+        """Class shown for the track: the locked one, or the current candidate before the lock."""
         if track_id in self.locks:
-            return self.locks[track_id][0]
+            return self.locks[track_id]
 
-        return self._candidate(track_id)[0]
+        return self._candidate(track_id)
+
+    def final(self, track_id: int):
+        """Locked class of the track, None until the track has N observations."""
+        return self.locks.get(track_id)
 
     def forget(self, track_id: int):
         self.buffers.pop(track_id, None)
         self.locks.pop(track_id, None)
+        self.challengers.pop(track_id, None)
 
     def reset(self):
         self.buffers.clear()
         self.locks.clear()
+        self.challengers.clear()
 
-    def _candidate(self, track_id: int):
+    def _candidate(self, track_id: int) -> int:
         scores = defaultdict(float)
-        counts = defaultdict(int)
 
-        for class_id, confidence in self.buffers[track_id]:
-            scores[class_id] += confidence
-            counts[class_id] += 1
+        for class_id, weight in self.buffers[track_id]:
+            scores[class_id] += weight
 
-        candidate = max(scores, key=scores.get)
-
-        return candidate, counts[candidate], scores[candidate] / counts[candidate]
+        return max(scores, key=scores.get)
 
     def _update_lock(self, track_id: int):
-        candidate, count, mean_conf = self._candidate(track_id)
-        if count < self.lock_count:
-            return
+        candidate = self._candidate(track_id)
 
         if track_id not in self.locks:
-            if mean_conf > self.lock_conf:
-                self.locks[track_id] = (candidate, mean_conf)
+            if len(self.buffers[track_id]) >= self.window:
+                self.locks[track_id] = candidate
             return
 
-        locked, locked_conf = self.locks[track_id]
-        if candidate != locked and mean_conf > locked_conf + self.escape_margin:
-            self.locks[track_id] = (candidate, mean_conf)
+        if candidate == self.locks[track_id]:
+            self.challengers.pop(track_id, None)
+            return
+
+        challenger, frames = self.challengers.get(track_id, (candidate, 0))
+        frames = frames + 1 if challenger == candidate else 1
+
+        if frames >= self.switch_frames:
+            self.locks[track_id] = candidate
+            self.challengers.pop(track_id, None)
+        else:
+            self.challengers[track_id] = (candidate, frames)

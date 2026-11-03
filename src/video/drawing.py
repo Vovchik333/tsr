@@ -1,16 +1,15 @@
 import cv2
 
-from config.models_config import model
 from .constants import COLOR, TEXT_COLOR
 
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 
-def sign_label(sign):
-    return f"{model.names[sign['class_id']]} {sign['conf'] * 100:.0f}%"
+def sign_label(sign, names):
+    return f"{names[sign['class_id']]} {sign['conf'] * 100:.0f}%"
 
 
-def draw_signs(frame, signs):
+def draw_signs(frame, signs, names):
     """Draw every sign as a box with a class label, sized to the frame resolution."""
     height, width = frame.shape[:2]
     line_width = max(2, round(min(height, width) / 360))
@@ -20,7 +19,7 @@ def draw_signs(frame, signs):
 
     for sign in signs:
         x1, y1, x2, y2 = sign['box']
-        label = sign_label(sign)
+        label = sign_label(sign, names)
 
         cv2.rectangle(frame, (x1, y1), (x2, y2), COLOR, line_width)
 

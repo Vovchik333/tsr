@@ -1,0 +1,65 @@
+configuration,test,P,R,F1
+fixed 0.4,clean,0.8478,0.6693,0.748
+fixed 0.4,fog_1,0.8544,0.6556,0.7419
+fixed 0.4,fog_2,0.8533,0.6428,0.7332
+fixed 0.4,fog_3,0.857,0.6326,0.7279
+fixed 0.4,fog_4,0.8524,0.6434,0.7333
+fixed 0.4,fog_5,0.8592,0.6286,0.726
+fixed 0.4,snow_1,0.8714,0.5913,0.7046
+fixed 0.4,snow_2,0.8874,0.4378,0.5863
+fixed 0.4,snow_3,0.8957,0.4145,0.5667
+fixed 0.4,snow_4,0.9089,0.331,0.4853
+fixed 0.4,snow_5,0.906,0.3336,0.4877
+fixed 0.4,rain_1,0.8554,0.6606,0.7454
+fixed 0.4,rain_2,0.8578,0.6475,0.7379
+fixed 0.4,rain_3,0.8777,0.5346,0.6645
+fixed 0.4,rain_4,0.9067,0.2941,0.4441
+fixed 0.4,rain_5,0.9159,0.1521,0.2609
+one tuned threshold,clean,0.6899,0.8307,0.7538
+one tuned threshold,fog_1,0.6981,0.8104,0.75
+one tuned threshold,fog_2,0.703,0.8083,0.752
+one tuned threshold,fog_3,0.6941,0.801,0.7437
+one tuned threshold,fog_4,0.6967,0.8005,0.745
+one tuned threshold,fog_5,0.6984,0.7949,0.7436
+one tuned threshold,snow_1,0.7086,0.7737,0.7397
+one tuned threshold,snow_2,0.76,0.6172,0.6812
+one tuned threshold,snow_3,0.757,0.6006,0.6698
+one tuned threshold,snow_4,0.7835,0.5105,0.6182
+one tuned threshold,snow_5,0.787,0.5125,0.6208
+one tuned threshold,rain_1,0.6922,0.8214,0.7513
+one tuned threshold,rain_2,0.699,0.8086,0.7498
+one tuned threshold,rain_3,0.726,0.7213,0.7237
+one tuned threshold,rain_4,0.8052,0.4796,0.6012
+one tuned threshold,rain_5,0.8471,0.2885,0.4305
+oracle weather,clean,0.8,0.733,0.765
+oracle weather,fog_1,0.7666,0.7557,0.7611
+oracle weather,fog_2,0.7652,0.749,0.757
+oracle weather,fog_3,0.7636,0.7411,0.7522
+oracle weather,fog_4,0.7636,0.744,0.7537
+oracle weather,fog_5,0.764,0.7356,0.7496
+oracle weather,snow_1,0.6485,0.8243,0.7259
+oracle weather,snow_2,0.699,0.6783,0.6885
+oracle weather,snow_3,0.6955,0.6611,0.6779
+oracle weather,snow_4,0.7272,0.5721,0.6404
+oracle weather,snow_5,0.7359,0.5713,0.6432
+oracle weather,rain_1,0.6922,0.8214,0.7513
+oracle weather,rain_2,0.699,0.8086,0.7498
+oracle weather,rain_3,0.726,0.7213,0.7237
+oracle weather,rain_4,0.8052,0.4796,0.6012
+oracle weather,rain_5,0.8471,0.2885,0.4305
+classifier mixture,clean,0.7774,0.7536,0.7653
+classifier mixture,fog_1,0.7658,0.756,0.7608
+classifier mixture,fog_2,0.7637,0.751,0.7573
+classifier mixture,fog_3,0.7486,0.7501,0.7494
+classifier mixture,fog_4,0.7422,0.7629,0.7524
+classifier mixture,fog_5,0.7378,0.7621,0.7497
+classifier mixture,snow_1,0.7518,0.7199,0.7355
+classifier mixture,snow_2,0.7988,0.5692,0.6647
+classifier mixture,snow_3,0.7783,0.5605,0.6517
+classifier mixture,snow_4,0.8035,0.4793,0.6005
+classifier mixture,snow_5,0.7932,0.4808,0.5987
+classifier mixture,rain_1,0.7687,0.7531,0.7608
+classifier mixture,rain_2,0.7819,0.7333,0.7568
+classifier mixture,rain_3,0.7918,0.6382,0.7067
+classifier mixture,rain_4,0.8645,0.386,0.5337
+classifier mixture,rain_5,0.8693,0.24,0.3761

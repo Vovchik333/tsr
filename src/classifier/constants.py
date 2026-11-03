@@ -1,5 +1,3 @@
-WEIGHTS_SOURCE = './best_wrw.pth'
-
 CHECKPOINT_CLASSES_KEY = 'classes'
 CHECKPOINT_STATE_DICT_KEY = 'model_state_dict'
 CHECKPOINT_ARCHITECTURE_KEY = 'architecture'
@@ -11,7 +9,3 @@ MEAN_VALUES = [0.485, 0.456, 0.406]
 STD_VALUES = [0.229, 0.224, 0.225]
 
 DIMENSION = 1
-
-# Mean frame brightness (0-255) below this value is night
-NIGHT_BRIGHTNESS_THRESHOLD = 70
-BRIGHTNESS_SMOOTHING = 0.1
