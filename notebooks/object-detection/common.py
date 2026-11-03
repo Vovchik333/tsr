@@ -7,6 +7,7 @@ import os
 import random
 import shutil
 import cv2
+import zipfile
 import zlib
 import csv
 
@@ -191,6 +192,23 @@ def get_folder_names(source):
 
 def get_files_number(source):
   return len(get_file_names(source))
+
+def zip_dataset(dataset_dir, archive_dir, progress=None):
+  """Pack a YOLO dataset into archive_dir/<name>.zip for Colab: one big file reads from Drive much faster than
+  thousands of small ones. Paths are relative to the dataset folder; JPEGs are stored, they do not compress."""
+  dataset_dir, archive_dir = Path(dataset_dir), Path(archive_dir)
+  archive_dir.mkdir(parents=True, exist_ok=True)
+  archive = archive_dir / f'{dataset_dir.name}.zip'
+  partial = archive_dir / f'{dataset_dir.name}.partial.zip'  # an interrupted run never leaves a broken archive.zip
+
+  files = sorted(path for path in dataset_dir.rglob('*') if path.is_file() and path.suffix != '.cache')
+  with zipfile.ZipFile(partial, 'w', zipfile.ZIP_STORED, allowZip64=True) as z:
+    for path in (progress(files, desc=f'Zipping {dataset_dir.name}') if progress else files):
+      z.write(path, path.relative_to(dataset_dir))
+  partial.replace(archive)
+
+  print(f'{archive}: {len(files)} files, {archive.stat().st_size / 2**30:.2f} GB')
+  return archive
 
 def link_or_copy(src, dst):
   try:
