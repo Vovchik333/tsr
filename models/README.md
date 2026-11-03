@@ -8,9 +8,9 @@ notebook never changes the model of the app or the numbers of the thesis. After 
 
 | File | What | Used by | From | Trained |
 |---|---|---|---|---|
-| `all_weather.pt` | YOLO26n sign detector, 200 DFG classes, fine-tuned from `best.pt` for 30 epochs on 25 % clean / 25 % rain / 25 % fog / 25 % snow images | app (`paths.detector`) | `weather_experts.ipynb` (Colab), copy of `notebooks/object-detection/runs/weather_experts/all_weather.pt` | 2026-10-26 |
+| `all_weather.pt` | YOLO26n sign detector, 200 DFG classes, fine-tuned from `best.pt` for 30 epochs on 25 % clean / 25 % rain / 25 % fog / 25 % snow images | app (`paths.detector`) | `7_tsr_model_weather_finetuning.ipynb` (Colab), copy of `notebooks/object-detection/runs/weather_experts/all_weather.pt` | 2026-10-26 |
 | `best.pt` | YOLO26n sign detector, 200 DFG classes, 100 epochs on the real DFG train images only (no DFG-aug, no weather), imgsz 1280 | base of the fine-tuning and of the comparisons in the notebooks | Colab run `dfg_yolo26` | 2026-10-04 |
-| `best_wrw.pth` | MobileNetV3-Large weather classifier, classes clear / fog / rain / snow (`architecture`, `classes`, `model_state_dict`) | app (`paths.classifier`) | `weather_recognition.ipynb` (Colab, `MyDrive/tsr/weather_recognition/best_wrw.pth`) | 2026-10-25 |
+| `best_wrw.pth` | MobileNetV3-Large weather classifier, classes clear / fog / rain / snow (`architecture`, `classes`, `model_state_dict`) | app (`paths.classifier`) | `2_weather_recognition.ipynb` (Colab, `MyDrive/tsr/weather_recognition/best_wrw.pth`) | 2026-10-25 |
 
 Detectors on the DFG test set, mAP50-95 (`notebooks/object-detection/runs/expert_evaluation/summary.csv`):
 
