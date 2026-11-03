@@ -1,5 +1,6 @@
 import shutil
 from pathlib import Path
+from ultralytics import YOLO
 
 DRIVE_DIR = Path('/content/drive/MyDrive/tsr')
 TRAINING_MODULE = DRIVE_DIR / 'training.py'
@@ -46,14 +47,10 @@ def copy_dataset(name, source=None):
 
 
 def run_weights(name, kind='best'):
-  """Weights of the training run name on Drive: best or last."""
   return DRIVE_DIR / name / 'weights' / f'{kind}.pt'
 
 
 def train(model, data, name, **args):
-  """Train model (weights or a model name) on data with TRAIN_ARGS; args add settings or override single ones."""
-  from ultralytics import YOLO  # installed by the first cell of the notebook
-
   return YOLO(str(model)).train(
     data=str(data), 
     name=name, 
@@ -62,7 +59,4 @@ def train(model, data, name, **args):
 
 
 def resume(name):
-  """Continue the interrupted training run name from its last.pt."""
-  from ultralytics import YOLO
-
   return YOLO(str(run_weights(name, 'last'))).train(resume=True)

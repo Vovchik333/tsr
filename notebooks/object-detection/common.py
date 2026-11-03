@@ -25,6 +25,11 @@ def read_image(path):
 
   return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
+def write_image(path, image, quality):
+  """Write an RGB image (as returned by read_image) as JPEG with the given quality."""
+  if not cv2.imwrite(str(path), cv2.cvtColor(image, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, quality]):
+    raise OSError(f'Cannot write {path}')
+
 def image_seed(items):
   return zlib.crc32('/'.join(map(str, items)).encode()) & 0xFFFFFFFF
 
