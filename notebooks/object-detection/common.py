@@ -1,5 +1,6 @@
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
+import numpy as np
 import json
 import math
 import os
@@ -11,6 +12,8 @@ import csv
 
 from collections import Counter
 from pathlib import Path
+
+from PIL import Image
 
 # ----------------------- image utils
 
@@ -37,6 +40,15 @@ def show_bar(categories, values, xlabel, ylabel, title):
   plt.tight_layout()
 
   plt.show()
+
+def markdown_table(columns, rows, align=None):
+  """Markdown table of formatted cells for IPython.display.Markdown; align is l or r per column (default: l, then r)."""
+  align = align or 'l' + 'r' * (len(columns) - 1)
+  marks = {'l': '---', 'r': '---:'}
+  lines = ['| ' + ' | '.join(columns) + ' |', '|' + '|'.join(marks[a] for a in align) + '|']
+  lines += ['| ' + ' | '.join(str(cell) for cell in row) + ' |' for row in rows]
+
+  return '\n'.join(lines)
 
 def read_yolo_boxes(label_file, width, height):
   """Boxes of a YOLO label file as (class id, x, y, w, h) in pixels, x and y the top left corner."""
@@ -75,21 +87,13 @@ def show_yolo_samples(dataset_dir, split, names, num=9, cols=3, seed=None):
   plt.tight_layout()
   plt.show()
 
-def show_yolo_crops(dataset_dir, split, names, num=24, cols=8, context=1.0, min_size=64, seed=None):
-  """Random boxes of a YOLO dataset cut out with some context and titled with their class: checks the classes of small signs."""
-  image_dir = Path(dataset_dir) / 'images' / split
-  label_dir = Path(dataset_dir) / 'labels' / split
-  image_paths = {path.stem: path for path in image_dir.iterdir()}
-  # (stem, line index) of every box; the boxes are scaled once the image is read
-  boxes = [(file.stem, i) for file in sorted(label_dir.glob('*.txt')) for i in range(len(file.read_text().splitlines()))]
-  samples = random.Random(seed).sample(boxes, num)
-
-  rows = math.ceil(num / cols)
+def show_box_crops(boxes, names, cols=8, context=1.0, min_size=64):
+  """Boxes (image path, class id, x, y, w, h in pixels) cut out with some context and titled with their class."""
+  rows = math.ceil(len(boxes) / cols)
   _, axes = plt.subplots(rows, cols, figsize=(2.2 * cols, 2.4 * rows), squeeze=False)
-  for ax, (stem, i) in zip(axes.flat, samples):
-    image = read_image(image_paths[stem])
+  for ax, (path, cls_idx, x, y, w, h) in zip(axes.flat, boxes):
+    image = read_image(path)
     height, width = image.shape[:2]
-    cls_idx, x, y, w, h = read_yolo_boxes(label_dir / f'{stem}.txt', width, height)[i]
     half = max(max(w, h) * (1 + 2 * context), min_size) / 2  # the box in the middle, context times its size on every side
     cx, cy = x + w / 2, y + h / 2
     left, top = int(max(0, cx - half)), int(max(0, cy - half))
@@ -103,6 +107,57 @@ def show_yolo_crops(dataset_dir, split, names, num=24, cols=8, context=1.0, min_
 
   plt.tight_layout()
   plt.show()
+
+def show_yolo_crops(dataset_dir, split, names, num=24, seed=None, **kwargs):
+  """Random boxes of a YOLO split cut out with some context and titled with their class: checks the classes of small signs."""
+  image_paths = {path.stem: path for path in (Path(dataset_dir) / 'images' / split).iterdir()}
+  label_files = sorted((Path(dataset_dir) / 'labels' / split).glob('*.txt'))
+  # (label file, line index) of every box, scaled to pixels only for the sampled ones
+  lines = [(file, i) for file in label_files for i in range(len(file.read_text().splitlines()))]
+
+  boxes = []
+  for file, i in random.Random(seed).sample(lines, num):
+    with Image.open(image_paths[file.stem]) as image:
+      width, height = image.size
+    boxes.append((image_paths[file.stem], *read_yolo_boxes(file, width, height)[i]))
+
+  show_box_crops(boxes, names, **kwargs)
+
+# ----------------------- box size utils
+
+def yolo_box_sides(dataset_dir, split):
+  """Side √(w·h) of every box of a YOLO split in pixels of its image, and the longest side of that image."""
+  image_paths = {path.stem: path for path in (Path(dataset_dir) / 'images' / split).iterdir()}
+  sides, longest = [], []
+  for label_file in sorted((Path(dataset_dir) / 'labels' / split).glob('*.txt')):
+    with Image.open(image_paths[label_file.stem]) as image:
+      width, height = image.size
+    for _, _, _, w, h in read_yolo_boxes(label_file, width, height):
+      sides.append(math.sqrt(w * h))
+      longest.append(max(width, height))
+
+  return np.array(sides), np.array(longest)
+
+def box_size_tables(groups, inputs, input_sizes=(1280, 640), stride=8):
+  """Markdown tables of box sizes. groups and inputs map a name to (sides, longest) as yolo_box_sides returns them:
+  groups get the COCO size groups in pixels of the original image, inputs the sizes at every detector input
+  (Ultralytics scales the longest side of an image to imgsz). stride is the one of the finest feature map (P3)."""
+  rows = []
+  for name, (sides, _) in groups.items():
+    rows.append((name, len(sides), f'{np.median(sides):.0f}', f'{(sides < 32).mean():.1%}',
+                 f'{((sides >= 32) & (sides < 96)).mean():.1%}', f'{(sides >= 96).mean():.1%}'))
+  coco = markdown_table(['boxes', 'signs', 'median side, px', 'small (< 32²)', 'medium (32²–96²)', 'large (≥ 96²)'], rows)
+
+  rows = []
+  for name, (sides, longest) in inputs.items():
+    for imgsz in input_sizes:
+      scaled = sides * imgsz / longest
+      rows.append((name, imgsz, f'{np.median(scaled):.1f}', f'{(scaled < stride).mean():.1%}', f'{(scaled < 16).mean():.1%}',
+                   f'{(scaled < 32).mean():.1%}'))
+  at_input = markdown_table(['boxes', 'detector input', 'median side, px', f'< {stride} px (one P3 cell)', '< 16 px', '< 32 px'],
+                            rows)
+
+  return f'Size in pixels of the original image:\n\n{coco}\n\nSize at the detector input:\n\n{at_input}'
 
 # ----------------------- json utils
 
