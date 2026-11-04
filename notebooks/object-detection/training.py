@@ -21,6 +21,7 @@ TRAIN_ARGS = dict(
   deterministic=True,
   workers=8,
   project=str(DRIVE_DIR),
+  exist_ok=True
 )
 
 FEATURE_EXTRACTION = dict(freeze=11, optimizer='SGD', lr0=0.001)
@@ -30,6 +31,7 @@ def copy_dataset(name, source=None):
   dst = DATASETS_DIR / name
   src = DRIVE_DATASETS / (source or name)
   archive = src.parent / f'{src.name}.zip'
+
   if dst.exists():
     print(f'{dst} already exists')
   elif archive.exists():
@@ -51,7 +53,7 @@ def run_weights(name, kind='best'):
 
 
 def train(model, data, name, **args):
-  return YOLO(str(model)).train(
+  return YOLO(model).train(
     data=str(data), 
     name=name, 
     **{**TRAIN_ARGS, **args}
@@ -59,4 +61,6 @@ def train(model, data, name, **args):
 
 
 def resume(name):
-  return YOLO(str(run_weights(name, 'last'))).train(resume=True)
+  model = run_weights(name, 'last')
+
+  return YOLO(model).train(resume=True)
