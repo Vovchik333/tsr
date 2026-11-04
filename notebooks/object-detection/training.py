@@ -3,7 +3,6 @@ from pathlib import Path
 from ultralytics import YOLO
 
 DRIVE_DIR = Path('/content/drive/MyDrive/tsr')
-TRAINING_MODULE = DRIVE_DIR / 'training.py'
 DRIVE_DATASETS = DRIVE_DIR / 'tsr_dataset'
 DATASETS_DIR = Path('/content/datasets')
 
