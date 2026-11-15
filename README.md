@@ -31,4 +31,7 @@ Headless, for experiments:
 
 python src/process_video.py test_videos/fog_day.mp4 --max-frames 900
 
+The app is in English or Ukrainian: `ui.language` in `src/config/config.yaml` sets the start language, the EN / УКР switch at the
+right of the playback buttons changes it.
+
 Results go to `output/` (`.jsonl` with one frame per line and `.csv` with one row per sign), logs to `logs/tsr.log`.

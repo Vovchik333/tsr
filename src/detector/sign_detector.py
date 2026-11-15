@@ -25,10 +25,10 @@ def sign_labels(names, path):
 
 
 class SignDetector:
-    """YOLO26 detector fine-tuned from best.pt on clean images and images with rain, fog and snow (weather_experts.ipynb).
+    """YOLO26 detector fine-tuned from best.pt on clean images and images with rain, fog and snow (7_tsr_model_weather_finetuning.ipynb).
 
     One detector serves every weather: per-weather experts did not transfer to weather of another generator and lost to it
-    on the test sets (expert_evaluation.ipynb).
+    on the test sets (8_tsr_model_weather_evaluation.ipynb).
     """
 
     def __init__(self, settings):
@@ -46,7 +46,10 @@ class SignDetector:
         self.duplicate_iou = detector['duplicate_iou']
         self.model = YOLO(str(settings['paths']['detector']))
         self.names = self.model.names     # DFG codes, written to the output files
-        self.labels = sign_labels(self.names, settings['paths']['sign_names'])
+        # Readable names per UI language; the English ones are also drawn on the frame (OpenCV has no Cyrillic)
+        self.labels_by_language = {language: sign_labels(self.names, path)
+                                   for language, path in settings['paths']['sign_names'].items()}
+        self.labels = self.labels_by_language.get('en', self.names)
 
         if len(self.names) != detector['num_classes']:
             raise ValueError(f'Detector has {len(self.names)} classes, config expects {detector["num_classes"]}')
@@ -60,8 +63,9 @@ class SignDetector:
     def detect(self, frame):
         """Detections of the frame as Ultralytics boxes on the CPU, one box per sign.
 
-        The one-to-one head sometimes gives a second, weaker box of the same sign; ByteTrack would start a second
-        track for it. A box overlapping a more confident one by more than duplicate_iou is dropped, whatever its class.
+        A box overlapping a more confident one by more than duplicate_iou is dropped, whatever its class: ByteTrack
+        would start a second track for it. With the one-to-many head (end2end false) the NMS of Ultralytics, class-agnostic
+        with the same IoU, has already done it; the one-to-one head (end2end true) sometimes gives such a second box.
         """
         boxes = self.model.predict(frame, **self.predict_args)[0].boxes.cpu()
         keep = nms(boxes.xyxy, boxes.conf, self.duplicate_iou)

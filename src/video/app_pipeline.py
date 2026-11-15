@@ -50,12 +50,13 @@ class AppPipeline:
         self.smoothing = WeatherSmoothing(classifier['alpha'])
         self.detector = SignDetector(settings)
         self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
-                                   tracking['min_hits'], tracking['max_predicted_frames'])
+                                   tracking['min_hits'], tracking['max_predicted_frames'], voting['adaptive_switch'])
         self.thresholds = condition_thresholds(tracking)
         if self.thresholds is not None:
             self.tracker.check_threshold(self.thresholds.min())
         self.names = self.detector.names
         self.labels = self.detector.labels
+        self.labels_by_language = self.detector.labels_by_language
 
         self.weather = None
         self.weather_conf = None

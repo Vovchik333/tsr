@@ -20,7 +20,7 @@ class VideoWorker(QThread):
     seek_signal = pyqtSignal(int, int)
     fps_signal = pyqtSignal(int, float)
     ended_signal = pyqtSignal(int)
-    error_signal = pyqtSignal(int, str)
+    error_signal = pyqtSignal(int, str)               # Name of the video that could not be opened
 
     def __init__(self, pipeline, settings):
         super().__init__()
@@ -61,7 +61,7 @@ class VideoWorker(QThread):
         cap = cv2.VideoCapture(self.video_path)
         if not cap.isOpened():
             cap.release()
-            self.error_signal.emit(run_id, f"Could not open video:\n{os.path.basename(self.video_path)}")
+            self.error_signal.emit(run_id, os.path.basename(self.video_path))
             return
 
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -181,7 +181,7 @@ class VideoWorker(QThread):
 
         return {
             "key": (self._tracking_run, sign['track_id']),
-            "name": self.pipeline.labels[sign['class_id']],
+            "class_id": sign['class_id'],
             "code": self.pipeline.names[sign['class_id']],
             "conf": sign['conf'],
             "predicted": sign['predicted'],

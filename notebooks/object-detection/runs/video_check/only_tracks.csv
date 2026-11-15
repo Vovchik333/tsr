@@ -1,0 +1,14 @@
+video,only in,track,frames,rows,mean conf,"median side, px",class,locked,mean θ_t,compared with
+clear_maribor_30s,app,1,4–5,2,0.48,117,II-46 Ahead or left,False,0.209,one 0.11
+clear_maribor_30s,app,318,391–391,1,0.12,28,III-35 Parking,False,0.206,one 0.11
+clear_maribor_30s,app,402,582–582,1,0.14,25,II-34 No stopping,False,0.195,one 0.11
+clear_maribor_30s,app,3,2–8,7,0.31,30,III-35 Parking,True,0.209,fixed 0.4
+clear_maribor_30s,app,149,213–239,5,0.31,30,IV-5 Panel: text,True,0.208,fixed 0.4
+clear_maribor_30s,app,260,325–325,1,0.37,28,III-74 Traffic radio frequency,False,0.207,fixed 0.4
+clear_maribor_30s,app,281,335–338,4,0.33,31,IV-5 Panel: text,True,0.208,fixed 0.4
+clear_maribor_30s,app,290,340–340,1,0.35,36,III-35 Parking,False,0.208,fixed 0.4
+clear_maribor_30s,app,292,360–360,1,0.56,48,III-35 Parking,False,0.209,fixed 0.4
+clear_maribor_30s,app,402,582–582,1,0.14,25,II-34 No stopping,False,0.195,fixed 0.4
+snow_kleinwalsertal_30s,app,38,236–236,1,0.73,335,X-1.1 Traffic mirror,False,0.122,fixed 0.4
+snow_kleinwalsertal_30s,app,124,428–431,3,0.46,55,II-4 No entry,True,0.121,fixed 0.4
+snow_kleinwalsertal_30s,app,162,608–608,1,0.5,178,VII-4.3-2 Local direction sign,False,0.119,fixed 0.4

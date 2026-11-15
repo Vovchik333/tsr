@@ -3,20 +3,28 @@
 
 device: auto                # auto picks cuda, then mps, then cpu; or set cuda / mps / cpu
 
+ui:
+  language: en              # Language the app starts in: en / uk; the button in the app switches it
+
 paths:
-  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (weather_experts.ipynb)
-  detector: notebooks/object-detection/runs/weather_experts/all_weather.pt
-  # weather-recognition.ipynb writes weather_classifier.pth (MobileNetV3-Large, classes clear / rain / fog / snow)
-  classifier: best_wrw.pth
+  # The models of the app, see models/README.md. A notebook rerun writes to notebooks/.../runs/ and never replaces them
+  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (7_tsr_model_weather_finetuning.ipynb)
+  detector: models/all_weather.pt
+  # MobileNetV3-Large, classes clear / fog / rain / snow (2_weather_recognition.ipynb)
+  classifier: models/best_wrw.pth
   tracker: src/tracker/bytetrack.yaml
-  sign_names: src/detector/sign_names.yaml   # Readable names of the DFG codes for the UI
+  sign_names:               # Readable names of the DFG codes for the UI, one file per language
+    en: src/detector/sign_names.yaml
+    uk: src/detector/sign_names_uk.yaml
   output_dir: output
   log_dir: logs
 
 detector:
   imgsz: 1280
   conf: 0.1                 # Detector confidence threshold
-  end2end: true             # One-to-one head without NMS; false uses the one-to-many head with NMS
+  # false: the one-to-many head with class-agnostic NMS (decided 2026-11-05, 0.08-0.15 mAP50-95 above the one-to-one
+  # head on DFG test, 6_tsr_model_evaluation.ipynb); true: the one-to-one head without NMS
+  end2end: false
   duplicate_iou: 0.7        # A box overlapping a more confident one by more is a duplicate of the same sign
   num_classes: 200
 
@@ -37,15 +45,20 @@ tracking:
   # Weather-adaptive ByteTrack threshold θ_t = Σ p̄_t(c)·θ_c, used as track_high_thresh and new_track_thresh.
   # false keeps the fixed thresholds of bytetrack.yaml (the baseline of the experiments)
   adaptive_thresholds: true
-  thresholds:               # θ_c, max F1 on DFG val per condition (threshold_selection.ipynb, 2026-11-01)
-    clear: 0.30
-    rain: 0.16
-    fog: 0.24
-    snow: 0.11              # The lowest value allowed (track_low_thresh is 0.1)
+  # θ_c, max F1 on DFG val per condition (threshold_selection.ipynb, 2026-11-07, all_weather.pt, one-to-many head).
+  # DFG test F1 clean / weather: this mixture 0.913 / 0.850, one threshold 0.11 0.906 / 0.857, fixed 0.4 0.908 / 0.799;
+  # best_wrw.pth sees most synthetic rain and snow as clear and uses 0.21 there
+  thresholds:
+    clear: 0.21
+    rain: 0.11
+    fog: 0.13
+    snow: 0.11
 
 voting:
   window: 5                 # N: observations kept per track; the class is locked after N observations
   switch_frames: 3          # M: consecutive frames another class must win to replace the locked one
+  # M_t = ⌊M / q_t + 0.5⌋: more frames when the weather classifier is unsure; false keeps M fixed (baseline)
+  adaptive_switch: true
 
 output:
   json: true                # JSON Lines, one FrameResult object per processed frame

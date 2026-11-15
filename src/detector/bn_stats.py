@@ -12,8 +12,8 @@ def bn_layers(model):
 def load_bn_stats(path):
     """Read a BN-statistics set as {bn_layer_name: (running_mean, running_var)}.
 
-    Accepts the thesis format {bn_layer_name: {running_mean, running_var}} and a flat state dict of the
-    BN layers ({'<layer>.running_mean': tensor, ...}) as written by bn_investigation.ipynb.
+    Accepts the format of bn_stats.ipynb {bn_layer_name: {running_mean, running_var}} (other top-level values, such as
+    'base_sha256' and 'head', are skipped) and a flat state dict of the BN layers ({'<layer>.running_mean': tensor, ...}).
     """
     data = torch.load(path, map_location='cpu', weights_only=True)
     stats = {}

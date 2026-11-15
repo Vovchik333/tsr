@@ -1,14 +1,13 @@
 import os
 import cv2
 import numpy as np
-from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QPushButton, QLabel, QFileDialog, QSizePolicy, QFrame, QSlider, QListWidget, QListWidgetItem, QAbstractItemView, QShortcut, QStyle
+from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QPushButton, QButtonGroup, QLabel, QFileDialog, QSizePolicy, QFrame, QSlider, QListWidget, QListWidgetItem, QAbstractItemView, QShortcut, QStyle
 from PyQt5.QtGui import QImage, QPixmap, QIcon, QColor, QKeySequence
 from PyQt5.QtCore import Qt, QEvent, QSize, pyqtSignal
 
+from ui.i18n import LANGUAGE_CODES, LANGUAGE_NAMES, LANGUAGES, check_language, tr, weather_name
 from ui.video_worker import VideoWorker
 
-NO_VIDEO_TEXT = "Drop a video here or press Load Video"
-NO_SIGNS_TEXT = "No signs seen yet"
 NO_TIME_TEXT = "0:00 / 0:00"
 VIDEO_EXTENSIONS = (".mp4", ".avi", ".mkv")
 
@@ -85,6 +84,27 @@ WINDOW_STYLE = """
     }
     QSlider::handle:horizontal:disabled { background: #6f6f6f; }
     QSlider::sub-page:horizontal:disabled { background: #3a3a3a; }
+    QFrame#LanguageSwitch {
+        background-color: #2b2b2b;
+        border: 1px solid #444;
+        border-radius: 8px;
+    }
+    QPushButton#LanguageOption {
+        background-color: transparent;
+        color: #9a9a9a;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    QPushButton#LanguageOption:hover:!checked {
+        background-color: #383838;
+        color: #e6e6e6;
+    }
+    QPushButton#LanguageOption:checked {
+        background-color: #4c9aff;
+        color: white;
+    }
 """
 
 def format_time(frame, fps):
@@ -120,10 +140,39 @@ class SeekSlider(QSlider):
         self.setValue(value)
         self.sliderMoved.emit(value)
 
+class LanguageSwitch(QFrame):
+    """Segmented control with one option per language; the current one is highlighted."""
+    language_changed = pyqtSignal(str)
+
+    def __init__(self, current):
+        super().__init__()
+        self.setObjectName("LanguageSwitch")
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(3, 3, 3, 3)
+        layout.setSpacing(2)
+
+        group = QButtonGroup(self)
+        group.setExclusive(True)
+        for language in LANGUAGES:
+            option = QPushButton(LANGUAGE_CODES[language])
+            option.setObjectName("LanguageOption")
+            option.setCheckable(True)
+            option.setChecked(language == current)
+            option.setToolTip(LANGUAGE_NAMES[language])
+            option.setCursor(Qt.PointingHandCursor)
+            # No keyboard focus, otherwise it would swallow the space key
+            option.setFocusPolicy(Qt.NoFocus)
+            option.clicked.connect(lambda _, language=language: self.language_changed.emit(language))
+            group.addButton(option)
+            layout.addWidget(option)
+
+        self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+
 class App(QMainWindow):
     def __init__(self, pipeline, settings):
         super().__init__()
-        self.setWindowTitle("TSR Video Processor")
+        self._language = check_language(settings['ui']['language'])
+        self._sign_labels = pipeline.labels_by_language
         self.resize(1280, 768)
         self.setStyleSheet(WINDOW_STYLE)
         self.setAcceptDrops(True)
@@ -134,6 +183,12 @@ class App(QMainWindow):
         self._current_frame = 0
         self._total_frames = 0
         self._fps = 0.0
+        self._playing = False
+        # Last weather shown, so it can be shown again in another language
+        self._weather = None
+        self._weather_conf = None
+        # Name of the video that could not be opened, while its error is shown
+        self._error_video = None
 
         # Every sign seen so far by its key, and the keys of the ones in the current frame
         self._history = {}
@@ -152,7 +207,7 @@ class App(QMainWindow):
         layout.addLayout(main_h_layout)
 
         # Video Label
-        self.video_label = QLabel(NO_VIDEO_TEXT, self)
+        self.video_label = QLabel(self)
         self.video_label.setObjectName("Video")
         self.video_label.setAlignment(Qt.AlignCenter)
         self.video_label.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
@@ -173,12 +228,12 @@ class App(QMainWindow):
         conditions_layout = QGridLayout(conditions_frame)
         conditions_layout.setColumnStretch(1, 1)
 
-        conditions_title = QLabel("Conditions")
-        conditions_title.setObjectName("SectionTitle")
-        conditions_layout.addWidget(conditions_title, 0, 0, 1, 2)
+        self.conditions_title = QLabel()
+        self.conditions_title.setObjectName("SectionTitle")
+        conditions_layout.addWidget(self.conditions_title, 0, 0, 1, 2)
 
-        self.weather_label = self._add_condition_row(conditions_layout, 1, "Weather")
-        self.weather_conf_label = self._add_condition_row(conditions_layout, 2, "Confidence")
+        self.weather_name_label, self.weather_label = self._add_condition_row(conditions_layout, 1)
+        self.weather_conf_name_label, self.weather_conf_label = self._add_condition_row(conditions_layout, 2)
 
         sidebar_main_layout.addWidget(conditions_frame)
 
@@ -187,11 +242,11 @@ class App(QMainWindow):
         signs_frame.setObjectName("Card")
         signs_layout = QVBoxLayout(signs_frame)
 
-        signs_title = QLabel("Signs")
-        signs_title.setObjectName("SectionTitle")
-        signs_layout.addWidget(signs_title)
+        self.signs_title = QLabel()
+        self.signs_title.setObjectName("SectionTitle")
+        signs_layout.addWidget(self.signs_title)
 
-        self.no_signs_label = QLabel(NO_SIGNS_TEXT)
+        self.no_signs_label = QLabel()
         self.no_signs_label.setObjectName("Muted")
         signs_layout.addWidget(self.no_signs_label)
 
@@ -232,19 +287,25 @@ class App(QMainWindow):
         controls_layout = QHBoxLayout()
         layout.addLayout(controls_layout)
 
-        self.btn_load = QPushButton("Load Video")
+        self.btn_load = QPushButton()
         self.btn_load.clicked.connect(self.load_video)
         controls_layout.addWidget(self.btn_load)
 
-        self.btn_play_pause = QPushButton("Play")
+        self.btn_play_pause = QPushButton()
         self.btn_play_pause.clicked.connect(self.toggle_play_pause)
         self.btn_play_pause.setEnabled(False)
         controls_layout.addWidget(self.btn_play_pause)
 
-        self.btn_stop = QPushButton("Stop")
+        self.btn_stop = QPushButton()
         self.btn_stop.clicked.connect(self.stop_video)
         self.btn_stop.setEnabled(False)
         controls_layout.addWidget(self.btn_stop)
+
+        # Set apart from the playback buttons: it changes the app, not the video
+        controls_layout.addSpacing(24)
+        self.language_switch = LanguageSwitch(self._language)
+        self.language_switch.language_changed.connect(self.set_language)
+        controls_layout.addWidget(self.language_switch)
 
         # Buttons take no keyboard focus, otherwise the focused one would swallow the space key
         for button in (self.btn_load, self.btn_play_pause, self.btn_stop):
@@ -264,20 +325,67 @@ class App(QMainWindow):
         self.worker.ended_signal.connect(self.video_ended)
         self.worker.error_signal.connect(self.video_error)
 
-    def _add_condition_row(self, layout, row, name):
-        name_label = QLabel(name)
+        self._retranslate()
+
+    def _tr(self, key, **values):
+        return tr(self._language, key, **values)
+
+    def set_language(self, language):
+        if language == self._language:
+            return
+        self._language = check_language(language)
+        self._retranslate()
+
+    def _retranslate(self):
+        """Show every text of the window in the current language, keeping what it shows now."""
+        self.setWindowTitle(self._tr("window_title"))
+        self.conditions_title.setText(self._tr("conditions"))
+        self.weather_name_label.setText(self._tr("weather"))
+        self.weather_conf_name_label.setText(self._tr("confidence"))
+        self.signs_title.setText(self._tr("signs"))
+        self.no_signs_label.setText(self._tr("no_signs"))
+        self.btn_load.setText(self._tr("load_video"))
+        self.btn_stop.setText(self._tr("stop"))
+        self._set_playing(self._playing)
+        self._show_conditions()
+        if self._last_pixmap is None:
+            self._show_video_message()
+        for key, entry in self._history.items():
+            self._show_sign(entry, in_view=key in self._in_view)
+
+    def _set_playing(self, playing):
+        self._playing = playing
+        self.btn_play_pause.setText(self._tr("pause" if playing else "play"))
+
+    def _show_conditions(self):
+        if self._weather is None:
+            for label in (self.weather_label, self.weather_conf_label):
+                label.setText(self._tr("not_available"))
+            return
+        self.weather_label.setText(weather_name(self._language, self._weather))
+        self.weather_conf_label.setText(f"{self._weather_conf * 100:.0f}%")
+
+    def _show_video_message(self):
+        if self._error_video is not None:
+            self.video_label.setText(self._tr("video_not_opened", name=self._error_video))
+        else:
+            self.video_label.setText(self._tr("no_video"))
+
+    def _add_condition_row(self, layout, row):
+        name_label = QLabel()
         name_label.setObjectName("Muted")
         layout.addWidget(name_label, row, 0)
 
-        value_label = QLabel("N/A")
+        value_label = QLabel()
         value_label.setObjectName("Value")
         value_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         layout.addWidget(value_label, row, 1)
 
-        return value_label
+        return name_label, value_label
 
     def load_video(self):
-        filename, _ = QFileDialog.getOpenFileName(self, "Open Video", "", "Video Files (*.mp4 *.avi *.mkv)")
+        filename, _ = QFileDialog.getOpenFileName(
+            self, self._tr("open_video"), "", f"{self._tr('video_files')} (*.mp4 *.avi *.mkv)")
         if filename:
             self.open_video(filename)
 
@@ -285,7 +393,7 @@ class App(QMainWindow):
         self.stop_video()
         self._run_id = self.worker.start_video(filename)
 
-        self.btn_play_pause.setText("Play")
+        self._set_playing(False)
         self.btn_play_pause.setEnabled(True)
         self.btn_stop.setEnabled(True)
         self.progress_slider.setEnabled(True)
@@ -294,11 +402,9 @@ class App(QMainWindow):
         if self._run_id is None:
             return
         is_paused = self.worker.toggle_pause()
+        self._set_playing(not is_paused)
         if is_paused:
-            self.btn_play_pause.setText("Play")
             self.fps_label.setText("FPS: 0.0")
-        else:
-            self.btn_play_pause.setText("Pause")
 
     def stop_video(self):
         self._run_id = None
@@ -308,11 +414,13 @@ class App(QMainWindow):
         self._current_frame = 0
         self._total_frames = 0
         self._fps = 0.0
-        self.video_label.setText(NO_VIDEO_TEXT)
-        for label in (self.weather_label, self.weather_conf_label):
-            label.setText("N/A")
+        self._error_video = None
+        self._show_video_message()
+        self._weather = None
+        self._weather_conf = None
+        self._show_conditions()
         self.clear_signs()
-        self.btn_play_pause.setText("Play")
+        self._set_playing(False)
         self.btn_play_pause.setEnabled(False)
         self.btn_stop.setEnabled(False)
         self.progress_slider.setEnabled(False)
@@ -323,14 +431,15 @@ class App(QMainWindow):
     def video_ended(self, run_id):
         if run_id != self._run_id:
             return
-        self.btn_play_pause.setText("Play")
+        self._set_playing(False)
         self.fps_label.setText("FPS: 0.0")
 
-    def video_error(self, run_id, message):
+    def video_error(self, run_id, video_name):
         if run_id != self._run_id:
             return
         self.stop_video()
-        self.video_label.setText(message)
+        self._error_video = video_name
+        self._show_video_message()
 
     def update_progress(self, run_id, current, total, fps):
         if run_id != self._run_id:
@@ -375,8 +484,9 @@ class App(QMainWindow):
     def update_conditions(self, run_id, weather, conf):
         if run_id != self._run_id:
             return
-        self.weather_label.setText(weather.capitalize())
-        self.weather_conf_label.setText(f"{conf * 100:.0f}%")
+        self._weather = weather
+        self._weather_conf = conf
+        self._show_conditions()
 
     def update_detections(self, run_id, signs):
         if run_id != self._run_id:
@@ -390,7 +500,7 @@ class App(QMainWindow):
 
         for sign in signs:
             entry = self._history.get(sign["key"]) or self._add_sign(sign)
-            entry.update(name=sign["name"], code=sign["code"], conf=sign["conf"], predicted=sign["predicted"],
+            entry.update(class_id=sign["class_id"], code=sign["code"], conf=sign["conf"], predicted=sign["predicted"],
                          last_frame=sign["frame"])
             self._update_thumbnail(entry, sign["crop"])
             self._show_sign(entry, in_view=True)
@@ -415,9 +525,10 @@ class App(QMainWindow):
     def _show_sign(self, entry, in_view):
         details = f"{entry['code']}  ·  {format_time(entry['first_frame'], self._fps)}  ·  {entry['conf'] * 100:.0f}%"
         if in_view:
-            details += "  ·  predicted" if entry["predicted"] else "  ·  in view"
+            details += "  ·  " + self._tr("predicted" if entry["predicted"] else "in_view")
 
-        text = f"{entry['name']}\n{details}"
+        name = self._sign_labels.get(self._language, {}).get(entry["class_id"], entry["code"])
+        text = f"{name}\n{details}"
         item = entry["item"]
         if item.text() != text:
             item.setText(text)
