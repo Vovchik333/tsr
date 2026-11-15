@@ -12,7 +12,6 @@ from video.result_writer import ResultWriter
 logger = logging.getLogger(__name__)
 
 class VideoWorker(QThread):
-    # Every signal carries the run id first, so the UI can drop signals from a stopped run
     change_pixmap_signal = pyqtSignal(int, np.ndarray)
     conditions_signal = pyqtSignal(int, str, float)   # Weather, classifier confidence
     detection_signal = pyqtSignal(int, list)

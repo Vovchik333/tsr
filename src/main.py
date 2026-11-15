@@ -29,7 +29,6 @@ def main():
     QMessageBox.critical(None, 'TSR', tr(language, 'models_not_found', files='\n'.join(missing)))
     sys.exit(1)
 
-  # Imported here so the models are loaded only after the files were checked
   from video.app_pipeline import AppPipeline
   from ui.main_window import App
 

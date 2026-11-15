@@ -1,7 +1,3 @@
-"""Process a video without the UI: write JSON Lines and CSV results and log the speed of every block.
-
-    python src/process_video.py test_videos/fog_day.mp4 --max-frames 600
-"""
 import argparse
 import logging
 import sys

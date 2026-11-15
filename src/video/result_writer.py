@@ -11,12 +11,6 @@ CSV_COLUMNS = ['frame_id', 'weather', 'weather_confidence', 'track_id',
 
 
 class ResultWriter:
-    """Writes every processed frame as one FrameResult line (JSON Lines) and every detected sign as a CSV row.
-
-    Only signs detected in the frame are written; a box the tracker only predicted is a display aid.
-    Files are line-buffered, so the results survive the app being closed in the middle of a video.
-    """
-
     def __init__(self, output_dir, video_path, names, write_json=True, write_csv=True):
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)

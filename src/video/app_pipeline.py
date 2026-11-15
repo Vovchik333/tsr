@@ -25,7 +25,6 @@ class FrameResult:
 
 
 def condition_thresholds(tracking):
-    """θ_c in the order of WEATHER_CONDITIONS, or None when the thresholds are fixed."""
     if not tracking['adaptive_thresholds']:
         return None
 
@@ -37,8 +36,6 @@ def condition_thresholds(tracking):
 
 
 class AppPipeline:
-    """Weather classifier → smoothing → detector → ByteTrack with the weather threshold → weighted voting."""
-
     def __init__(self, settings):
         classifier = settings['classifier']
         voting = settings['voting']
@@ -95,7 +92,6 @@ class AppPipeline:
         return FrameResult(frame_idx, self.weather, self.weather_conf, signs, self.track_thresh, timings)
 
     def reset(self):
-        """The next frame does not follow the previous one: drop tracks, votes and the weather history."""
         self.tracker.reset()
         self.smoothing.reset()
         self.weather = None

@@ -10,7 +10,6 @@ def sign_label(sign, names):
 
 
 def draw_signs(frame, signs, names):
-    """Draw every sign as a box with a class label, sized to the frame resolution."""
     height, width = frame.shape[:2]
     line_width = max(2, round(min(height, width) / 360))
     font_scale = max(0.5, min(height, width) / 1200)
