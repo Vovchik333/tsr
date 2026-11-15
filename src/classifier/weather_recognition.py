@@ -51,7 +51,6 @@ class WeatherRecognition:
     ])
 
   def predict(self, image):
-    """Softmax probabilities of an RGB frame, in the order of WEATHER_CONDITIONS."""
     img = Image.fromarray(image)
     img = self.inference_transform(img).unsqueeze(0).to(self.device)
 

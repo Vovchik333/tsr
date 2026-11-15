@@ -1,7 +1,3 @@
-# Readable names of the DFG classes, shown in the UI instead of the code. The output files keep the code.
-# Named from the sample crops of DFG-tsd-category-info; a class missing here is shown by its code.
-# I danger warning, II regulatory, III informative, IV additional panels, VI-VII markers and signposts, X equipment
-
 I-1: "Bend to the left"
 I-1.1: "Bend to the right"
 I-10: "Speed bump"

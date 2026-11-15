@@ -10,11 +10,6 @@ def bn_layers(model):
 
 
 def load_bn_stats(path):
-    """Read a BN-statistics set as {bn_layer_name: (running_mean, running_var)}.
-
-    Accepts the format of bn_stats.ipynb {bn_layer_name: {running_mean, running_var}} (other top-level values, such as
-    'base_sha256' and 'head', are skipped) and a flat state dict of the BN layers ({'<layer>.running_mean': tensor, ...}).
-    """
     data = torch.load(path, map_location='cpu', weights_only=True)
     stats = {}
 
@@ -34,10 +29,6 @@ def load_bn_stats(path):
 
 
 def check_bn_stats(stats, layers):
-    """Raise if the set names a layer the detector does not have or its shapes differ.
-
-    Layers absent from the set keep their original statistics (the head that does not run gets no data).
-    """
     for name, (mean, var) in stats.items():
         if name not in layers:
             raise ValueError(f'BN layer {name} is not in the detector')

@@ -1,21 +1,10 @@
 import math
 from collections import defaultdict, deque
 
-# Temporal stabilization after Mishra & Lone (2026), "Beyond Benchmarks: Continuous Edge Inference
-# for Fine-Grained Roadside Perception", Sec. 4.5: weighted voting over a short window, plus a lock
-# that keeps the label stable until another class keeps winning the vote.
 WINDOW = 5              # N: most recent observations kept per track; the class is locked after N of them
 SWITCH_FRAMES = 3       # M: consecutive frames another class must be the candidate to replace the locked one
 
 class WeightedVoting:
-    """Per-track class vote with weight w_t = s_t · q_t (detector confidence × weather-classifier confidence).
-
-    Class score S(k) = Σ w_t·[k_t = k] over the window, candidate k* = argmax S. The class is locked once the
-    track has N observations and changes only when another class is the candidate for M_t consecutive frames.
-    With adaptive_switch, M_t = ⌊M / q_t + 0.5⌋: M in clear weather (q_t ≈ 1), more frames when the weather
-    classifier is unsure, which happens in fog, snow and heavy rain even when it names the weather wrongly.
-    """
-
     def __init__(self, window: int = WINDOW, switch_frames: int = SWITCH_FRAMES, adaptive_switch: bool = False):
         self.window = window
         self.switch_frames = switch_frames

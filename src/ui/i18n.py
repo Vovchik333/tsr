@@ -1,9 +1,6 @@
-"""UI texts in every language of the app. The log and the output files stay in English."""
-
 LANGUAGES = ('en', 'uk')
 DEFAULT_LANGUAGE = 'en'
 
-# Short label of each language on the language switch, and its full name in the tooltip, both in that language
 LANGUAGE_CODES = {
     'en': 'EN',
     'uk': 'УКР',
@@ -58,7 +55,6 @@ TEXTS = {
     },
 }
 
-# Weather conditions of the method (config.settings.WEATHER_CONDITIONS)
 WEATHER_NAMES = {
     'en': {'clear': 'Clear', 'rain': 'Rain', 'fog': 'Fog', 'snow': 'Snow'},
     'uk': {'clear': 'Ясно', 'rain': 'Дощ', 'fog': 'Туман', 'snow': 'Сніг'},

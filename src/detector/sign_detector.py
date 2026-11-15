@@ -9,7 +9,6 @@ logger = logging.getLogger(__name__)
 
 
 def sign_labels(names, path):
-    """Readable name of every detector class; a class missing from the file keeps its DFG code."""
     readable = {}
     if path.is_file():
         with open(path, encoding='utf-8') as file:
@@ -25,12 +24,6 @@ def sign_labels(names, path):
 
 
 class SignDetector:
-    """YOLO26 detector fine-tuned from best.pt on clean images and images with rain, fog and snow (7_tsr_model_weather_finetuning.ipynb).
-
-    One detector serves every weather: per-weather experts did not transfer to weather of another generator and lost to it
-    on the test sets (8_tsr_model_weather_evaluation.ipynb).
-    """
-
     def __init__(self, settings):
         detector = settings['detector']
 
@@ -61,12 +54,6 @@ class SignDetector:
                     settings['paths']['detector'].name, detector['imgsz'], detector['end2end'])
 
     def detect(self, frame):
-        """Detections of the frame as Ultralytics boxes on the CPU, one box per sign.
-
-        A box overlapping a more confident one by more than duplicate_iou is dropped, whatever its class: ByteTrack
-        would start a second track for it. With the one-to-many head (end2end false) the NMS of Ultralytics, class-agnostic
-        with the same IoU, has already done it; the one-to-one head (end2end true) sometimes gives such a second box.
-        """
         boxes = self.model.predict(frame, **self.predict_args)[0].boxes.cpu()
         keep = nms(boxes.xyxy, boxes.conf, self.duplicate_iou)
         return boxes[keep].numpy()

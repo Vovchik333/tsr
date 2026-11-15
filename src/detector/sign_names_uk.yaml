@@ -1,7 +1,3 @@
-# Ukrainian names of the DFG classes, shown in the UI when the language is Ukrainian. The output files keep the code.
-# The same codes as sign_names.yaml; a class missing here is shown by its code.
-# I danger warning, II regulatory, III informative, IV additional panels, VI-VII markers and signposts, X equipment
-
 I-1: "Небезпечний поворот ліворуч"
 I-1.1: "Небезпечний поворот праворуч"
 I-10: "Штучна нерівність"

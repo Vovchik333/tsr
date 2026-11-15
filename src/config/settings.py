@@ -20,7 +20,6 @@ class Device:
 
 
 def select_device(preference='auto'):
-    """Pick the device for both models: cuda, then mps, then cpu, unless one is set in the config."""
     if preference == 'auto':
         if torch.cuda.is_available():
             preference = 'cuda'
@@ -59,6 +58,5 @@ def load_settings(path=DEFAULT_CONFIG):
 
 
 def check_model_files(settings):
-    """Return the missing files the app cannot start without."""
     paths = settings['paths']
     return [str(paths[key]) for key in ('detector', 'classifier', 'tracker') if not paths[key].is_file()]

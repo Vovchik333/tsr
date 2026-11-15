@@ -36,8 +36,6 @@ def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    """ByteTrack over the detections of the frame, plus weighted voting."""
-
     def __init__(self, tracker_config, window, switch_frames, min_hits=MIN_HITS,
                  max_predicted_frames=MAX_PREDICTED_FRAMES, adaptive_switch=False):
         self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
@@ -47,17 +45,11 @@ class SignTracker:
         self.tracks = {}
 
     def check_threshold(self, threshold):
-        """Raise if a weather threshold would leave no room for the second, low-score stage of ByteTrack."""
         if threshold <= self.tracker.args.track_low_thresh:
             raise ValueError(f'Track threshold {threshold} must be above track_low_thresh '
                              f'{self.tracker.args.track_low_thresh}')
 
     def update(self, boxes, frame, weather_conf, track_thresh=None):
-        """Signs of the frame from the detector boxes; every detection votes with weight s · q.
-
-        track_thresh, the weather threshold θ_t, replaces track_high_thresh and new_track_thresh of the config;
-        ByteTrack reads both on every update.
-        """
         if track_thresh is not None:
             self.tracker.args.track_high_thresh = track_thresh
             self.tracker.args.new_track_thresh = track_thresh
