@@ -22,17 +22,15 @@ def build_model(architecture, classes_number):
   return model
 
 class WeatherRecognition:
-  def __init__(self, weights_path, device, class_map):
+  def __init__(self, weights_path, device):
     self.device = torch.device(device)
     checkpoint = torch.load(weights_path, map_location=self.device)
     checkpoint_classes = checkpoint[CHECKPOINT_CLASSES_KEY]
 
-    # Checkpoint classes may be named differently from the conditions of the method (normal -> clear)
-    conditions = [class_map.get(name, name) for name in checkpoint_classes]
-    if sorted(conditions) != sorted(WEATHER_CONDITIONS):
-      raise ValueError(f'Classifier classes {checkpoint_classes} do not map to {list(WEATHER_CONDITIONS)}')
+    if sorted(checkpoint_classes) != sorted(WEATHER_CONDITIONS):
+      raise ValueError(f'Classifier classes {checkpoint_classes} are not {list(WEATHER_CONDITIONS)}')
     # Probabilities are returned in the order of WEATHER_CONDITIONS, whatever the checkpoint order is
-    self.order = [conditions.index(condition) for condition in WEATHER_CONDITIONS]
+    self.order = [checkpoint_classes.index(condition) for condition in WEATHER_CONDITIONS]
 
     architecture = checkpoint.get(CHECKPOINT_ARCHITECTURE_KEY)
     logger.info('Loaded weather classifier %s, classes %s', architecture, checkpoint_classes)

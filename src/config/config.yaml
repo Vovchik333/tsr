@@ -27,13 +27,6 @@ detector:
 classifier:
   interval: 5               # k: the classifier runs on every k-th frame
   alpha: 0.3                # EMA coefficient of the probability smoothing
-  # Class names stored in the checkpoint -> weather conditions of the method.
-  # weather_classifier.pth already uses clear / rain / fog / snow; the entries below are for best_wrw.pth
-  class_map:
-    normal: clear
-    rainy: rain
-    foggy: fog
-    snowy: snow
 
 tracking:
   min_hits: 3               # Detections a track needs before it is shown

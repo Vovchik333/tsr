@@ -42,8 +42,7 @@ class AppPipeline:
         tracking = settings['tracking']
 
         self.classifier_interval = classifier['interval']
-        self.classifier = WeatherRecognition(settings['paths']['classifier'], settings['device'].torch,
-                                             classifier['class_map'])
+        self.classifier = WeatherRecognition(settings['paths']['classifier'], settings['device'].torch)
         self.smoothing = WeatherSmoothing(classifier['alpha'])
         self.detector = SignDetector(settings)
         self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
