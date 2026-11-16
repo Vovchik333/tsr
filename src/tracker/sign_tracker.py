@@ -3,8 +3,6 @@ from ultralytics.utils import YAML, IterableSimpleNamespace
 
 from tracker.weighted_voting import WeightedVoting
 
-MIN_HITS = 3                # Detections a track needs before it is shown, filters out one-frame false positives
-MAX_PREDICTED_FRAMES = 3    # Frames a missed sign is still shown at the position predicted by the tracker
 SAME_SIGN_IOU = 0.3         # Overlap with a detected box above which a predicted box counts as the same sign
 CONF_SMOOTHING = 0.3        # Weight of the newest detection in the confidence shown on the label
 
@@ -36,8 +34,7 @@ def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    def __init__(self, tracker_config, window, switch_frames, min_hits=MIN_HITS,
-                 max_predicted_frames=MAX_PREDICTED_FRAMES, adaptive_switch=False):
+    def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, adaptive_switch):
         self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
         self.voting = WeightedVoting(window, switch_frames, adaptive_switch)
         self.min_hits = min_hits

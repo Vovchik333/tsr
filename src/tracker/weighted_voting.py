@@ -1,11 +1,10 @@
 import math
 from collections import defaultdict, deque
 
-WINDOW = 5              # N: most recent observations kept per track; the class is locked after N of them
-SWITCH_FRAMES = 3       # M: consecutive frames another class must be the candidate to replace the locked one
-
 class WeightedVoting:
-    def __init__(self, window: int = WINDOW, switch_frames: int = SWITCH_FRAMES, adaptive_switch: bool = False):
+    def __init__(self, window: int, switch_frames: int, adaptive_switch: bool):
+        # window: N, most recent observations kept per track; the class is locked after N of them.
+        # switch_frames: M, consecutive frames another class must be the candidate to replace the locked one
         self.window = window
         self.switch_frames = switch_frames
         self.adaptive_switch = adaptive_switch

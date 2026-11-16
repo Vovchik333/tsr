@@ -10,14 +10,11 @@ from config.settings import WEATHER_CONDITIONS
 logger = logging.getLogger(__name__)
 
 def build_model(architecture, classes_number):
-  if architecture == 'mobilenet_v3_small':
-    model = models.mobilenet_v3_small(weights=None)
-    model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
-  elif architecture == 'mobilenet_v3_large':
-    model = models.mobilenet_v3_large(weights=None)
-    model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
-  else:
-    raise ValueError(f'Unknown weather model architecture: {architecture}')
+  if architecture != 'mobilenet_v3_large':
+    raise ValueError(f'Unknown weather model architecture: {architecture}, expected mobilenet_v3_large')
+
+  model = models.mobilenet_v3_large(weights=None)
+  model.classifier[3] = nn.Linear(model.classifier[3].in_features, classes_number)
 
   return model
 
