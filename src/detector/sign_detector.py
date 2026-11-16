@@ -2,7 +2,6 @@ import logging
 
 import numpy as np
 import yaml
-from torchvision.ops import nms
 from ultralytics import YOLO
 
 logger = logging.getLogger(__name__)
@@ -30,16 +29,14 @@ class SignDetector:
         self.predict_args = dict(
             imgsz=detector['imgsz'],
             conf=detector['conf'],
-            end2end=detector['end2end'],
-            agnostic_nms=True,  # Used only without end2end: one box per sign, not one per class
+            end2end=False,
+            agnostic_nms=True,
             device=settings['device'].ultralytics,
             verbose=False,
         )
 
-        self.duplicate_iou = detector['duplicate_iou']
         self.model = YOLO(str(settings['paths']['detector']))
         self.names = self.model.names     # DFG codes, written to the output files
-        # Readable names per UI language; the English ones are also drawn on the frame (OpenCV has no Cyrillic)
         self.labels_by_language = {language: sign_labels(self.names, path)
                                    for language, path in settings['paths']['sign_names'].items()}
         self.labels = self.labels_by_language.get('en', self.names)
@@ -47,13 +44,9 @@ class SignDetector:
         if len(self.names) != detector['num_classes']:
             raise ValueError(f'Detector has {len(self.names)} classes, config expects {detector["num_classes"]}')
 
-        # Fuses the model and sets up the predictor now, so the first frame does not stall the video
         self.model.predict(np.zeros((64, 64, 3), dtype=np.uint8), **self.predict_args)
 
-        logger.info('Detector ready: %s (imgsz %d, end2end %s)',
-                    settings['paths']['detector'].name, detector['imgsz'], detector['end2end'])
+        logger.info('Detector ready: %s (imgsz %d)', settings['paths']['detector'].name, detector['imgsz'])
 
     def detect(self, frame):
-        boxes = self.model.predict(frame, **self.predict_args)[0].boxes.cpu()
-        keep = nms(boxes.xyxy, boxes.conf, self.duplicate_iou)
-        return boxes[keep].numpy()
+        return self.model.predict(frame, **self.predict_args)[0].boxes.cpu().numpy()

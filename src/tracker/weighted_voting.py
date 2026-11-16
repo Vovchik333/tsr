@@ -20,18 +20,15 @@ class WeightedVoting:
         return self.winner(track_id)
 
     def winner(self, track_id: int) -> int:
-        """Class shown for the track: the locked one, or the current candidate before the lock."""
         if track_id in self.locks:
             return self.locks[track_id]
 
         return self._candidate(track_id)
 
     def final(self, track_id: int):
-        """Locked class of the track, None until the track has N observations."""
         return self.locks.get(track_id)
 
     def required_frames(self, weather_conf: float) -> int:
-        """M_t, consecutive frames a challenger must be the candidate to replace the locked class."""
         if not self.adaptive_switch:
             return self.switch_frames
 

@@ -22,10 +22,6 @@ paths:
 detector:
   imgsz: 1280
   conf: 0.1                 # Detector confidence threshold
-  # false: the one-to-many head with class-agnostic NMS (decided 2026-11-05, 0.08-0.15 mAP50-95 above the one-to-one
-  # head on DFG test, 6_tsr_model_evaluation.ipynb); true: the one-to-one head without NMS
-  end2end: false
-  duplicate_iou: 0.7        # A box overlapping a more confident one by more is a duplicate of the same sign
   num_classes: 200
 
 classifier:
