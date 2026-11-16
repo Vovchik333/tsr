@@ -1,5 +1,4 @@
 LANGUAGES = ('en', 'uk')
-DEFAULT_LANGUAGE = 'en'
 
 LANGUAGE_CODES = {
     'en': 'EN',

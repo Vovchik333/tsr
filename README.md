@@ -29,7 +29,7 @@ python src/main.py [--config src/config/config.yaml]
 
 Headless, for experiments:
 
-python src/process_video.py test_videos/fog_day.mp4 --max-frames 900
+python src/process_video.py test_videos/clear_maribor_30s.mp4 [--start FRAME] [--max-frames N]
 
 The app is in English or Ukrainian: `ui.language` in `src/config/config.yaml` sets the start language, the EN / УКР switch at the
 right of the playback buttons changes it.

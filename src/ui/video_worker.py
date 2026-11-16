@@ -176,7 +176,7 @@ class VideoWorker(QThread):
     def _sign_entry(self, sign, frame, frame_idx):
         x1, y1, x2, y2 = sign['box']
         # A predicted box is only a guess of the position, so it is not used as a picture of the sign
-        crop = None if sign['predicted'] else frame[max(y1, 0):y2, max(x1, 0):x2].copy()
+        crop = None if sign['predicted'] else frame[y1:y2, x1:x2].copy()
 
         return {
             "key": (self._tracking_run, sign['track_id']),

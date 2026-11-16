@@ -5,7 +5,7 @@ from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGri
 from PyQt5.QtGui import QImage, QPixmap, QIcon, QColor, QKeySequence
 from PyQt5.QtCore import Qt, QEvent, QSize, pyqtSignal
 
-from ui.i18n import LANGUAGE_CODES, LANGUAGE_NAMES, LANGUAGES, check_language, tr, weather_name
+from ui.i18n import LANGUAGE_CODES, LANGUAGE_NAMES, LANGUAGES, tr, weather_name
 from ui.video_worker import VideoWorker
 
 NO_TIME_TEXT = "0:00 / 0:00"
@@ -171,7 +171,7 @@ class LanguageSwitch(QFrame):
 class App(QMainWindow):
     def __init__(self, pipeline, settings):
         super().__init__()
-        self._language = check_language(settings['ui']['language'])
+        self._language = settings['ui']['language']   # Checked by main.py
         self._sign_labels = pipeline.labels_by_language
         self.resize(1280, 768)
         self.setStyleSheet(WINDOW_STYLE)
@@ -333,7 +333,7 @@ class App(QMainWindow):
     def set_language(self, language):
         if language == self._language:
             return
-        self._language = check_language(language)
+        self._language = language
         self._retranslate()
 
     def _retranslate(self):
@@ -385,7 +385,8 @@ class App(QMainWindow):
 
     def load_video(self):
         filename, _ = QFileDialog.getOpenFileName(
-            self, self._tr("open_video"), "", f"{self._tr('video_files')} (*.mp4 *.avi *.mkv)")
+            self, self._tr("open_video"), "",
+            f"{self._tr('video_files')} ({' '.join('*' + extension for extension in VIDEO_EXTENSIONS)})")
         if filename:
             self.open_video(filename)
 

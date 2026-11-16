@@ -29,7 +29,6 @@ thesis; the files are for research use and are not published.
 |---|---|---|---|---|
 | `clear_maribor.mp4` | clear, sunny, Maribor | [Relaxing Roads 4K, "MARIBOR Slovenia, City Driving Tour 4K"](https://www.youtube.com/watch?v=RtLG8q5JblM) | 1:00–6:00 | 60 |
 | `snow_kleinwalsertal.mp4` | snowfall, Austrian village | [Claudio's Travel Channel, "Driving in the German-Austrian Alps, Heavy Snowfall, Kleinwalsertal to Oberallgäu"](https://www.youtube.com/watch?v=IhOZlJDrpKo) | 9:30–14:30 | 60 |
-| `rain_germany_truck.mp4` | rain on the windscreen, Germany, view from a truck cab | ["ASMR POV Truck Driving Through Germany in Heavy Rain, Volvo FH 4K"](https://www.youtube.com/watch?v=KnXP_b5ND9o) | 26:00–32:00 | 25 |
 
 Download again (yt-dlp and imageio-ffmpeg in the venv):
 
@@ -38,9 +37,4 @@ venv/bin/yt-dlp --ffmpeg-location "$FF" -f "299/137" --download-sections "*9:30-
   -o "test_videos/snow_kleinwalsertal.%(ext)s" "https://www.youtube.com/watch?v=IhOZlJDrpKo"
 ```
 
-(the same with the id and segment of the other rows).
-
-## Demo videos
-
-`dfg_ljubljana.mp4` (clear, Ljubljana), `fog_day.mp4` (fog), `test.mp4` (clear), `china_signs.mp4` (Chinese signs, for
-the TT100K detector).
+(the same with the id and segment of the other row).

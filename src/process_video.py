@@ -1,3 +1,5 @@
+"""Runs the app pipeline on a video without the window: writes the JSON / CSV results to output/ and logs the speed."""
+
 import argparse
 import logging
 import sys
