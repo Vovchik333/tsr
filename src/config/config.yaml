@@ -1,15 +1,20 @@
 # Parameters of the adaptive traffic sign recognition method.
 # Relative paths are resolved from the project root (the folder that contains src/).
 
-device: auto                # auto picks cuda, then mps, then cpu; or set cuda / mps / cpu
+device: auto                # PyTorch models: auto picks cuda, then mps, then cpu; or set cuda / mps / cpu
 
 ui:
   language: en              # Language the app starts in: en / uk; the button in the app switches it
+  # true: the video plays at its own speed and the frames the pipeline cannot keep up with are skipped (as with a camera);
+  # false: every frame is processed and the video slows down. process_video.py always processes every frame
+  realtime: true
 
 paths:
   # The models of the app, see models/README.md. A notebook rerun writes to notebooks/.../runs/ and never replaces them
-  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (7_tsr_model_weather_finetuning.ipynb)
-  detector: models/all_weather.pt
+  # Fine-tuned from best.pt on 25 % clean / 25 % rain / 25 % fog / 25 % snow images (7_tsr_model_weather_finetuning.ipynb).
+  # all_weather.mlpackage: its Core ML export (FP16), runs on the Neural Engine of a Mac (needs coremltools);
+  # all_weather.pt: the same model through PyTorch on `device`, on any system
+  detector: models/all_weather.mlpackage
   # MobileNetV3-Large, classes clear / fog / rain / snow (2_weather_recognition.ipynb)
   classifier: models/best_wrw.pth
   tracker: src/tracker/bytetrack.yaml

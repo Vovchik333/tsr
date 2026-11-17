@@ -51,6 +51,7 @@ def load_settings(path=DEFAULT_CONFIG):
     paths['sign_names'] = {language: _resolve(path) for language, path in paths['sign_names'].items()}
 
     settings.setdefault('ui', {}).setdefault('language', 'en')
+    settings['ui'].setdefault('realtime', True)
 
     settings['device'] = select_device(settings.get('device', 'auto'))
 
@@ -59,4 +60,5 @@ def load_settings(path=DEFAULT_CONFIG):
 
 def check_model_files(settings):
     paths = settings['paths']
-    return [str(paths[key]) for key in ('detector', 'classifier', 'tracker') if not paths[key].is_file()]
+    # exists(): a Core ML detector (.mlpackage) is a folder
+    return [str(paths[key]) for key in ('detector', 'classifier', 'tracker') if not paths[key].exists()]

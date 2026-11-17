@@ -1,3 +1,3 @@
 video,frames,size,"classifier, ms","detector, ms","tracking, ms",pipeline FPS,wall FPS,video FPS
-clear_maribor_30s,750,1920x1080,9.7,42.6,1.0,18.8,17.8,25
-snow_kleinwalsertal_30s,750,1920x1080,6.0,36.8,0.6,23.1,21.7,25
+clear_maribor_30s,750,1920x1080,3.2,15.1,0.4,53.5,51.3,25
+snow_kleinwalsertal_30s,750,1920x1080,2.7,14.9,0.2,56.1,53.8,25

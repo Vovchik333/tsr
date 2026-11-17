@@ -27,7 +27,14 @@ whose detection threshold follows the weather recognised by the classifier, and 
 cd tsr
 python src/main.py [--config src/config/config.yaml]
 
-Headless, for experiments:
+The detector of the app is `models/all_weather.mlpackage`, the Core ML export of `models/all_weather.pt`: on a Mac it runs
+on the Neural Engine and keeps its speed over long videos (it needs `coremltools`, `pip install coremltools`). On other
+systems set `paths.detector` to `models/all_weather.pt`, which runs through PyTorch on the `device` of the config.
+
+The window plays the video at its own speed: frames the pipeline cannot keep up with are skipped (`ui.realtime` in
+`src/config/config.yaml`; `false` processes every frame and slows the video down).
+
+Headless, for experiments (every frame is processed):
 
 python src/process_video.py test_videos/clear_maribor_30s.mp4 [--start FRAME] [--max-frames N]
 

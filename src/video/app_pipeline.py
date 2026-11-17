@@ -57,10 +57,13 @@ class AppPipeline:
         self.weather = None
         self.weather_conf = None
         self.track_thresh = None
-        self.fresh = True   # Nothing processed since the last reset, so the next frame runs the classifier
+        self.last_classified = None     # Frame the classifier last ran on; None after a reset, so the next frame runs it
 
     def _weather_block(self, frame, frame_idx):
-        if self.fresh or frame_idx % self.classifier_interval == 0:
+        # Counted in frames of the video from the last run, not by frame_idx % interval: when the app skips frames to keep
+        # up with the video, frame_idx jumps and a multiple of the interval may never come
+        if self.last_classified is None or not 0 <= frame_idx - self.last_classified < self.classifier_interval:
+            self.last_classified = frame_idx
             probabilities = self.classifier.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
             previous = self.weather
             self.weather, self.weather_conf = self.smoothing.update(probabilities)
@@ -86,8 +89,6 @@ class AppPipeline:
         signs = self.tracker.update(boxes, frame, self.weather_conf, self.track_thresh)
         timings['tracking'] = time.perf_counter() - start
 
-        self.fresh = False
-
         return FrameResult(frame_idx, self.weather, self.weather_conf, signs, self.track_thresh, timings)
 
     def reset(self):
@@ -96,4 +97,4 @@ class AppPipeline:
         self.weather = None
         self.weather_conf = None
         self.track_thresh = None
-        self.fresh = True
+        self.last_classified = None

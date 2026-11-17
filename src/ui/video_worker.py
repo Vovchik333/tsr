@@ -3,6 +3,7 @@ import os
 import cv2
 import numpy as np
 import time
+from collections import deque
 from threading import Lock
 from PyQt5.QtCore import QThread, pyqtSignal
 
@@ -10,6 +11,10 @@ from video.drawing import draw_signs
 from video.result_writer import ResultWriter
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_FPS = 30.0     # Used when the video does not report its frame rate
+FPS_WINDOW = 1.0       # Seconds of shown frames the FPS label averages over
+FPS_INTERVAL = 0.5     # Seconds between updates of the FPS label, so it can be read
 
 class VideoWorker(QThread):
     change_pixmap_signal = pyqtSignal(int, np.ndarray)
@@ -26,6 +31,7 @@ class VideoWorker(QThread):
         self.pipeline = pipeline
         self.output = settings['output']
         self.output_dir = settings['paths']['output_dir']
+        self.realtime = settings['ui']['realtime']
         self._run_flag = True
         self.video_path = None
         self.is_paused = False
@@ -65,8 +71,9 @@ class VideoWorker(QThread):
 
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         video_fps = cap.get(cv2.CAP_PROP_FPS)
-        target_delay = 1.0 / video_fps if video_fps > 0 else 0.033
         logger.info('Opened %s: %d frames, %.2f fps', self.video_path, total_frames, video_fps)
+        if video_fps <= 0:
+            video_fps = DEFAULT_FPS
 
         writer = None
         if self.output['json'] or self.output['csv']:
@@ -75,9 +82,14 @@ class VideoWorker(QThread):
         # Time spent in the pipeline, for the average processing speed logged when the run ends
         self._processed_frames = 0
         self._processing_time = 0.0
+        self._skipped_frames = 0
 
-        prev_time = time.time()
+        # Times the last frames were shown and the FPS label was updated
+        self._shown_times = deque()
+        self._fps_sent = 0.0
         played_since_resume = False
+        # Wall time and frame the playback started from: frame n is due n / fps seconds after it
+        clock = None
 
         while self._run_flag:
             loop_start = time.time()
@@ -92,6 +104,8 @@ class VideoWorker(QThread):
                     seek_target = min(seek_target, total_frames - 1)
                 cap.set(cv2.CAP_PROP_POS_FRAMES, seek_target)
                 self._reset_tracking(run_id, seek_target)
+                clock = None
+                self._shown_times.clear()
                 if self.is_paused:
                     seeked_while_paused = True
 
@@ -100,9 +114,15 @@ class VideoWorker(QThread):
 
             if self.is_paused and not seeked_while_paused:
                 time.sleep(0.1)
-                prev_time = time.time()
+                self._shown_times.clear()
                 played_since_resume = False
+                clock = None
                 continue
+
+            if self.realtime and not seeked_while_paused:
+                if clock is None:
+                    clock = (time.perf_counter(), current_frame)
+                current_frame = self._skip_late_frames(cap, clock, current_frame, video_fps)
 
             ret, frame = cap.read()
             if not ret:
@@ -111,6 +131,7 @@ class VideoWorker(QThread):
                     played_since_resume = True
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                     self._reset_tracking(run_id, 0)
+                    clock = None
                 elif not seeked_while_paused:
                     # End of video: hold the last frame so the user can seek back or replay
                     with self._state_lock:
@@ -140,19 +161,16 @@ class VideoWorker(QThread):
 
             draw_signs(frame, result.signs, self.pipeline.labels)
 
-            # Calculate FPS
-            curr_time = time.time()
-            fps = 1.0 / (curr_time - prev_time + 1e-6)
-            prev_time = curr_time
-
             self.change_pixmap_signal.emit(run_id, frame)
             self.conditions_signal.emit(run_id, result.weather, result.weather_conf)
             self.detection_signal.emit(run_id, detected_list)
-            self.fps_signal.emit(run_id, fps)
+            self._send_fps(run_id)
 
-            # Dynamic sleep to match the video's native framerate
-            processing_time = time.time() - loop_start
-            sleep_time = max(0.0, target_delay - processing_time)
+            # Wait until the next frame is due, so a fast pipeline does not play the video faster than it is
+            if clock is not None:
+                sleep_time = clock[0] + (current_frame + 1 - clock[1]) / video_fps - time.perf_counter()
+            else:
+                sleep_time = 1.0 / video_fps - (time.time() - loop_start)
             if sleep_time > 0:
                 time.sleep(sleep_time)
 
@@ -161,10 +179,33 @@ class VideoWorker(QThread):
             writer.close()
         self._log_speed()
 
+    def _send_fps(self, run_id):
+        """Frames shown per second over the last FPS_WINDOW, sent every FPS_INTERVAL: one frame time flickers."""
+        now = time.perf_counter()
+        self._shown_times.append(now)
+        while now - self._shown_times[0] > FPS_WINDOW:
+            self._shown_times.popleft()
+
+        # After a pause or a seek the first value waits for FPS_INTERVAL of frames
+        if now - self._shown_times[0] >= FPS_INTERVAL and now - self._fps_sent >= FPS_INTERVAL:
+            self._fps_sent = now
+            self.fps_signal.emit(run_id, (len(self._shown_times) - 1) / (now - self._shown_times[0]))
+
     def _log_speed(self):
         if self._processed_frames:
-            logger.info('Processed %d frames, average pipeline speed %.1f FPS', self._processed_frames,
-                        self._processed_frames / self._processing_time)
+            logger.info('Processed %d frames, skipped %d to keep the video speed, average pipeline speed %.1f FPS',
+                        self._processed_frames, self._skipped_frames, self._processed_frames / self._processing_time)
+
+    def _skip_late_frames(self, cap, clock, current_frame, video_fps):
+        """Skip the frames whose time has passed while the pipeline was busy, so the video keeps its own speed."""
+        start_time, start_frame = clock
+        due_frame = start_frame + int((time.perf_counter() - start_time) * video_fps)
+        # grab() moves on without converting the frame to an image, cheaper than read()
+        while current_frame < due_frame and cap.grab():
+            current_frame += 1
+            self._skipped_frames += 1
+
+        return current_frame
 
     def _reset_tracking(self, run_id, frame_idx):
         # The next frame no longer follows the previous one, so old tracks are invalid

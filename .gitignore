@@ -1,4 +1,5 @@
 /venv
+/venv-coreml
 __pycache__
 .pytest_cache
 
@@ -7,6 +8,7 @@ token.json
 
 *.pth
 *.pt
+*.mlpackage
 
 *.jpeg
 *.jpg

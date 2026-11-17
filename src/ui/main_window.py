@@ -9,6 +9,7 @@ from ui.i18n import LANGUAGE_CODES, LANGUAGE_NAMES, LANGUAGES, tr, weather_name
 from ui.video_worker import VideoWorker
 
 NO_TIME_TEXT = "0:00 / 0:00"
+NO_FPS_TEXT = "FPS: 0"
 VIDEO_EXTENSIONS = (".mp4", ".avi", ".mkv")
 
 SIDEBAR_WIDTH = 320
@@ -275,12 +276,19 @@ class App(QMainWindow):
         self.progress_slider.seek_requested.connect(self.set_position)
         slider_layout.addWidget(self.progress_slider)
 
+        # Fixed widths: text of another width would move the slider every time it changes
         self.time_label = QLabel(NO_TIME_TEXT)
+        self.time_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.time_label.ensurePolished()
+        self.time_label.setMinimumWidth(self.time_label.fontMetrics().horizontalAdvance("88:88 / 88:88"))
         slider_layout.addWidget(self.time_label)
 
-        self.fps_label = QLabel("FPS: 0.0")
+        self.fps_label = QLabel(NO_FPS_TEXT)
         self.fps_label.setObjectName("Muted")
         self.fps_label.setStyleSheet("margin-left: 10px;")
+        self.fps_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.fps_label.ensurePolished()
+        self.fps_label.setFixedWidth(self.fps_label.fontMetrics().horizontalAdvance("FPS: 888") + 10)  # + margin
         slider_layout.addWidget(self.fps_label)
 
         # Controls Layout
@@ -405,7 +413,7 @@ class App(QMainWindow):
         is_paused = self.worker.toggle_pause()
         self._set_playing(not is_paused)
         if is_paused:
-            self.fps_label.setText("FPS: 0.0")
+            self.fps_label.setText(NO_FPS_TEXT)
 
     def stop_video(self):
         self._run_id = None
@@ -427,13 +435,13 @@ class App(QMainWindow):
         self.progress_slider.setEnabled(False)
         self.progress_slider.setValue(0)
         self.time_label.setText(NO_TIME_TEXT)
-        self.fps_label.setText("FPS: 0.0")
+        self.fps_label.setText(NO_FPS_TEXT)
 
     def video_ended(self, run_id):
         if run_id != self._run_id:
             return
         self._set_playing(False)
-        self.fps_label.setText("FPS: 0.0")
+        self.fps_label.setText(NO_FPS_TEXT)
 
     def video_error(self, run_id, video_name):
         if run_id != self._run_id:
@@ -463,7 +471,7 @@ class App(QMainWindow):
     def update_fps(self, run_id, fps):
         if run_id != self._run_id or self.worker.is_paused:
             return
-        self.fps_label.setText(f"FPS: {fps:.1f}")
+        self.fps_label.setText(f"FPS: {fps:.0f}")
 
     def set_position(self, position):
         if self._run_id is None:
