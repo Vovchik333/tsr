@@ -1,8 +1,8 @@
 import os
 import cv2
 import numpy as np
-from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QPushButton, QButtonGroup, QLabel, QFileDialog, QSizePolicy, QFrame, QSlider, QListWidget, QListWidgetItem, QAbstractItemView, QShortcut, QStyle
-from PyQt5.QtGui import QImage, QPixmap, QIcon, QColor, QKeySequence
+from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QPushButton, QButtonGroup, QLabel, QFileDialog, QSizePolicy, QFrame, QSlider, QListWidget, QListWidgetItem, QAbstractItemView, QShortcut, QStyle, QProxyStyle
+from PyQt5.QtGui import QImage, QPixmap, QIcon, QColor, QKeySequence, QPainter
 from PyQt5.QtCore import Qt, QEvent, QSize, pyqtSignal
 
 from ui.i18n import LANGUAGE_CODES, LANGUAGE_NAMES, LANGUAGES, tr, weather_name
@@ -10,10 +10,12 @@ from ui.video_worker import VideoWorker
 
 NO_TIME_TEXT = "0:00 / 0:00"
 NO_FPS_TEXT = "FPS: 0"
+NO_VALUE_TEXT = "—"         # A condition before the classifier has run, the same in every language
 VIDEO_EXTENSIONS = (".mp4", ".avi", ".mkv")
 
 SIDEBAR_WIDTH = 320
 THUMBNAIL_SIZE = 48
+THUMBNAIL_GAP = 10          # Space between the thumbnail and the text of a sign
 MAX_HISTORY = 100           # Signs kept in the list, the oldest are dropped first
 SEEK_STEP_SECONDS = 5       # Jump made by the left and right arrow keys
 SIGN_LEAD_SECONDS = 1       # Clicking a sign seeks this much before it, so it can be seen appearing
@@ -51,7 +53,7 @@ WINDOW_STYLE = """
         font-size: 14px;
     }
     QListWidget::item {
-        padding: 6px 2px;
+        padding: 6px 0px;
         border-bottom: 1px solid #3a3a3a;
     }
     QListWidget::item:hover { background-color: #383838; }
@@ -115,6 +117,15 @@ def format_time(frame, fps):
     seconds = int(frame / fps)
 
     return f"{seconds // 60}:{seconds % 60:02d}"
+
+class FlushItemStyle(QProxyStyle):
+    """Draws the thumbnail of a list item at its left edge: Qt keeps a focus-frame margin + 1 px before it, which
+    stylesheets cannot remove, and the thumbnails would not line up with the section title."""
+
+    def pixelMetric(self, metric, option=None, widget=None):
+        if metric == QStyle.PM_FocusFrameHMargin:
+            return -1
+        return super().pixelMetric(metric, option, widget)
 
 class SeekSlider(QSlider):
     """Slider that follows the mouse and asks for a seek only once, when the mouse is released."""
@@ -229,8 +240,7 @@ class App(QMainWindow):
         conditions_layout = QGridLayout(conditions_frame)
         conditions_layout.setColumnStretch(1, 1)
 
-        self.conditions_title = QLabel()
-        self.conditions_title.setObjectName("SectionTitle")
+        self.conditions_title = self._section_title()
         conditions_layout.addWidget(self.conditions_title, 0, 0, 1, 2)
 
         self.weather_name_label, self.weather_label = self._add_condition_row(conditions_layout, 1)
@@ -243,8 +253,7 @@ class App(QMainWindow):
         signs_frame.setObjectName("Card")
         signs_layout = QVBoxLayout(signs_frame)
 
-        self.signs_title = QLabel()
-        self.signs_title.setObjectName("SectionTitle")
+        self.signs_title = self._section_title()
         signs_layout.addWidget(self.signs_title)
 
         self.no_signs_label = QLabel()
@@ -255,7 +264,9 @@ class App(QMainWindow):
         self.signs_list = QListWidget()
         self.signs_list.setSelectionMode(QAbstractItemView.NoSelection)
         self.signs_list.setFocusPolicy(Qt.NoFocus)
-        self.signs_list.setIconSize(QSize(THUMBNAIL_SIZE, THUMBNAIL_SIZE))
+        self.signs_list.setIconSize(QSize(THUMBNAIL_SIZE + THUMBNAIL_GAP, THUMBNAIL_SIZE))
+        self._list_style = FlushItemStyle()      # Kept: setStyle does not take ownership
+        self.signs_list.setStyle(self._list_style)
         self.signs_list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.signs_list.setCursor(Qt.PointingHandCursor)
         self.signs_list.itemClicked.connect(self.seek_to_sign)
@@ -368,7 +379,7 @@ class App(QMainWindow):
     def _show_conditions(self):
         if self._weather is None:
             for label in (self.weather_label, self.weather_conf_label):
-                label.setText(self._tr("not_available"))
+                label.setText(NO_VALUE_TEXT)
             return
         self.weather_label.setText(weather_name(self._language, self._weather))
         self.weather_conf_label.setText(f"{self._weather_conf * 100:.0f}%")
@@ -378,6 +389,13 @@ class App(QMainWindow):
             self.video_label.setText(self._tr("video_not_opened", name=self._error_video))
         else:
             self.video_label.setText(self._tr("no_video"))
+
+    def _section_title(self):
+        title = QLabel()
+        title.setObjectName("SectionTitle")
+        # The bottom border makes QLabel indent its text by half an "x"; 0 keeps it in line with the rows below
+        title.setIndent(0)
+        return title
 
     def _add_condition_row(self, layout, row):
         name_label = QLabel()
@@ -519,6 +537,7 @@ class App(QMainWindow):
         item.setData(Qt.UserRole, sign["key"])
         self.signs_list.insertItem(0, item)
 
+        item.setIcon(self._thumbnail_icon())    # Empty square until the first crop, so the text is in line
         entry = {"item": item, "first_frame": sign["frame"], "thumbnail_area": 0}
         self._history[sign["key"]] = entry
 
@@ -552,8 +571,25 @@ class App(QMainWindow):
         rgb_image = np.ascontiguousarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
         h, w, ch = rgb_image.shape
         qt_img = QImage(rgb_image.data, w, h, ch * w, QImage.Format_RGB888)
-        pixmap = QPixmap.fromImage(qt_img).scaled(THUMBNAIL_SIZE, THUMBNAIL_SIZE, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        entry["item"].setIcon(QIcon(pixmap))
+        entry["item"].setIcon(self._thumbnail_icon(QPixmap.fromImage(qt_img)))
+
+    def _thumbnail_icon(self, picture=None):
+        """The picture fitted into the middle of a transparent THUMBNAIL_SIZE square, with THUMBNAIL_GAP of empty space
+        on its right: a sign of any shape takes the same place in the list, so the text of every row starts at the same
+        x (FlushItemStyle leaves no margin of its own). Drawn at the pixel ratio of the screen."""
+        ratio = self.devicePixelRatioF()
+        side = round(THUMBNAIL_SIZE * ratio)
+        canvas = QPixmap(round((THUMBNAIL_SIZE + THUMBNAIL_GAP) * ratio), side)
+        canvas.fill(Qt.transparent)
+
+        if picture is not None:
+            picture = picture.scaled(side, side, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            painter = QPainter(canvas)
+            painter.drawPixmap((side - picture.width()) // 2, (side - picture.height()) // 2, picture)
+            painter.end()
+
+        canvas.setDevicePixelRatio(ratio)
+        return QIcon(canvas)
 
     def forget_signs_from(self, run_id, frame):
         """After a seek, drop the signs seen at or after the new position; they will be found again."""
