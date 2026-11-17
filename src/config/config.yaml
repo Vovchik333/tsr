@@ -35,6 +35,9 @@ classifier:
 
 tracking:
   min_hits: 3               # Detections a track needs before it is shown
+  # Required detections ⌊min_hits / q_t + 0.5⌋: more when the weather classifier is unsure (bad weather); false keeps
+  # min_hits fixed (baseline)
+  adaptive_min_hits: true
   max_predicted_frames: 3   # Frames a missed sign is still shown at the predicted position
   # Weather-adaptive ByteTrack threshold θ_t = Σ p̄_t(c)·θ_c, used as track_high_thresh and new_track_thresh.
   # false keeps the fixed thresholds of bytetrack.yaml (the baseline of the experiments)
