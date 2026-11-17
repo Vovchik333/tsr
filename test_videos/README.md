@@ -9,15 +9,18 @@ Two clips of 30 s at 25 fps, 1920×1080, 750 frames each, with European signs:
 
 | File | Weather | Scene | Cut from | Start in that file | Original segment |
 |---|---|---|---|---|---|
-| `clear_maribor_30s.mp4` | clear, sunny | city of Maribor, Slovenia (signs as in DFG) | `clear_maribor.mp4` | 0:40 | 1:40–2:10 |
-| `snow_kleinwalsertal_30s.mp4` | snowfall, snow on the road | village in Kleinwalsertal, Austria | `snow_kleinwalsertal.mp4` | 0:15 | 9:45–10:15 |
+| `clear_maribor_30s.mp4` | clear, sunny | city of Maribor, Slovenia (signs as in DFG) | `clear_maribor.mp4` | 1:14 | 2:14–2:44 |
+| `snow_kleinwalsertal_30s.mp4` | snowfall, snow on the road | village in Kleinwalsertal, Austria | `snow_kleinwalsertal.mp4` | 0:35 | 10:05–10:35 |
 
-Each clip is the 30 s of its source with the most signs tracked by the app. Made with the ffmpeg of imageio-ffmpeg:
+Each clip is the 30 s of the whole original video (31:27 and 44:35, screened at one frame per second) with the most
+detector boxes of signs (confidence ≥ 0.4, side ≥ 30 px at 1080p) among the windows the weather classifier sees as
+the weather of the clip (clear, or rain / fog / snow) in at least 90 % of the seconds. Made with the ffmpeg of
+imageio-ffmpeg:
 
 ```bash
 FF=$(venv/bin/python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
-$FF -ss 40 -i test_videos/clear_maribor.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/clear_maribor_30s.mp4
-$FF -ss 15 -i test_videos/snow_kleinwalsertal.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/snow_kleinwalsertal_30s.mp4
+$FF -ss 74 -i test_videos/clear_maribor.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/clear_maribor_30s.mp4
+$FF -ss 35 -i test_videos/snow_kleinwalsertal.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/snow_kleinwalsertal_30s.mp4
 ```
 
 ## Sources (YouTube, downloaded 2026-11-07)
