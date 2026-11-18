@@ -4,8 +4,12 @@ clear_maribor_30s,one 0.11,20,2313,36.0,19,11,3,12,72
 clear_maribor_30s,fixed 0.4,19,2282,38,18,11,3,12,83
 clear_maribor_30s,fixed M,22,2337,33.0,21,9,4,10,77
 clear_maribor_30s,fixed hits,22,2337,33.0,21,9,4,10,77
+clear_maribor_30s,weight s,22,2337,33.0,21,9,4,10,77
+clear_maribor_30s,majority,22,2337,33.0,21,9,4,10,77
 snow_kleinwalsertal_30s,app,11,291,27,11,3,3,3,10
 snow_kleinwalsertal_30s,one 0.11,12,283,23.0,12,2,2,2,8
 snow_kleinwalsertal_30s,fixed 0.4,10,281,29.0,10,1,1,1,15
 snow_kleinwalsertal_30s,fixed M,11,291,27,11,3,3,3,10
 snow_kleinwalsertal_30s,fixed hits,14,334,25.0,13,3,3,3,17
+snow_kleinwalsertal_30s,weight s,11,291,27,11,3,3,3,10
+snow_kleinwalsertal_30s,majority,11,291,27,11,3,3,3,10

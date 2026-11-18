@@ -37,9 +37,9 @@ def _overlaps_any(box, signs):
 
 class SignTracker:
     def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, adaptive_switch,
-                 adaptive_min_hits=False):
+                 adaptive_min_hits=False, vote_weight='s_q'):
         self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
-        self.voting = WeightedVoting(window, switch_frames, adaptive_switch)
+        self.voting = WeightedVoting(window, switch_frames, adaptive_switch, vote_weight)
         self.min_hits = min_hits
         self.adaptive_min_hits = adaptive_min_hits
         self.max_predicted_frames = max_predicted_frames

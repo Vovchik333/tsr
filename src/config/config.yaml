@@ -56,6 +56,9 @@ voting:
   switch_frames: 3          # M: consecutive frames another class must win to replace the locked one
   # M_t = ⌊M / q_t + 0.5⌋: more frames when the weather classifier is unsure; false keeps M fixed (baseline)
   adaptive_switch: true
+  # Vote weight: s_q = detector conf · weather conf (the method), s = detector conf only, equal = one vote per frame
+  # (plain majority); the other two are baselines of experiment stage 4
+  weight: s_q
 
 output:
   json: true                # JSON Lines, one FrameResult object per processed frame

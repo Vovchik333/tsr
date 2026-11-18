@@ -47,7 +47,7 @@ class AppPipeline:
         self.detector = SignDetector(settings)
         self.tracker = SignTracker(settings['paths']['tracker'], voting['window'], voting['switch_frames'],
                                    tracking['min_hits'], tracking['max_predicted_frames'], voting['adaptive_switch'],
-                                   tracking['adaptive_min_hits'])
+                                   tracking['adaptive_min_hits'], voting['weight'])
         self.thresholds = condition_thresholds(tracking)
         if self.thresholds is not None:
             self.tracker.check_threshold(self.thresholds.min())
