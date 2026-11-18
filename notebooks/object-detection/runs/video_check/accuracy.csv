@@ -1,17 +1,15 @@
 video,variant,tracks,signs,false,unlabelled,final accuracy,frame accuracy,shown changes
 clear_maribor_30s,single frame,22,21,1,0,0.905,0.873,77
 clear_maribor_30s,majority,22,21,1,0,0.952,0.878,10
-clear_maribor_30s,weight s,22,21,1,0,0.952,0.879,10
 clear_maribor_30s,app,22,21,1,0,0.952,0.879,10
-clear_maribor_30s,fixed M,22,21,1,0,0.952,0.879,10
 clear_maribor_30s,fixed hits,22,21,1,0,0.952,0.879,10
+clear_maribor_30s,fixed hits 6,21,20,1,0,0.95,0.881,9
 clear_maribor_30s,one 0.11,20,19,1,0,0.947,0.876,12
 clear_maribor_30s,fixed 0.4,19,18,1,0,0.944,0.872,12
 snow_kleinwalsertal_30s,single frame,11,11,0,0,0.818,0.966,10
-snow_kleinwalsertal_30s,majority,11,11,0,0,1.0,0.928,3
-snow_kleinwalsertal_30s,weight s,11,11,0,0,1.0,0.928,3
-snow_kleinwalsertal_30s,app,11,11,0,0,1.0,0.928,3
-snow_kleinwalsertal_30s,fixed M,11,11,0,0,1.0,0.966,3
-snow_kleinwalsertal_30s,fixed hits,14,11,3,0,1.0,0.902,3
-snow_kleinwalsertal_30s,one 0.11,12,12,0,0,0.917,0.94,2
-snow_kleinwalsertal_30s,fixed 0.4,10,10,0,0,1.0,0.975,1
+snow_kleinwalsertal_30s,majority,11,11,0,0,1.0,0.966,3
+snow_kleinwalsertal_30s,app,11,11,0,0,1.0,0.966,3
+snow_kleinwalsertal_30s,fixed hits,14,11,3,0,1.0,0.936,3
+snow_kleinwalsertal_30s,fixed hits 6,11,11,0,0,1.0,0.959,3
+snow_kleinwalsertal_30s,one 0.11,12,12,0,0,0.917,0.965,2
+snow_kleinwalsertal_30s,fixed 0.4,10,10,0,0,1.0,0.986,1

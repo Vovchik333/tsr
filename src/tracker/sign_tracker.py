@@ -36,10 +36,10 @@ def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, adaptive_switch,
-                 adaptive_min_hits=False, vote_weight='s_q'):
+    def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, adaptive_min_hits=False,
+                 vote_weight='s'):
         self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
-        self.voting = WeightedVoting(window, switch_frames, adaptive_switch, vote_weight)
+        self.voting = WeightedVoting(window, switch_frames, vote_weight)
         self.min_hits = min_hits
         self.adaptive_min_hits = adaptive_min_hits
         self.max_predicted_frames = max_predicted_frames
@@ -86,7 +86,7 @@ class SignTracker:
             class_id = int(boxes.cls[detection])
             conf = float(boxes.conf[detection])
 
-            self.voting.vote(track_id, class_id, conf, weather_conf)
+            self.voting.vote(track_id, class_id, conf)
 
             if track_id not in self.tracks:
                 self.tracks[track_id] = {"hits": 1, "conf": conf, "confirmed": False}
