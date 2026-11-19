@@ -5,7 +5,7 @@ clear_maribor_30s,app,88,427–430,4,0.15,42,IV-3-5 Panel: direction,True,0.21,f
 clear_maribor_30s,app,93,457–457,1,0.68,42,IV-5 Panel: text,False,0.21,fixed 0.4
 clear_maribor_30s,app,168,681–694,13,0.32,57,IV-3-5 Panel: direction,True,0.21,fixed 0.4
 clear_maribor_30s,app,93,457–457,1,0.68,42,IV-5 Panel: text,False,0.21,fixed hits 6
-snow_kleinwalsertal_30s,app,128,445–453,8,0.56,58,X-1.1 Traffic mirror,True,0.119,fixed 0.4
-snow_kleinwalsertal_30s,fixed hits,30,109–111,3,0.25,161,VII-4.3-2 Local direction sign,True,0.119,app
-snow_kleinwalsertal_30s,fixed hits,116,366–369,3,0.48,256,X-1.1 Traffic mirror,True,0.122,app
-snow_kleinwalsertal_30s,fixed hits,119,404–405,2,0.64,130,VII-4.4-1 Business direction sign,False,0.119,app
+snow_kleinwalsertal_30s,fixed hits,58,160–160,1,0.26,37,II-35 No parking,False,0.116,app
+snow_kleinwalsertal_30s,fixed hits,87,282–282,1,0.68,219,X-1.1 Traffic mirror,False,0.112,app
+snow_kleinwalsertal_30s,fixed hits,113,366–367,2,0.47,261,X-1.1 Traffic mirror,False,0.118,app
+snow_kleinwalsertal_30s,fixed hits,116,404–406,3,0.5,123,VII-4.4-1 Business direction sign,True,0.115,app

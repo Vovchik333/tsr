@@ -34,10 +34,15 @@ classifier:
   alpha: 0.3                # EMA coefficient of the probability smoothing
 
 tracking:
-  min_hits: 3               # Detections a track needs before it is shown
-  # Required detections ⌊min_hits / q_t + 0.5⌋: more when the weather classifier is unsure (bad weather); false keeps
-  # min_hits fixed (baseline)
+  min_hits: 3               # Detections a track needs before it is shown, with adaptive_min_hits false (baseline)
+  # Weather-adaptive confirmation: a track is shown after ⌊Σ p̄_t(c)·h_c + 0.5⌋ detections, h_c of tracking.hits
   adaptive_min_hits: true
+  # h_c: in bad weather the detector gives short tracks on sign-like objects (boards, windows on facades)
+  hits:
+    clear: 3
+    rain: 6
+    fog: 6
+    snow: 6
   max_predicted_frames: 3   # Frames a missed sign is still shown at the predicted position
   # Weather-adaptive ByteTrack threshold θ_t = Σ p̄_t(c)·θ_c, used as track_high_thresh and new_track_thresh.
   # false keeps the fixed thresholds of bytetrack.yaml (the baseline of the experiments)

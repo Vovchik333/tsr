@@ -2336,337 +2336,340 @@ clear_maribor_30s,clear-243,743,10,588,104,646,IV-5,lower text panel (312)
 clear_maribor_30s,clear-221,744,0,514,67,589,IV-5,text panel under paid parking
 clear_maribor_30s,clear-233,744,0,362,67,520,III-37,P with parking meter = paid parking
 clear_maribor_30s,clear-243,744,0,587,64,648,IV-5,lower text panel (312)
-snow_kleinwalsertal_30s,snow-4,19,1470,520,1531,576,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,20,1481,513,1543,571,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,21,1489,508,1553,568,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,22,1497,505,1563,565,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,23,1510,498,1577,560,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,24,1518,492,1588,557,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,25,1533,485,1604,552,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,26,1542,480,1615,548,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,27,1553,475,1628,544,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,28,1570,467,1648,538,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,29,1582,460,1663,534,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,30,1601,450,1688,527,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,31,1615,444,1702,521,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,32,1629,436,1720,516,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,33,1652,424,1749,507,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,34,1671,414,1768,500,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,35,1698,400,1800,492,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,36,1718,390,1825,484,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,37,1743,381,1851,476,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,38,1776,363,1893,468,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,39,1802,349,1919,456,II-34,no stopping
-snow_kleinwalsertal_30s,snow-4,40,1846,330,1919,445,II-34,no stopping
-snow_kleinwalsertal_30s,snow-30,109,1731,231,1919,385,none,name board on a facade
-snow_kleinwalsertal_30s,snow-30,110,1751,223,1919,377,none,name board on a facade
-snow_kleinwalsertal_30s,snow-30,111,1783,216,1919,370,none,name board on a facade
-snow_kleinwalsertal_30s,snow-47,136,530,517,597,575,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,137,519,515,588,574,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,138,507,512,577,573,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,139,489,509,560,570,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,140,475,507,549,570,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,141,454,503,532,566,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,142,441,500,520,565,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,143,425,496,507,564,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,144,404,493,488,559,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,145,389,490,474,560,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,145,404,564,451,614,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,146,364,484,453,557,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,146,380,561,429,613,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,147,346,481,439,555,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,147,365,559,413,612,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,148,329,478,422,553,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-47,149,300,471,398,548,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,149,320,553,373,610,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,150,280,466,382,545,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,150,300,550,354,608,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,151,250,460,355,540,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,151,270,545,327,606,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,152,226,452,337,538,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,152,250,542,307,605,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,153,203,447,318,534,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,153,226,539,287,602,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,154,166,439,287,529,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,154,191,532,254,598,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,155,141,431,264,525,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,155,166,528,231,597,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,156,99,421,231,519,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,156,126,522,194,594,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,157,68,413,206,515,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,157,99,520,167,593,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,158,35,404,180,512,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,158,69,516,138,590,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,159,0,391,138,500,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,159,19,506,95,586,II-35,no parking
-snow_kleinwalsertal_30s,snow-47,160,0,383,109,494,X-1.1,traffic mirror
-snow_kleinwalsertal_30s,snow-54,160,0,498,63,581,II-35,no parking
-snow_kleinwalsertal_30s,snow-59,161,1253,553,1290,590,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,167,1260,542,1301,583,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,168,1261,541,1303,581,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,169,1265,538,1308,580,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,170,1266,536,1310,579,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,173,1274,529,1319,574,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,175,1281,522,1328,569,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,176,1284,518,1334,567,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,177,1289,515,1338,564,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,178,1290,512,1342,562,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,179,1297,507,1349,558,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,180,1301,505,1354,555,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,181,1308,499,1363,552,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,182,1313,496,1368,549,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,183,1317,492,1375,546,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,184,1326,485,1385,543,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,185,1332,482,1392,540,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,186,1341,473,1403,534,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,187,1348,470,1412,531,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,188,1355,463,1422,528,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,189,1369,456,1437,521,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,190,1376,450,1447,517,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,191,1392,441,1465,511,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,192,1402,434,1477,506,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,193,1415,427,1491,502,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,194,1433,416,1512,492,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,195,1448,408,1530,486,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,196,1470,395,1555,476,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,197,1488,385,1575,469,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,198,1505,373,1596,463,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,199,1536,356,1632,448,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,200,1557,344,1657,440,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,201,1596,323,1702,423,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,202,1623,307,1733,413,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,203,1653,289,1769,400,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,204,1706,260,1829,377,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,205,1746,239,1874,361,II-34,no stopping
-snow_kleinwalsertal_30s,snow-59,206,1814,202,1919,333,II-34,no stopping
-snow_kleinwalsertal_30s,snow-83,252,450,564,494,607,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,253,442,561,485,604,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,254,428,557,473,602,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,255,418,554,464,600,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,256,409,551,456,597,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,257,393,546,441,594,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,258,382,543,432,594,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,259,365,539,416,590,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,260,352,534,405,587,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,261,340,532,394,586,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,262,320,526,376,581,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,263,306,521,363,578,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,264,284,515,342,573,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,265,268,510,329,569,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,266,251,505,314,566,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,267,224,497,291,561,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,268,205,493,271,558,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,269,174,483,245,551,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,270,154,477,225,548,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,271,131,471,204,542,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,272,94,459,171,535,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,273,68,453,147,529,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,274,26,443,106,521,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,275,0,433,78,515,II-35,no parking
-snow_kleinwalsertal_30s,snow-83,276,0,423,48,509,II-35,no parking
-snow_kleinwalsertal_30s,snow-105,308,1152,591,1191,631,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,309,1155,590,1196,631,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,310,1161,585,1203,628,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,311,1165,584,1207,626,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,312,1171,581,1215,624,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,313,1175,577,1220,622,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,314,1180,576,1225,622,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,315,1187,573,1233,619,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,316,1192,570,1239,617,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,317,1199,565,1248,615,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,318,1205,563,1255,613,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,319,1211,560,1261,610,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,320,1219,556,1271,608,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,321,1227,553,1278,604,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,322,1235,547,1290,602,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,323,1242,544,1298,600,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,324,1249,542,1306,598,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,325,1260,536,1319,594,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,326,1269,532,1328,592,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,327,1281,527,1342,588,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,328,1289,521,1353,585,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,329,1299,517,1364,581,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,330,1313,509,1382,577,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,331,1325,504,1393,574,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,332,1341,495,1415,571,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,333,1354,489,1427,565,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,334,1366,484,1441,560,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,335,1387,473,1466,553,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,336,1402,465,1483,547,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,337,1426,453,1510,540,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,338,1444,445,1531,534,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,339,1462,435,1554,529,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,340,1494,422,1590,519,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,341,1516,409,1616,512,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,342,1554,393,1660,498,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,343,1582,380,1694,490,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,344,1612,364,1730,481,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,345,1665,340,1790,466,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,346,1704,321,1837,454,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,347,1771,289,1917,433,II-34,no stopping
-snow_kleinwalsertal_30s,snow-105,348,1824,265,1919,417,II-34,no stopping
-snow_kleinwalsertal_30s,snow-116,366,1721,96,1919,460,none,window of a house
-snow_kleinwalsertal_30s,snow-116,367,1735,91,1919,448,none,window of a house
-snow_kleinwalsertal_30s,snow-116,369,1771,87,1919,457,none,window of a house
-snow_kleinwalsertal_30s,snow-119,404,0,355,172,468,none,dark board on a house
-snow_kleinwalsertal_30s,snow-119,405,0,351,133,462,none,dark board on a house
-snow_kleinwalsertal_30s,snow-128,441,274,540,330,583,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,443,236,536,294,578,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,444,220,533,278,577,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,445,195,531,257,574,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,446,178,524,242,574,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,447,160,527,225,573,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,448,134,525,200,571,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,450,84,517,155,568,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,451,64,513,138,566,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,452,41,493,119,565,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-128,453,0,427,91,564,X-1.1,traffic mirror under snow
-snow_kleinwalsertal_30s,snow-155,560,1225,616,1257,647,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,561,1226,615,1258,646,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,561,696,572,736,612,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-156,565,670,565,712,607,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-156,566,657,559,704,606,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-156,569,635,553,682,601,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-156,570,631,554,676,599,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-156,571,620,552,666,596,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,571,1232,602,1269,640,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,572,611,548,661,597,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,572,1232,601,1270,639,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,575,585,541,637,591,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,575,1237,597,1275,635,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,576,1239,595,1278,634,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,577,1241,593,1281,633,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,578,1241,591,1283,633,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,579,1246,590,1286,631,II-34,no stopping
-snow_kleinwalsertal_30s,snow-155,580,1248,588,1288,629,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,580,534,522,592,580,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,581,1248,586,1292,629,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,581,520,519,578,577,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,582,1253,584,1295,627,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,582,510,514,570,575,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,583,1254,581,1298,626,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,583,499,510,562,574,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,583,1246,522,1304,580,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,584,1259,579,1302,623,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,584,484,505,549,570,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,584,1253,521,1309,578,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,585,1262,576,1307,622,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,585,474,503,538,567,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,585,1256,518,1310,575,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,586,1267,574,1313,620,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,586,456,497,525,564,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,586,1255,513,1315,573,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,587,1270,571,1317,618,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,587,446,493,515,561,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,587,1262,513,1321,569,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,588,1272,569,1321,617,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,588,435,490,502,557,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,588,1266,505,1327,568,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,589,1279,566,1328,615,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,589,416,482,489,552,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,590,1283,563,1333,614,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,590,403,478,475,548,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,591,1290,560,1341,611,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,591,382,470,460,545,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,591,1279,490,1346,557,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,592,1294,557,1347,609,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,592,369,465,447,540,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,592,1287,488,1353,554,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,593,1300,554,1352,607,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,593,355,460,436,537,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,593,1287,480,1358,550,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,594,1307,550,1362,604,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,594,332,450,416,530,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,595,1313,548,1370,602,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,595,316,445,404,526,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,596,1324,542,1380,598,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,596,292,435,382,519,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,596,1309,462,1387,539,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,597,1329,538,1388,596,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,597,272,428,365,514,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,597,1320,455,1395,537,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,598,1337,535,1398,594,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,598,255,420,351,511,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,598,1323,449,1402,531,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,599,1349,529,1410,590,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,599,226,409,323,498,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,599,1338,449,1413,523,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,600,1357,524,1421,587,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,600,207,400,309,495,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,600,1342,438,1428,522,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,601,1371,518,1436,584,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,601,175,391,276,489,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,601,1353,432,1441,519,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,602,1379,514,1448,581,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,602,150,379,260,482,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,602,1363,421,1455,513,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,603,1390,509,1460,577,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,603,126,373,239,477,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,603,1380,420,1466,502,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,604,1408,502,1481,573,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,604,92,355,204,463,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,604,1396,407,1486,492,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,605,1421,495,1494,569,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,605,56,344,176,450,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,605,1403,395,1500,494,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,606,1440,486,1517,563,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,606,9,326,142,445,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,606,1418,382,1523,483,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,607,1454,481,1533,559,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,607,0,314,114,435,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,607,1432,369,1546,482,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,608,1469,473,1550,554,II-34,no stopping
-snow_kleinwalsertal_30s,snow-156,608,0,300,79,424,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-185,608,1446,369,1556,470,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,609,1493,462,1580,547,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,609,1468,343,1592,465,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,610,1512,455,1601,541,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,610,1497,342,1608,447,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,611,1541,442,1636,533,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,611,1533,328,1633,426,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,612,1563,432,1662,527,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,612,1536,296,1673,434,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,613,1587,422,1688,520,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,613,1556,280,1703,423,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,614,1625,404,1734,508,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,614,1595,254,1749,405,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,615,1654,392,1767,500,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,615,1623,237,1781,393,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,616,1703,370,1825,485,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,616,1667,205,1843,374,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,617,1740,354,1866,477,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,617,1701,181,1881,358,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,618,1782,337,1916,465,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,618,1744,156,1916,339,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-155,619,1853,309,1919,445,II-34,no stopping
-snow_kleinwalsertal_30s,snow-185,619,1803,106,1919,312,III-6,"pedestrian crossing, Austrian yellow frame"
-snow_kleinwalsertal_30s,snow-213,701,381,577,426,618,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,702,371,574,417,617,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,703,365,572,410,615,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,704,353,569,400,613,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,705,346,567,393,611,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,706,337,564,386,609,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,707,325,560,376,607,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,708,317,558,368,606,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,709,304,554,357,602,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,710,295,552,350,601,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,711,287,548,342,598,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,712,272,545,329,596,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,713,262,541,319,594,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,714,251,538,310,591,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,715,236,532,297,587,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,716,224,529,286,585,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,717,207,522,271,580,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,718,195,519,260,577,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,719,182,514,249,574,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,720,161,507,232,570,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,721,147,502,220,566,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,722,125,495,199,562,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,723,109,490,184,557,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,724,93,484,170,553,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,725,66,475,146,547,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,726,48,470,130,543,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,727,17,460,104,538,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,728,0,453,85,531,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,729,0,446,65,527,II-35,no parking
-snow_kleinwalsertal_30s,snow-213,730,0,432,31,518,II-35,no parking
+snow_kleinwalsertal_30s,snow-4,19,1470,432,1531,488,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,20,1481,425,1543,483,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,21,1489,420,1553,480,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,22,1497,417,1563,477,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,23,1510,410,1577,472,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,24,1518,404,1588,469,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,25,1533,397,1604,464,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,26,1542,392,1615,460,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,27,1553,387,1628,456,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,28,1570,379,1648,450,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,29,1582,372,1663,446,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,30,1601,362,1688,439,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,31,1615,356,1702,433,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,32,1629,348,1720,428,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,33,1652,336,1749,419,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,34,1671,326,1768,412,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,35,1698,312,1800,404,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,36,1718,302,1825,396,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,37,1743,293,1851,388,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,38,1776,275,1893,380,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,39,1802,261,1919,368,II-34,no stopping
+snow_kleinwalsertal_30s,snow-4,40,1846,242,1919,357,II-34,no stopping
+snow_kleinwalsertal_30s,snow-30,109,1731,143,1919,297,none,name board on a facade
+snow_kleinwalsertal_30s,snow-30,110,1751,135,1919,289,none,name board on a facade
+snow_kleinwalsertal_30s,snow-30,111,1783,128,1919,282,none,name board on a facade
+snow_kleinwalsertal_30s,snow-47,136,530,429,597,487,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,137,519,427,588,486,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,138,507,424,577,485,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,139,489,421,560,482,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,140,475,419,549,482,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,141,454,415,532,478,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,142,441,412,520,477,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,143,425,408,507,476,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,144,404,405,488,471,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,145,389,402,474,472,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,145,404,476,451,526,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,146,364,396,453,469,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,146,380,473,429,525,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,147,346,393,439,467,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,147,365,471,413,524,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,148,329,390,422,465,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-47,149,300,383,398,460,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,149,320,465,373,522,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,150,280,378,382,457,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,150,300,462,354,520,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,151,250,372,355,452,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,151,270,457,327,518,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,152,226,364,337,450,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,152,250,454,307,517,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,153,203,359,318,446,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,153,226,451,287,514,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,154,166,351,287,441,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,154,191,444,254,510,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,155,141,343,264,437,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,155,166,440,231,509,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,156,99,333,231,431,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,156,126,434,194,506,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,157,68,325,206,427,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,157,99,432,167,505,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,158,35,316,180,424,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,158,69,428,138,502,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,159,0,303,138,412,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,159,19,418,95,498,II-35,no parking
+snow_kleinwalsertal_30s,snow-47,160,0,295,109,406,X-1.1,traffic mirror
+snow_kleinwalsertal_30s,snow-54,160,0,410,63,493,II-35,no parking
+snow_kleinwalsertal_30s,snow-59,161,1253,465,1290,502,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,167,1260,454,1301,495,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,168,1261,453,1303,493,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,169,1265,450,1308,492,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,170,1266,448,1310,491,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,173,1274,441,1319,486,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,175,1281,434,1328,481,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,176,1284,430,1334,479,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,177,1289,427,1338,476,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,178,1290,424,1342,474,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,179,1297,419,1349,470,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,180,1301,417,1354,467,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,181,1308,411,1363,464,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,182,1313,408,1368,461,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,183,1317,404,1375,458,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,184,1326,397,1385,455,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,185,1332,394,1392,452,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,186,1341,385,1403,446,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,187,1348,382,1412,443,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,188,1355,375,1422,440,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,189,1369,368,1437,433,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,190,1376,362,1447,429,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,191,1392,353,1465,423,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,192,1402,346,1477,418,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,193,1415,339,1491,414,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,194,1433,328,1512,404,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,195,1448,320,1530,398,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,196,1470,307,1555,388,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,197,1488,297,1575,381,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,198,1505,285,1596,375,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,199,1536,268,1632,360,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,200,1557,256,1657,352,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,201,1596,235,1702,335,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,202,1623,219,1733,325,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,203,1653,201,1769,312,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,204,1706,172,1829,289,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,205,1746,151,1874,273,II-34,no stopping
+snow_kleinwalsertal_30s,snow-59,206,1814,114,1919,245,II-34,no stopping
+snow_kleinwalsertal_30s,snow-83,252,450,476,494,519,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,253,442,473,485,516,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,254,428,469,473,514,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,255,418,466,464,512,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,256,409,463,456,509,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,257,393,458,441,506,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,258,382,455,432,506,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,259,365,451,416,502,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,260,352,446,405,499,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,261,340,444,394,498,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,262,320,438,376,493,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,263,306,433,363,490,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,264,284,427,342,485,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,265,268,422,329,481,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,266,251,417,314,478,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,267,224,409,291,473,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,268,205,405,271,470,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,269,174,395,245,463,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,270,154,389,225,460,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,271,131,383,204,454,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,272,94,371,171,447,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,273,68,365,147,441,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,274,26,355,106,433,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,275,0,345,78,427,II-35,no parking
+snow_kleinwalsertal_30s,snow-83,276,0,335,48,421,II-35,no parking
+snow_kleinwalsertal_30s,snow-105,308,1152,503,1191,543,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,309,1155,502,1196,543,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,310,1161,497,1203,540,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,311,1165,496,1207,538,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,312,1171,493,1215,536,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,313,1175,489,1220,534,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,314,1180,488,1225,534,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,315,1187,485,1233,531,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,316,1192,482,1239,529,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,317,1199,477,1248,527,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,318,1205,475,1255,525,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,319,1211,472,1261,522,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,320,1219,468,1271,520,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,321,1227,465,1278,516,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,322,1235,459,1290,514,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,323,1242,456,1298,512,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,324,1249,454,1306,510,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,325,1260,448,1319,506,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,326,1269,444,1328,504,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,327,1281,439,1342,500,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,328,1289,433,1353,497,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,329,1299,429,1364,493,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,330,1313,421,1382,489,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,331,1325,416,1393,486,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,332,1341,407,1415,483,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,333,1354,401,1427,477,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,334,1366,396,1441,472,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,335,1387,385,1466,465,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,336,1402,377,1483,459,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,337,1426,365,1510,452,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,338,1444,357,1531,446,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,339,1462,347,1554,441,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,340,1494,334,1590,431,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,341,1516,321,1616,424,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,342,1554,305,1660,410,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,343,1582,292,1694,402,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,344,1612,276,1730,393,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,345,1665,252,1790,378,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,346,1704,233,1837,366,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,347,1771,201,1917,345,II-34,no stopping
+snow_kleinwalsertal_30s,snow-105,348,1824,177,1919,329,II-34,no stopping
+snow_kleinwalsertal_30s,snow-116,366,1721,8,1919,372,none,window of a house
+snow_kleinwalsertal_30s,snow-116,367,1735,3,1919,360,none,window of a house
+snow_kleinwalsertal_30s,snow-116,369,1771,0,1919,369,none,window of a house
+snow_kleinwalsertal_30s,snow-119,404,0,267,172,380,none,dark board on a house
+snow_kleinwalsertal_30s,snow-119,405,0,263,133,374,none,dark board on a house
+snow_kleinwalsertal_30s,snow-128,441,274,452,330,495,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,443,236,448,294,490,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,444,220,445,278,489,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,445,195,443,257,486,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,446,178,436,242,486,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,447,160,439,225,485,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,448,134,437,200,483,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,450,84,429,155,480,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,451,64,425,138,478,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,452,41,405,119,477,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-128,453,0,339,91,476,X-1.1,traffic mirror under snow
+snow_kleinwalsertal_30s,snow-155,560,1225,528,1257,559,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,561,1226,527,1258,558,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,561,696,484,736,524,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-156,565,670,477,712,519,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-156,566,657,471,704,518,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-156,569,635,465,682,513,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-156,570,631,466,676,511,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-156,571,620,464,666,508,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,571,1232,514,1269,552,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,572,611,460,661,509,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,572,1232,513,1270,551,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,575,585,453,637,503,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,575,1237,509,1275,547,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,576,1239,507,1278,546,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,577,1241,505,1281,545,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,578,1241,503,1283,545,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,579,1246,502,1286,543,II-34,no stopping
+snow_kleinwalsertal_30s,snow-155,580,1248,500,1288,541,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,580,534,434,592,492,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,581,1248,498,1292,541,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,581,520,431,578,489,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,582,1253,496,1295,539,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,582,510,426,570,487,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,583,1254,493,1298,538,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,583,499,422,562,486,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,583,1246,434,1304,492,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,584,1259,491,1302,535,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,584,484,417,549,482,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,584,1253,433,1309,490,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,585,1262,488,1307,534,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,585,474,415,538,479,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,585,1256,430,1310,487,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,586,1267,486,1313,532,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,586,456,409,525,476,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,586,1255,425,1315,485,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,587,1270,483,1317,530,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,587,446,405,515,473,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,587,1262,425,1321,481,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,588,1272,481,1321,529,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,588,435,402,502,469,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,588,1266,417,1327,480,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,589,1279,478,1328,527,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,589,416,394,489,464,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,590,1283,475,1333,526,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,590,403,390,475,460,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,591,1290,472,1341,523,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,591,382,382,460,457,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,591,1279,402,1346,469,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,592,1294,469,1347,521,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,592,369,377,447,452,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,592,1287,400,1353,466,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,593,1300,466,1352,519,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,593,355,372,436,449,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,593,1287,392,1358,462,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,594,1307,462,1362,516,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,594,332,362,416,442,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,595,1313,460,1370,514,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,595,316,357,404,438,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,596,1324,454,1380,510,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,596,292,347,382,431,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,596,1309,374,1387,451,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,597,1329,450,1388,508,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,597,272,340,365,426,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,597,1320,367,1395,449,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,598,1337,447,1398,506,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,598,255,332,351,423,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,598,1323,361,1402,443,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,599,1349,441,1410,502,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,599,226,321,323,410,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,599,1338,361,1413,435,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,600,1357,436,1421,499,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,600,207,312,309,407,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,600,1342,350,1428,434,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,601,1371,430,1436,496,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,601,175,303,276,401,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,601,1353,344,1441,431,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,602,1379,426,1448,493,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,602,150,291,260,394,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,602,1363,333,1455,425,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,603,1390,421,1460,489,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,603,126,285,239,389,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,603,1380,332,1466,414,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,604,1408,414,1481,485,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,604,92,267,204,375,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,604,1396,319,1486,404,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,605,1421,407,1494,481,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,605,56,256,176,362,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,605,1403,307,1500,406,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,606,1440,398,1517,475,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,606,9,238,142,357,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,606,1418,294,1523,395,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,607,1454,393,1533,471,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,607,0,226,114,347,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,607,1432,281,1546,394,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,608,1469,385,1550,466,II-34,no stopping
+snow_kleinwalsertal_30s,snow-156,608,0,212,79,336,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-185,608,1446,281,1556,382,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,609,1493,374,1580,459,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,609,1468,255,1592,377,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,610,1512,367,1601,453,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,610,1497,254,1608,359,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,611,1541,354,1636,445,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,611,1533,240,1633,338,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,612,1563,344,1662,439,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,612,1536,208,1673,346,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,613,1587,334,1688,432,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,613,1556,192,1703,335,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,614,1625,316,1734,420,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,614,1595,166,1749,317,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,615,1654,304,1767,412,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,615,1623,149,1781,305,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,616,1703,282,1825,397,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,616,1667,117,1843,286,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,617,1740,266,1866,389,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,617,1701,93,1881,270,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,618,1782,249,1916,377,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,618,1744,68,1916,251,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-155,619,1853,221,1919,357,II-34,no stopping
+snow_kleinwalsertal_30s,snow-185,619,1803,18,1919,224,III-6,"pedestrian crossing, Austrian yellow frame"
+snow_kleinwalsertal_30s,snow-213,701,381,489,426,530,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,702,371,486,417,529,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,703,365,484,410,527,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,704,353,481,400,525,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,705,346,479,393,523,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,706,337,476,386,521,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,707,325,472,376,519,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,708,317,470,368,518,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,709,304,466,357,514,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,710,295,464,350,513,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,711,287,460,342,510,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,712,272,457,329,508,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,713,262,453,319,506,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,714,251,450,310,503,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,715,236,444,297,499,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,716,224,441,286,497,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,717,207,434,271,492,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,718,195,431,260,489,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,719,182,426,249,486,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,720,161,419,232,482,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,721,147,414,220,478,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,722,125,407,199,474,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,723,109,402,184,469,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,724,93,396,170,465,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,725,66,387,146,459,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,726,48,382,130,455,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,727,17,372,104,450,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,728,0,365,85,443,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,729,0,358,65,439,II-35,no parking
+snow_kleinwalsertal_30s,snow-213,730,0,344,31,430,II-35,no parking
+snow_kleinwalsertal_30s,snow-n58,160,1252,466,1289,504,II-34,no stopping
+snow_kleinwalsertal_30s,snow-n87,282,1725,162,1919,410,none,balcony of a house
+snow_kleinwalsertal_30s,snow-n32,406,0,263,107,370,none,dark board on a house

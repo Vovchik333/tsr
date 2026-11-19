@@ -5,7 +5,9 @@ app. The videos are not in git (`*.mp4` in `.gitignore`); this file is.
 
 ## Experiment clips
 
-Two clips of 30 s at 25 fps, 1920×1080, 750 frames each, with European signs:
+Two clips of 30 s at 25 fps, 750 frames each, with European signs: `clear_maribor_30s.mp4` 1920×1080,
+`snow_kleinwalsertal_30s.mp4` 1920×904 (the source has black letterbox bars above and below the picture; the clip is
+cut without them, as a car camera sees the road):
 
 | File | Weather | Scene | Cut from | Start in that file | Original segment |
 |---|---|---|---|---|---|
@@ -20,7 +22,7 @@ imageio-ffmpeg:
 ```bash
 FF=$(venv/bin/python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
 $FF -ss 74 -i test_videos/clear_maribor.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/clear_maribor_30s.mp4
-$FF -ss 35 -i test_videos/snow_kleinwalsertal.mp4 -t 30 -vf fps=25 -c:v libx264 -crf 18 -preset medium -an test_videos/snow_kleinwalsertal_30s.mp4
+$FF -ss 35 -i test_videos/snow_kleinwalsertal.mp4 -t 30 -vf "crop=1920:904:0:88,fps=25" -c:v libx264 -crf 18 -preset medium -an test_videos/snow_kleinwalsertal_30s.mp4
 ```
 
 ## Sources (YouTube, downloaded 2026-11-07)

@@ -1,5 +1,3 @@
-import math
-
 from ultralytics.trackers.byte_tracker import BYTETracker
 from ultralytics.utils import YAML, IterableSimpleNamespace
 
@@ -36,12 +34,10 @@ def _overlaps_any(box, signs):
     return any(_iou(box, sign["box"]) > SAME_SIGN_IOU for sign in signs)
 
 class SignTracker:
-    def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, adaptive_min_hits=False,
-                 vote_weight='s'):
+    def __init__(self, tracker_config, window, switch_frames, min_hits, max_predicted_frames, vote_weight='s'):
         self.tracker = BYTETracker(args=IterableSimpleNamespace(**YAML.load(str(tracker_config))))
         self.voting = WeightedVoting(window, switch_frames, vote_weight)
         self.min_hits = min_hits
-        self.adaptive_min_hits = adaptive_min_hits
         self.max_predicted_frames = max_predicted_frames
         self.tracks = {}
 
@@ -50,34 +46,27 @@ class SignTracker:
             raise ValueError(f'Track threshold {threshold} must be above track_low_thresh '
                              f'{self.tracker.args.track_low_thresh}')
 
-    def update(self, boxes, frame, weather_conf, track_thresh=None):
+    def update(self, boxes, frame, required_hits=None, track_thresh=None):
+        """required_hits: detections a track needs before it is shown on this frame (min_hits when None)."""
         if track_thresh is not None:
             self.tracker.args.track_high_thresh = track_thresh
             self.tracker.args.new_track_thresh = track_thresh
 
         tracks = self.tracker.update(boxes, frame)
 
-        signs = self._detected_signs(tracks, boxes, frame.shape, weather_conf)
+        signs = self._detected_signs(tracks, boxes, frame.shape, required_hits or self.min_hits)
         signs += self._predicted_signs(signs, frame.shape)
         self._forget_removed()
 
         return signs
-
-    def required_hits(self, weather_conf):
-        """Detections a track needs before it is shown: min_hits, or ⌊min_hits / q_t + 0.5⌋ when adaptive."""
-        if not self.adaptive_min_hits or weather_conf is None:
-            return self.min_hits
-
-        return math.floor(self.min_hits / weather_conf + 0.5)
 
     def reset(self):
         self.tracker.reset()
         self.voting.reset()
         self.tracks.clear()
 
-    def _detected_signs(self, tracks, boxes, frame_shape, weather_conf):
+    def _detected_signs(self, tracks, boxes, frame_shape, required_hits):
         signs = []
-        required_hits = self.required_hits(weather_conf)
 
         # Each row: x1, y1, x2, y2, track id, score, class, index of the detection it was matched to
         for row in tracks:
@@ -95,7 +84,7 @@ class SignTracker:
                 track["hits"] += 1
                 track["conf"] = CONF_SMOOTHING * conf + (1 - CONF_SMOOTHING) * track["conf"]
 
-            # Once shown, a track stays shown when q_t rises and lowers the required hits again
+            # Once shown, a track stays shown when the weather changes and lowers the required hits again
             track = self.tracks[track_id]
             track["confirmed"] = track["confirmed"] or track["hits"] >= required_hits
 
