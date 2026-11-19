@@ -1,10 +1,12 @@
 video,only in,track,frames,rows,mean conf,"median side, px",class,locked,mean θ_t,compared with
+clear_maribor_30s,app,88,427–430,4,0.15,42,IV-3-5 Panel: direction,True,0.21,base
+clear_maribor_30s,app,168,681–694,13,0.32,57,IV-3-5 Panel: direction,True,0.21,base
 clear_maribor_30s,app,88,427–430,4,0.15,42,IV-3-5 Panel: direction,True,0.21,one 0.11
 clear_maribor_30s,app,168,681–694,13,0.32,57,IV-3-5 Panel: direction,True,0.21,one 0.11
 clear_maribor_30s,app,88,427–430,4,0.15,42,IV-3-5 Panel: direction,True,0.21,fixed 0.4
-clear_maribor_30s,app,93,457–457,1,0.68,42,IV-5 Panel: text,False,0.21,fixed 0.4
 clear_maribor_30s,app,168,681–694,13,0.32,57,IV-3-5 Panel: direction,True,0.21,fixed 0.4
-clear_maribor_30s,app,93,457–457,1,0.68,42,IV-5 Panel: text,False,0.21,fixed hits 6
+snow_kleinwalsertal_30s,base,12,109–110,2,0.22,166,VII-4.3-2 Local direction sign,False,,app
+snow_kleinwalsertal_30s,base,32,405–406,2,0.55,115,VII-4.4-1 Business direction sign,False,,app
 snow_kleinwalsertal_30s,fixed hits,58,160–160,1,0.26,37,II-35 No parking,False,0.116,app
 snow_kleinwalsertal_30s,fixed hits,87,282–282,1,0.68,219,X-1.1 Traffic mirror,False,0.112,app
 snow_kleinwalsertal_30s,fixed hits,113,366–367,2,0.47,261,X-1.1 Traffic mirror,False,0.118,app

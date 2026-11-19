@@ -1,0 +1,9 @@
+video,step,variant,rows,tracks,signs,false,unlabelled,final accuracy,frame accuracy,shown changes
+clear_maribor_30s,"1. detector + tracker, class of the frame",base single frame,2277,18,17,1,0,0.882,0.865,83
+clear_maribor_30s,2. + voting,base,2277,18,17,1,0,0.941,0.872,12
+clear_maribor_30s,3. + adaptive threshold θ_t,fixed hits,2289,19,18,1,0,0.944,0.876,10
+clear_maribor_30s,4. + adaptive confirmation h_t (app),app,2289,19,18,1,0,0.944,0.876,10
+snow_kleinwalsertal_30s,"1. detector + tracker, class of the frame",base single frame,314,12,10,2,0,0.9,0.958,12
+snow_kleinwalsertal_30s,2. + voting,base,314,12,10,2,0,1.0,0.958,1
+snow_kleinwalsertal_30s,3. + adaptive threshold θ_t,fixed hits,322,14,11,3,0,0.909,0.943,4
+snow_kleinwalsertal_30s,4. + adaptive confirmation h_t (app),app,285,10,10,0,0,1.0,0.965,3
