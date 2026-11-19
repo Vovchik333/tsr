@@ -24,8 +24,10 @@ whose detection threshold follows the weather recognised by the classifier, and 
 ```
 ## Run
 
+```
 cd tsr
-python src/main.py [--config src/config/config.yaml]
+python src/main.py
+```
 
 The detector of the app is `models/all_weather.mlpackage`, the Core ML export of `models/all_weather.pt`: on a Mac it runs
 on the Neural Engine and keeps its speed over long videos (it needs `coremltools`, `pip install coremltools`). On other
