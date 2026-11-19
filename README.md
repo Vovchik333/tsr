@@ -3,9 +3,10 @@
 ## Description
 
 Adaptive traffic sign recognition in a video stream in adverse weather (clear, rain, fog, snow; daytime).
-One YOLO26 detector fine-tuned on clean images and images with rain, fog and snow finds the signs; they are tracked with ByteTrack,
-whose detection threshold follows the weather recognised by the classifier, and their class is stabilised by weighted voting
-(weight = detector confidence × weather-classifier confidence).
+One YOLO26 detector fine-tuned on clean images and images with rain, fog and snow finds the signs; they are tracked with
+ByteTrack. The weather recognised by the classifier sets the detection threshold of the tracker and how many detections a
+track needs before it is shown (more in rain, fog and snow). The class of a sign is stabilised by voting weighted by the
+detector confidence.
 
 ## Project Structure
 ```
